@@ -247,7 +247,7 @@ export interface PubRoom {
   pin: string;
   players: { pid: string; name: string; emoji: string; on: boolean }[];
   meneur?: string;
-  jeu?: { nom: string; emoji: string };
+  jeu?: { nom: string; emoji: string; /** icône au trait (components/Cabaret.tsx) */ id?: string };
   q?: PubQ;
 }
 

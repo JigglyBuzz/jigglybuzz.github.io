@@ -1,3 +1,4 @@
+import { Mascotte } from './Mascotte';
 import { useState } from 'react';
 import { room, useRoom } from '../room';
 import { Modal, QR, usePhoneBaseUrl } from './common';
@@ -56,7 +57,7 @@ export function SalleModal({ onClose }: { onClose: () => void }) {
 /** La salle a été reprise dans un autre onglet : cette partie ne reçoit plus les téléphones */
 export function SalleAilleurs() {
   return (
-    <div className="pause-veil"><div className="pause-box pop">📱<div>Salle ouverte ailleurs</div>
+    <div className="pause-veil"><div className="pause-box pop"><Mascotte humeur="dort" /><div>Salle ouverte ailleurs</div>
       <small>Un autre onglet a repris la salle. Ferme celui-ci, ou recharge-le pour reprendre la partie ici.</small>
       <button className="btn btn-primary" onClick={() => location.reload()}>Recharger ici</button></div></div>
   );

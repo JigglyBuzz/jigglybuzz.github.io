@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { bankUrl, freshLinks, useBank } from '../bank';
 import { buzzSound, sfx, TrackPlayer } from '../audio';
-import { Rideaux } from '../components/Cabaret';
+import { Affiche, Rideaux } from '../components/Cabaret';
 import { Mascotte } from '../components/Mascotte';
 import { CardView, Confetti, go, Modal, PlayerChip, QR, Ring, useNow, usePhoneBaseUrl } from '../components/common';
 import { Burst, CountUp, cssVars, Delayed, RankArrow, reduced, useFlip, useGrow, useStandings, type StandingRow } from '../components/fx';
@@ -69,7 +69,7 @@ export function HostPage({ testId }: { testId: string }) {
   if (resumeAsked && saved) {
     return (
       <div className="app host-setup"><div className="page narrow col">
-        <h1>Une partie était en cours</h1>
+        <Affiche id={enQuizz ? 'quizz' : 'blind'} titre="Une partie était en cours" />
         <p className="muted">{enQuizz ? 'Question' : 'Musique'} {saved.idx + 1}, {saved.players.length} joueur{saved.players.length > 1 ? 's' : ''}. Les téléphones se reconnecteront tout seuls.</p>
         <div className="row">
           <button className="btn btn-primary btn-big" onClick={() => { setResumeAsked(false); open(saved); }}>▶ Reprendre la partie</button>
@@ -91,8 +91,7 @@ export function HostPage({ testId }: { testId: string }) {
       <div className="app host-setup">
         <div className="toolbar"><button className="btn btn-ghost" onClick={() => go(accueil)}>{enQuizz ? '← Les thèmes' : '← Mes blind tests'}</button><b className="grow">{test.name}</b></div>
         <div className="page narrow col">
-          <h1>Options de la partie</h1>
-          <p className="muted">{count} {quoi}{count === 1 ? '' : 's'}{test.prompt ? ` · « ${test.prompt} »` : ''}</p>
+          <Affiche id={enQuizz ? 'quizz' : test.settings.target === 'annee' ? 'time' : 'blind'} titre="Options de la partie"><p>{count} {quoi}{count === 1 ? '' : 's'}{test.prompt ? ` · « ${test.prompt} »` : ''}</p></Affiche>
           <SettingsForm value={test.settings} onChange={(s) => update({ ...test, settings: s })} />
           <label className="check muted small"><input type="checkbox" checked={local} onChange={(e) => setLocal(e.target.checked)} /> Mode test (sans Internet : les « joueurs » sont d'autres onglets de ce navigateur)</label>
           <button className="btn btn-primary btn-big" disabled={count === 0} onClick={() => open()}>{ouverte ? `▶ Continuer avec la salle (${salle.players.length} joueur${salle.players.length > 1 ? 's' : ''})` : '🚪 Ouvrir la salle'}</button>
@@ -323,7 +322,7 @@ export function Stage({ game }: { game: HostGame }) {
       )}
       {paused && inGame && (
         <div className="pause-veil" onClick={() => { sfx.unlock(); game.togglePause(); }}>
-          <div className="pause-box pop">⏸<div>Pause</div><small>Clique ou appuie sur Espace pour reprendre</small></div>
+          <div className="pause-box pop"><Mascotte humeur="dort" /><div>Pause</div><small>Clique ou appuie sur Espace pour reprendre</small></div>
         </div>
       )}
       <div className="reacts">
@@ -706,7 +705,7 @@ function EndPodium({ pub }: { pub: PubState }) {
   }, []);
   return (
     <>
-      <h1 className="zoom-in">🏆 {pub.tournoi ? 'Fin du tournoi' : pub.target === 'culture' ? 'Fin du quiz' : 'Fin du blind test'} !</h1>
+      <h1 className="zoom-in">{pub.tournoi ? 'Fin du tournoi' : pub.target === 'culture' ? 'Fin du quiz' : 'Fin du blind test'} !</h1>
       {pub.teams > 0 && <div className="end-teams"><TeamBars players={pub.players} teams={pub.teams} /></div>}
       <div className="podium">
         {podium.map((p, i) => p && (
@@ -717,6 +716,7 @@ function EndPodium({ pub }: { pub: PubState }) {
             <div className="podium-block">{[2, 1, 3][i]}</div>
           </div>
         ))}
+        <Mascotte humeur="chante" noeud />
       </div>
       {a && <Confetti after={delayOf(a) + 450} />}
       {a && <Delayed ms={delayOf(a) + 400}><Burst fixed x="50%" y="48%" count={50} spread={340} /></Delayed>}
@@ -731,7 +731,7 @@ function EndPodium({ pub }: { pub: PubState }) {
 function Trophies({ pub }: { pub: PubState }) {
   return (
     <>
-      <h1 className="zoom-in">🏅 Les trophées</h1>
+      <h1 className="zoom-in">Les trophées</h1>
       <div className="trophy-grid">
         {(pub.trophies ?? []).map((t, i) => (
           <div key={t.id} className="trophy-card pop" style={{ animationDelay: `${300 + i * 900}ms` }}>

@@ -18,7 +18,7 @@ export function JamaisTel({ x, n, suivant, joueurs, tel, r }: { x: string; n: nu
   const q = useVote(`jamais:${n}`, { k: 'choix', titre: x, joueurs: ids(joueurs), pour: ids(tel.avec), options: [{ v: 'oui', label: "Je l'ai fait", emoji: '🙋' }, { v: 'non', label: 'Jamais', emoji: '😇' }] }, { suivant });
   const oui = q.reps.filter((y) => y.v === 'oui').length;
   return <>
-    <Carte k={n} titre="Je n'ai jamais" emoji="🙈" teinte="#d6336c">{x}{q.revele && <div className="ap-reponse">{oui} sur {q.reps.length}</div>}</Carte>
+    <Carte k={n} titre="Je n'ai jamais" emoji="🙈" teinte="var(--t-rose)">{x}{q.revele && <div className="ap-reponse">{oui} sur {q.reps.length}</div>}</Carte>
     {!q.revele ? <><Attente attendus={tel.avec} reps={q.reps} tel={tel} quoi="Répondez sur vos téléphones. Personne ne saura qui a dit quoi." /><Reveler reps={q.reps} onClick={q.reveler} passer={suivant} /></>
       : <><p className="ap-regle fort"><Texte t={bilanJamais(oui, q.reps.length)} r={r} /></p><Actions><button className="btn btn-big btn-primary" onClick={suivant}>Suivante</button></Actions></>}
     <SansTel tel={tel} />
@@ -30,7 +30,7 @@ export function QuiTel({ x, n, suivant, joueurs, tel, r }: { x: string; n: numbe
   const nom = (id: string) => joueurs.find((j) => j.id === id)?.name ?? '?';
   const tete = q.revele && q.reps.length ? premiers(q.reps) : [];
   return <>
-    <Carte k={n} titre="Qui de nous" emoji="👉" teinte="#4dabf7">{x}</Carte>
+    <Carte k={n} titre="Qui de nous" emoji="👉" teinte="var(--t-bleu)">{x}</Carte>
     {!q.revele ? <><Attente attendus={tel.avec} reps={q.reps} tel={tel} quoi="Votez en secret sur vos téléphones." /><Reveler reps={q.reps} onClick={q.reveler} passer={suivant} /></>
       : <><Barres total={q.reps.length} lignes={compter(q.reps).map((l) => ({ cle: l.v, nom: nom(l.v), n: l.n, fort: tete.includes(l.v) }))} />
         <p className="ap-regle fort"><b className="ap-nom">{tete.map(nom).join(', ')}</b> <Texte t={tete.length > 1 ? '[boivent 2] : égalité.' : '[boit 2].'} r={r} /></p>
@@ -83,7 +83,7 @@ export function CurseurTel({ m, j, joueurs, tel, r, suite }: { m: { x: { t: stri
   const l = q.reps.map((y) => ({ y, nom: joueurs.find((p) => p.id === y.pid)?.name ?? '?', e: Math.abs(Number(y.v) - m.n) })).sort((a, b) => a.e - b.e);
   return <>
     <Tour j={j}>, regarde ton nombre sur ton téléphone et donne un exemple.</Tour>
-    <Carte k={cle} titre="Le Curseur" emoji="🎚️" teinte="#20c997">{m.x.t}<div className="ap-echelle"><span>1 : {m.x.bas}</span><span>10 : {m.x.haut}</span></div>{q.revele && <div className="ap-reponse">C'était {m.n}</div>}</Carte>
+    <Carte k={cle} titre="Le Curseur" emoji="🎚️" teinte="var(--t-menthe)">{m.x.t}<div className="ap-echelle"><span>1 : {m.x.bas}</span><span>10 : {m.x.haut}</span></div>{q.revele && <div className="ap-reponse">C'était {m.n}</div>}</Carte>
     {!q.revele ? <><Attente attendus={votants} reps={q.reps} tel={tel} quoi="Les autres devinent le nombre sur leur téléphone." /><Reveler reps={q.reps} onClick={q.reveler} passer={suite} /></>
       : <><ol className="ap-scores">{l.map(({ y, nom, e }) => <li key={y.pid}><span>{nom}</span><b>{y.v}</b><small><Texte r={r} t={e === 0 ? '[distribue 3]' : e === 1 ? 'à un près, rien' : e <= 3 ? '[boit 1]' : '[boit 2]'} /></small></li>)}</ol>
         {l.every((y) => y.e > 1) && <p className="ap-regle fort"><Texte r={r} t="Personne n'a compris l'exemple : {A} [boit 2]." noms={[j.name]} /></p>}

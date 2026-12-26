@@ -30,7 +30,7 @@ export function Bombe({ joueurs, r, c }: JeuProps) {
   }, [etat]);
   const suite = () => { setCat(tirer()); setVictime(null); setRapide(false); setEtat('pret'); };
   return <>
-    <Carte k={cat} titre="Catégorie" emoji="💣" teinte="#e03131">{cat}</Carte>
+    <Carte k={cat} titre="Catégorie" emoji="💣" teinte="var(--t-rouge)">{cat}</Carte>
     {etat === 'pret' && <><p className="ap-regle">Une réponse, puis on passe l'écran (ou un objet) à son voisin. Pas de répétition.</p>
       <Actions><button className="btn btn-huge btn-primary" onClick={() => { sfx.unlock(); setEtat('court'); }}>Allumer la mèche</button><button className="btn" onClick={suite}>Autre catégorie</button></Actions></>}
     {etat === 'court' && <div className={`ap-bombe ${rapide ? 'vite' : ''}`}>💣</div>}
@@ -48,7 +48,7 @@ export function Trois({ joueurs, r, c }: JeuProps) {
   return <>
     <Tour j={tour.j}>{t ? '' : ', respire un grand coup.'}</Tour>
     {!t ? <Actions><button className="btn btn-huge btn-primary" onClick={() => { sfx.unlock(); setEtat('court'); setT(piocher('trois', c.TROIS, (x) => x)!); }}>Montrer et lancer</button></Actions> : <>
-      <Carte k={t} titre="Cite" emoji="⏱️" teinte="#ff6a3d">{t}</Carte>
+      <Carte k={t} titre="Cite" emoji="⏱️" teinte="var(--t-corail)">{t}</Carte>
       {/* 7 s : 2 pour lire, 5 pour répondre */}
       {etat === 'court' && <><Minuteur duree={7} onFin={() => setEtat('juge')} /><Actions><button className="btn btn-big btn-good" onClick={() => { sfx.good(); setEtat('ok'); }}>Réussi !</button></Actions></>}
       {etat === 'juge' && <Actions><button className="btn btn-big btn-good" onClick={() => { sfx.good(); setEtat('ok'); }}>Réussi</button><button className="btn btn-big btn-bad" onClick={() => { sfx.bad(); setEtat('non'); }}>Raté</button></Actions>}
@@ -71,7 +71,7 @@ export function Encheres({ joueurs, r, c }: JeuProps) {
   const suite = () => { setM(nouvelle()); setMise(3); setOseur(null); setCites(0); setRes(null); };
   return <>
     <div className="ap-tour"><b className="ap-nom">{m.duo[0].name}</b> contre <b className="ap-nom">{m.duo[1].name}</b></div>
-    <Carte k={m.n} titre="Les enchères" emoji="📣" teinte="#f59f00">« Je peux citer <b className="ap-dose">{mise}</b> {m.t}. »</Carte>
+    <Carte k={m.n} titre="Les enchères" emoji="📣" teinte="var(--t-or)">« Je peux citer <b className="ap-dose">{mise}</b> {m.t}. »</Carte>
     {!oseur && <><p className="ap-regle">Chacun son tour, annoncez plus que l'autre. Quand quelqu'un dit « prouve-le ! », touchez la personne qui doit le faire.</p>
       <Actions><button className="btn btn-big" disabled={mise <= 1} onClick={() => setMise(mise - 1)}>−1</button><button className="btn btn-big btn-primary" onClick={() => { sfx.tick(); setMise(mise + 1); }}>+1 : je surenchéris</button></Actions>
       <Qui joueurs={m.duo} titre="Qui doit le prouver ?" onPick={(j) => { sfx.unlock(); setOseur(j); }} />
@@ -108,7 +108,7 @@ export function MotInterdit({ joueurs, r, c }: JeuProps) {
     {etat === 'pret' && <><Tour j={chef}> fait deviner à l'{noms[e].toLowerCase()}.</Tour><p className="ap-regle">Prends l'écran : ton équipe ne doit pas le voir. 45 secondes, aucun mot interdit, aucun mot de la même famille.</p>
       <Actions><button className="btn btn-huge btn-primary" onClick={() => { sfx.unlock(); setEtat('court'); }}>C'est parti</button></Actions></>}
     {etat === 'court' && <><Minuteur duree={45} taille={96} onFin={() => setEtat('bilan')} />
-      <Carte k={mot.mot} titre="Fais deviner" emoji="🤐" teinte="#12b886"><b>{mot.mot}</b><ul className="ap-interdits">{mot.interdits.map((x) => <li key={x}>{x}</li>)}</ul></Carte>
+      <Carte k={mot.mot} titre="Fais deviner" emoji="🤐" teinte="var(--t-menthe)"><b>{mot.mot}</b><ul className="ap-interdits">{mot.interdits.map((x) => <li key={x}>{x}</li>)}</ul></Carte>
       <Actions><button className="btn btn-big btn-good" onClick={() => marquer(1)}>Trouvé !</button><button className="btn btn-big btn-bad" onClick={() => marquer(-1)}>Mot interdit</button><button className="btn" onClick={() => setMot(tirer())}>Passer</button></Actions></>}
     {etat === 'bilan' && <><p className="ap-regle fort">{manche > 0 ? `+${manche} pour l'${noms[e].toLowerCase()}` : manche < 0 ? `${manche} pour l'${noms[e].toLowerCase()}, aïe` : "Zéro, ça arrive aux meilleurs"}</p>
       <Actions><button className="btn btn-big btn-primary" onClick={suite}>{tour + 1 >= MANCHES * 2 ? 'Voir le résultat' : "À l'autre équipe"}</button></Actions></>}
@@ -138,7 +138,7 @@ export function Chrono({ joueurs, r }: JeuProps) {
   };
   const fmt = (n: number) => n.toFixed(2).replace('.', ',');
   return <>
-    <Carte k={cible} titre="Arrête-toi à" emoji="🕶️" teinte="#4dabf7"><b className="ap-geant">{cible} s</b></Carte>
+    <Carte k={cible} titre="Arrête-toi à" emoji="🕶️" teinte="var(--t-bleu)"><b className="ap-geant">{cible} s</b></Carte>
     {j && tel.tel && !res.length && !run ? <ChronoTel cible={cible} joueurs={joueurs} tel={tel} onFini={(l) => { setRes(l); setFini(true); }} />
       : j ? <><Tour j={j}>, compte dans ta tête.</Tour>
       <Actions><button className={`btn btn-huge ${run ? 'btn-bad' : 'btn-primary'}`} onClick={toucher}>{run ? 'STOP' : 'Démarrer'}</button></Actions></>

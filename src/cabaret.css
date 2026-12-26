@@ -61,6 +61,8 @@ h1, .logo, .buzz-name { font-weight: 400; letter-spacing: 0; }
 .ripple { border-color: var(--accent2); background: color-mix(in srgb, var(--buzz-2) 25%, transparent); }
 .tel-loula { width: 128px; margin-top: 4px; }
 @media (max-height: 700px) { .tel-loula { display: none; } }
+/* question écrite sur le téléphone : plus de place pour elle, Loula seulement sur les grands écrans */
+@media (max-height: 880px) { .phone-main:has(.qz-tel, .qz-lecture-tel) .tel-loula { display: none; } }
 .join-loula { width: 170px; margin: 0 auto -6px; }
 
 /* ---------- le buzz sur le grand écran ---------- */
@@ -79,6 +81,9 @@ h1, .logo, .buzz-name { font-weight: 400; letter-spacing: 0; }
 .buzz-scene .mascotte { position: absolute; left: calc(100% - 26px); bottom: -12px; width: 230px; animation: buzz-in .75s .15s var(--ease-spring) both; }
 @media (max-width: 1150px) { .buzz-scene .mascotte { display: none; } }
 
+/* ---------- cartes des thèmes : la couleur de chaque thème (--c1, --c2, dans themes.ts), fondue dans le violet du cabaret ---------- */
+.theme-card { background: linear-gradient(135deg, color-mix(in oklab, var(--c1) 52%, var(--scene-2)), color-mix(in oklab, var(--c2) 34%, var(--scene-3))); border-radius: 22px; }
+
 /* le champ de recherche des thèmes doit montrer tout son texte d'aide */
 .theme-search { flex-basis: 420px; }
 
@@ -94,3 +99,116 @@ h1, .logo, .buzz-name { font-weight: 400; letter-spacing: 0; }
 }
 @media (max-width: 480px) { .icone-jeu { width: 22px; height: 22px; } }
 @media (prefers-reduced-motion: reduce) { .scene-artiste .mascotte, .buzz-scene .mascotte { animation: none !important; } }
+
+/* ==================== TOUS LES AUTRES JEUX ==================== */
+
+/* ---------- l'affiche en haut de la page d'un jeu (<Affiche>) ---------- */
+.affiche { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); min-height: 236px; margin-bottom: 18px; border-radius: 22px; overflow: hidden; background: radial-gradient(ellipse 420px 300px at 76% 60%, var(--scene-1) 0, var(--scene-2) 50%, var(--scene-3) 100%); }
+.affiche-texte { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 44px 0 26px 98px; text-align: left; }
+.affiche h1 { font-size: clamp(2.2em, 5vw, 3.6em); line-height: 1.05; margin: 0; } .affiche h1 b { color: var(--accent2); font-weight: inherit; }
+.affiche p { margin: 0; font-size: 1.12em; line-height: 1.4; text-wrap: balance; }
+.affiche .row { margin: 6px 0 0; }
+.affiche-artiste { position: relative; margin-right: 64px; display: flex; align-items: flex-end; justify-content: center; }
+.affiche-artiste .faisceau { width: min(100%, 300px); bottom: 24px; } .affiche-artiste .rond { width: min(100%, 270px); height: 34px; bottom: 14px; }
+.affiche-artiste .mascotte { position: relative; width: 186px; margin-bottom: 24px; transform-origin: 46% 92%; animation: chanter 2.4s ease-in-out infinite; }
+/* l'enseigne lumineuse : l'icône du jeu */
+.enseigne { position: absolute; right: 0; top: 46px; width: 82px; height: 82px; display: grid; place-items: center; border-radius: 50%; border: 3px solid var(--accent2); background: color-mix(in srgb, var(--bg) 78%, transparent); color: var(--accent2); box-shadow: 0 0 26px color-mix(in srgb, var(--accent2) 45%, transparent); }
+.enseigne .icone-jeu { width: 46px; height: 46px; }
+
+/* ---------- le décor d'une partie (jeux à téléphones et ApéroBuzz) ---------- */
+.ap-partie { background: radial-gradient(ellipse 70% 62% at 50% 52%, color-mix(in srgb, var(--scene-2) 62%, transparent), transparent), var(--bg); }
+.ap-partie::before, .stage::before { content: ''; position: absolute; inset: 0; pointer-events: none; background:
+  conic-gradient(from 146deg at 16% -6%, transparent 0, var(--projecteur-2) 7deg 17deg, transparent 24deg 360deg),
+  conic-gradient(from 190deg at 84% -6%, transparent 0, var(--projecteur-2) 7deg 17deg, transparent 24deg 360deg); }
+.ap-partie > .rideaux { --bord: 46px; }
+.ap-partie > :not(.rideaux):not(.modal-back):not(.pause-veil) { position: relative; }
+.ap-entete { padding: 40px 66px 4px; background: none; border: 0; }
+.ap-nom-jeu { display: flex; align-items: center; gap: 12px; font-family: var(--title); font-weight: 400; font-size: 2em; line-height: 1.1; color: var(--accent2); } .ap-nom-jeu .icone-jeu { flex: none; width: 34px; height: 34px; }
+.ap-scene { padding: 12px 66px 26px; max-width: 1032px; } .jx-scene { max-width: 1400px; }
+.ap-bandeau { align-self: center; border-radius: 20px; }
+
+/* ---------- les cartons : ce que tout le monde lit ---------- */
+.ap-carte { background: color-mix(in srgb, var(--teinte) 14%, var(--card)); border: 3px solid var(--teinte); border-radius: 28px; outline: 2px solid color-mix(in srgb, var(--teinte) 30%, transparent); outline-offset: -14px; box-shadow: 0 24px 70px rgba(10, 4, 40, .5); }
+.ap-carte-titre { color: color-mix(in srgb, var(--teinte) 75%, #fff); font-family: var(--title); font-weight: 400; font-size: 1.8em; line-height: 1.1; margin-bottom: 16px; } .ap-carte-titre span { font-family: var(--font); font-size: .8em; }
+.jx-bluff-q, .jx-pop-scene.texte p, .qz-question, .qz-lue, .qz-carte { background: var(--card); border: 3px solid var(--accent2); border-radius: 28px; box-shadow: 0 24px 70px rgba(10, 4, 40, .5); }
+.jx-oeuvre, .jx-regle-mime, .jx-equipes > div, .jx-reponse { border-radius: 24px; background: var(--card); }
+.jx-regle-mime { border-color: var(--accent2); } .jx-reponse, .jx-choix span { border-radius: 40px; background: var(--card2); }
+.jx-choix .bon, .jx-reponse.bon { background: color-mix(in srgb, var(--good) 28%, var(--card)); } .jx-reponse.faux { background: color-mix(in srgb, var(--bad) 14%, var(--card)); }
+.jx-parole { background: var(--card); border: 3px solid var(--accent2); border-radius: 28px; }
+.jx-monde, .jx-carte-cadre { border: 3px solid var(--accent2); }
+.jx-dessin > .jx-toile { height: min(calc(100dvh - 142px), 62vw); box-shadow: 0 0 0 5px var(--accent2), 0 24px 70px rgba(10, 4, 40, .5); }
+.jx-pop-scene:not(.texte) img { border-radius: 18px; }
+.jx-pop-rangs li, .ap-scores li, .ap-equipes > div, .ap-vies > div, .ap-duo > div { background: var(--card); } .jx-pop-rangs i { background: color-mix(in srgb, var(--accent) 26%, transparent); }
+.jx-rangs > span, .ap-att { background: var(--card); } .ap-att.ok { background: color-mix(in srgb, var(--good) 26%, var(--card)); }
+.jx-cartes button { border-radius: 40px; }
+.jx-lancer { padding-inline: 40px; } .jx-lancer:disabled { position: static; } /* pas encore cliquable : il ne passe pas par-dessus les réglages */
+
+/* ---------- accueil d'ApéroBuzz ---------- */
+.ap-entree { padding-top: 26px; } .ap-entree h1 { margin: 0; font-size: clamp(2.4em, 6vw, 3.4em); } .ap-entree h1 b { color: var(--accent2); }
+.ap-famille h2 { font-family: var(--title); font-weight: 400; font-size: 1.9em; margin-top: 32px; }
+.ap-jeu-c { border-radius: 22px; } .ap-jeu-c b { margin-top: 4px; }
+.ap-jeu-e { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; border: 2px solid currentColor; color: var(--accent2); } .ap-jeu-e .icone-jeu { width: 32px; height: 32px; }
+.ap-jeu-c:nth-child(even) .ap-jeu-e { color: var(--accent); }
+
+/* ---------- QuizzBuzz ---------- */
+.qz-epreuve, .qz-theme { background: var(--card); } .qz-epreuve { border-radius: 22px; } .qz-theme { border-radius: 18px; }
+.qz-epreuve.on, .qz-theme.on { background: var(--card2); border-color: var(--accent2); } .qz-epreuve.on .qz-ep-rang { background: var(--accent2); }
+.qz-ep-e, .qz-annonce-e { color: var(--accent2); } .qz-ep-e .icone-jeu { width: 40px; height: 40px; } .qz-annonce-e .icone-jeu { width: 1em; height: 1em; }
+.qz-mini { background: var(--card); border: 3px solid var(--accent2); border-radius: 24px; } .qz-mini:hover:not(:disabled) { background: var(--card2); border-color: var(--accent); }
+.qz-marches span, .qz-points span { background: var(--card); } .qz-marches .ok { background: var(--good); } .qz-points .ici { background: var(--gold); }
+
+/* ---------- BlindBuzz et TimeBuzz : fiches, salle, classements ---------- */
+.work-card, .mode-banner, .year-row, .trophy-card, .my-trophy, .slot, .remote-answer { background: color-mix(in srgb, var(--card) 92%, transparent); }
+.work-card, .trophy-card, .mode-banner { border-radius: 24px; } .trophy-card, .my-trophy { border-color: var(--gold); }
+.year-row.exact { background: color-mix(in srgb, var(--good) 22%, var(--card)); }
+
+/* ---------- fins de partie : podium et Loula ---------- */
+.podium { position: relative; isolation: isolate; }
+.podium::before { content: ''; position: absolute; z-index: -1; left: 50%; top: -70px; bottom: 0; width: 520px; translate: -50% 0; background: linear-gradient(var(--projecteur-1), transparent); clip-path: polygon(42% 0, 58% 0, 88% 100%, 12% 100%); opacity: .5; }
+.podium .mascotte { position: absolute; left: calc(100% + 16px); bottom: 0; width: 190px; transform-origin: 46% 92%; animation: chanter 2.4s ease-in-out infinite; }
+@media (max-width: 1150px) { .podium .mascotte { display: none; } }
+.pause-veil { background: color-mix(in srgb, var(--bg) 86%, transparent); }
+.pause-box .mascotte { display: block; width: 230px; margin: 0 auto; }
+.pause-box div { font-family: var(--title); font-weight: 400; }
+
+/* ---------- téléphones ---------- */
+.loula-page { display: block; width: 176px; margin: 0 auto 4px; }
+.balance { transform-origin: 46% 92%; animation: chanter 1.6s ease-in-out infinite; }
+/* le feston du rideau, sous la barre du haut */
+.phone-top { position: relative; background: color-mix(in srgb, var(--bg) 70%, #000 8%); border-bottom: 0; }
+.phone-top::after { content: ''; position: absolute; z-index: 3; left: 0; right: 0; top: 100%; height: 14px; pointer-events: none; background: radial-gradient(ellipse 13px 13px at 13px 0, var(--rideau-1) 0 78%, var(--rideau-3) 80% 98%, transparent 100%) 0 0 / 26px 14px repeat-x; }
+.phone-main { padding-top: 34px; }
+.salle-tel .pt-score { display: flex; align-items: center; gap: 6px; color: var(--accent2); } .pt-score .icone-jeu { width: 20px; height: 20px; }
+.tel-buzz { border-radius: 50%; background: radial-gradient(circle at 38% 30%, var(--buzz-1), var(--buzz-2) 60%, var(--buzz-3)); color: #fff; margin: 14px 12px 26px; box-shadow: 0 0 0 11px var(--accent2), 0 15px 0 10px var(--buzz-socle), 0 0 70px color-mix(in srgb, var(--buzz-2) 50%, transparent); }
+.tel-buzz:active:not(:disabled) { transform: translateY(10px); box-shadow: 0 0 0 11px var(--accent2), 0 4px 0 10px var(--buzz-socle); }
+.tel-buzz.btn-bad { background: var(--bad); }
+.tel-buzz:disabled { opacity: 1; background: #453b6e; color: var(--muted); box-shadow: 0 0 0 11px #6b6390, 0 10px 0 10px #2a2350; }
+.tel-prive { border-color: var(--accent2); background: var(--card); border-radius: 24px; } .tel-prive.vu { border-width: 3px; }
+.tel-fait .tel-loula { display: block; margin: 16px auto 0; }
+.jx-verdict { border-top-color: var(--accent2); }
+
+/* ---------- dans un cadre d'Ouizz ---------- */
+.in-attente { padding: 48px 76px 24px; } .in-attente h1 { color: var(--accent2); } .in-loula { width: clamp(110px, 21vh, 200px); flex: none; }
+.modal { border-radius: 26px; border: 2px solid color-mix(in srgb, var(--accent2) 45%, transparent); }
+
+/* ---------- options d'une partie ---------- */
+.mode-btn { border-radius: 22px; background: var(--card); } .mode-btn.on { border-color: var(--accent2); background: var(--card2); }
+.host-setup .affiche { min-height: 180px; } .host-setup .affiche h1 { font-size: clamp(1.8em, 3.4vw, 2.4em); } .host-setup .affiche-artiste .mascotte { width: 140px; } .host-setup .enseigne { width: 60px; height: 60px; right: 4px; } .host-setup .enseigne .icone-jeu { width: 34px; height: 34px; }
+
+/* ---------- petits écrans ---------- */
+@media (max-width: 900px) { .ap-partie > .rideaux { --bord: 14px; } .ap-entete { padding: 38px 26px 4px; } .ap-scene { padding: 12px 26px 24px; } .ap-nom-jeu { font-size: 1.8em; } }
+@media (max-width: 700px) {
+  .affiche { grid-template-columns: minmax(0, 1fr) 104px; min-height: 0; } .affiche > .rideaux { --bord: 12px; }
+  .affiche-texte { padding: 42px 0 20px 26px; } .affiche-artiste { margin-right: 16px; } .affiche-artiste .mascotte { width: 96px; } .affiche-artiste .rond { height: 20px; bottom: 16px; } .affiche p { font-size: 1em; } .affiche h1, .ap-entree h1 { font-size: 1.85em; }
+  .enseigne { width: 42px; height: 42px; top: 38px; right: 2px; border-width: 2px; } .enseigne .icone-jeu { width: 24px; height: 24px; }
+  /* ApéroBuzz sur un seul téléphone : toute la largeur pour les cartes, il ne reste que le feston */
+  .ap-partie > .rideaux { display: none; }
+  .ap-entete { padding: 10px 12px; background: color-mix(in srgb, var(--bg) 70%, #000 8%); }
+  .ap-entete::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 14px; pointer-events: none; background: radial-gradient(ellipse 13px 13px at 13px 0, var(--rideau-1) 0 78%, var(--rideau-3) 80% 98%, transparent 100%) 0 0 / 26px 14px repeat-x; }
+  .ap-nom-jeu { font-family: var(--font); font-weight: 800; font-size: 1.02em; gap: 6px; text-align: center; } .ap-nom-jeu .icone-jeu { width: 20px; height: 20px; }
+  .ap-scene { padding: 30px 14px 26px; }
+  .ap-carte { outline-offset: -10px; padding: 26px 22px; } .ap-carte-titre { font-family: var(--font); font-weight: 800; font-size: 1.15em; }
+  .in-attente { padding: 46px 28px 20px; } .in-attente > .rideaux { --bord: 12px; }
+}
+@media (max-height: 760px) { .affiche { min-height: 200px; } .affiche-artiste .mascotte { width: 156px; } }
+@media (prefers-reduced-motion: reduce) { .affiche .mascotte, .podium .mascotte, .balance { animation: none !important; } }

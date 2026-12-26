@@ -1,4 +1,6 @@
 // Le grand écran d'une diapo : on attend les téléphones, la partie se joue, le classement repart vers Ouizz.
+import { Rideaux } from '../components/Cabaret';
+import { Mascotte } from '../components/Mascotte';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { JEUX_APERO } from '../apero/jeux';
 import { typoPartout, type Joueur } from '../apero/core';
@@ -22,7 +24,7 @@ import { envoyer } from './pont';
 import { lignesDePartie, lireConfig, type ConfigIntegree, type DepuisOuizz, type JoueurIntegre } from './protocole';
 
 type Init = Extract<DepuisOuizz, { t: 'init'; role: 'partie' }>;
-const Souci = ({ texte }: { texte: string }) => <div className="app"><div className="page narrow center"><div className="big-emoji">🤷</div><h2>{texte}</h2><p className="muted">Passe à la suite du quiz, ou modifie cette diapo dans l'éditeur.</p></div></div>;
+const Souci = ({ texte }: { texte: string }) => <div className="app"><div className="page narrow center"><Mascotte humeur="boude" className="loula-page" /><h2>{texte}</h2><p className="muted">Passe à la suite du quiz, ou modifie cette diapo dans l'éditeur.</p></div></div>;
 
 export default function Partie({ init, joueurs }: { init: Init; joueurs: JoueurIntegre[] }) {
   const config = useMemo(() => lireConfig(init.config), [init]);
@@ -110,7 +112,7 @@ function JeuTel({ cle, config, infos, b, joueurs }: Props<Extract<ConfigIntegree
   const [l, setL] = useState<Lance | null>(() => { const g = lireJeu<Lance>(CLE); return g?.n === cle ? g : null; });
   const garder = (n: Lance) => { setL(n); ecrireJeu(CLE, n); };
   const actif = useRoom().statut === 'active';
-  useEffect(() => { if (actif) room.annoncer({ nom: x.nom, emoji: x.emoji }); }, [actif, x]);
+  useEffect(() => { if (actif) room.annoncer({ nom: x.nom, emoji: x.emoji, id: x.id }); }, [actif, x]);
   if (!b.jeux) return <Souci texte="Le jeu n'a pas pu être chargé" />;
   if (l) return <Table x={x} l={l} b={b} garder={garder} quitter={() => {}} rejouer={() => {}} assez />;
   return <Attente infos={infos} joueurs={joueurs} lancer={(presents) => { sfx.unlock(); garder({ jeu: config.jeu, n: cle, at: Date.now(), joueurs: presents, o: { ...x.defaut, ...config.o } }); }} />;
@@ -161,7 +163,8 @@ function Attente({ infos, joueurs, lancer }: { infos: Infos; joueurs: JoueurInte
   const manque = infos.min - presents.length;
   return (
     <div className="app in-attente" data-integre="attente">
-      <div className="in-emoji pop">{infos.emoji}</div>
+      <Rideaux lever />
+      <Mascotte humeur="chante" noeud className="in-loula pop" />
       <h1>{infos.titre}</h1>
       <p className="in-details">{[...(infos.jeu !== infos.titre ? [infos.jeu] : []), ...infos.details].join(' · ')}</p>
       <ul className="in-regles">{infos.regles.map((t) => <li key={t}>{t}</li>)}</ul>

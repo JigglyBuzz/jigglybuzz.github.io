@@ -6,6 +6,8 @@ import { appuiSuite } from '../room';
 import { DessinTel } from '../jeux/DessinTel';
 import { CarteTel } from '../jeux/Monde';
 import { PopTel, type Avis } from '../jeux/PopTel';
+import { IconeJeu } from './Cabaret';
+import { Mascotte } from './Mascotte';
 
 export interface PriveRecu { id: string; pv: number; x: PriveTel }
 /** DrawBuzz : traits à renvoyer au grand écran */
@@ -22,13 +24,13 @@ export function SalleTel({ salle, me, prive, redemande, avis, net, send, onQuitt
     <div className="app phone salle-tel" data-q={q && dedans ? q.k : ''}>
       <header className="phone-top">
         <span className="pt-me">{me.emoji} {moi?.name ?? me.name}</span>
-        <span className="pt-score">{jeu ? `${jeu.emoji} ${jeu.nom}` : `Salle ${salle.pin}`}</span>
+        <span className="pt-score">{jeu ? <>{jeu.id ? <IconeJeu id={jeu.id} /> : jeu.emoji} {jeu.nom}</> : `Salle ${salle.pin}`}</span>
         {net !== 'online' && <span className="net net-connecting" />}
       </header>
       <main className="phone-main">
         {absent ? (
           <div className="col center">
-            <div className="big-emoji">🌙</div>
+            <Mascotte humeur="dort" className="loula-page" />
             <h2>Le grand écran ne répond plus</h2>
             <p className="muted">Garde cette page ouverte : elle se réveille toute seule.</p>
             {!INTEGRE && <button className="btn" onClick={onQuitter}>Entrer un autre code</button>}
@@ -37,7 +39,7 @@ export function SalleTel({ salle, me, prive, redemande, avis, net, send, onQuitt
           : q && dedans ? <Question key={q.id} q={q} me={me} prive={prive?.id === q.id && q.pp?.includes(me.pid) ? prive : null} redemande={redemande?.id === q.id ? redemande : null} avis={avis} joueurs={salle.players} meneur={salle.meneur === me.pid} send={send} />
           : (
             <div className="col center">
-              <div className="big-emoji pop">{jeu ? jeu.emoji : me.emoji}</div>
+              <Mascotte humeur="chante" noeud className="loula-page pop" />
               <h2>{q ? 'La partie a déjà commencé' : jeu ? jeu.nom : 'Tu es dans la salle !'}</h2>
               <p className="muted">{q ? 'Tu entres dans la prochaine.' : jeu ? 'Tout se passe sur le grand écran.' : `${n} joueur${n > 1 ? 's' : ''} · le prochain jeu arrive tout seul ici.`}</p>
               {!INTEGRE && <><p className="muted small">Garde cette page ouverte : ton téléphone reste connecté toute la soirée.</p>
@@ -88,7 +90,7 @@ function Question({ q, me, prive, redemande, avis, joueurs, meneur, send }: { av
         {q.k === 'chrono' && <ChronoCache onSend={repondre} />}
         {q.k === 'buzz' && <button className="btn btn-primary tel-buzz" onPointerDown={() => repondre('buzz')}>J'ai trouvé !</button>}
       </>}
-      {actif && fait && <div className="tel-fait pop">✅ {q.k === 'buzz' ? 'Buzz envoyé, regarde le grand écran' : 'C\'est envoyé'}{q.k !== 'buzz' && total > 1 && <small>{q.recu.length} réponse{q.recu.length > 1 ? 's' : ''} sur {total}</small>}</div>}
+      {actif && fait && <div className="tel-fait pop">✅ {q.k === 'buzz' ? 'Buzz envoyé, regarde le grand écran' : 'C\'est envoyé'}{q.k !== 'buzz' && total > 1 && <small>{q.recu.length} réponse{q.recu.length > 1 ? 's' : ''} sur {total}</small>}<Mascotte humeur="chante" noeud className="tel-loula" /></div>}
       {q.k === 'dessin' && q.dessin && <DessinTel q={q} d={q.dessin} me={me.pid} joueurs={joueurs} redemande={redemande} avis={avis} send={send} />}
       {q.suite && meneur && <button className="btn btn-big tel-suite" onClick={() => { navigator.vibrate?.(20); send({ t: 'rep', pid: me.pid, id: q.id, v: appuiSuite(q) }); }}>⏭ {q.suite}</button>}
     </div>

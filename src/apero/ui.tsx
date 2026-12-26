@@ -13,7 +13,7 @@ export function Texte({ t, noms = [], r }: { t: string; noms?: string[]; r: Pick
 }
 
 /** La grande carte au centre. `k` change = la nouvelle carte arrive avec une petite animation */
-export function Carte({ k, titre, emoji, teinte = '#7c4dff', children }: { k: string | number; titre?: ReactNode; emoji?: string; teinte?: string; children: ReactNode }) {
+export function Carte({ k, titre, emoji, teinte = 'var(--t-violet)', children }: { k: string | number; titre?: ReactNode; emoji?: string; teinte?: string; children: ReactNode }) {
   return (
     <div key={k} className="ap-carte" style={{ ['--teinte' as string]: teinte }}>
       {(titre || emoji) && <div className="ap-carte-titre">{emoji && <span>{emoji}</span>}{titre}</div>}

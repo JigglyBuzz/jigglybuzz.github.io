@@ -1,3 +1,4 @@
+import { IconeJeu } from './Cabaret';
 import { useMemo } from 'react';
 import { CAP_TOURNOI, CAPS, BUT_SUITE, EPREUVES, minutage, planEpreuves, pointsSuite, TOUTES } from '../game/epreuves';
 import type { PubPlayer, PubSerie, PubState } from '../net/protocol';
@@ -41,7 +42,7 @@ export function ChoixEpreuves({ reglages, sansFin, onChange }: { reglages: GameS
             <button key={e} aria-pressed={on} disabled={sansFin || tournoi} className={`qz-epreuve ${on ? 'on' : ''}`}
               onClick={() => { const l = TOUTES.filter((x) => (x === e ? !on : plan.includes(x))); if (l.length) onChange({ epreuves: l }); }}>
               <span className="qz-ep-rang">{on ? plan.indexOf(e) + 1 : ''}</span>
-              <span className="qz-ep-e">{EPREUVES[e].emoji}</span><b>{EPREUVES[e].nom}</b><small>{EPREUVES[e].regle}</small>
+              <span className="qz-ep-e"><IconeJeu id={e} /></span><b>{EPREUVES[e].nom}</b><small>{EPREUVES[e].regle}</small>
             </button>
           );
         })}
@@ -59,7 +60,7 @@ export function AnnonceEpreuve({ pub, me }: { pub: PubState; me?: string }) {
   return (
     <div className={`qz-annonce ${me ? 'petit' : ''}`}>
       {e.n > 1 && <div className="qz-annonce-k slide-in">Épreuve {e.k + 1} sur {e.n}</div>}
-      <div className="qz-annonce-e drop-big">{d.emoji}</div>
+      <div className="qz-annonce-e drop-big"><IconeJeu id={e.id} /></div>
       <h1 className="zoom-in">{d.nom}</h1>
       <p className="slide-up">{d.regle}</p>
       {pub.tournoi && <EnjeuTournoi pub={pub} me={me} />}

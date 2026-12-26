@@ -1,4 +1,5 @@
 // Dans l'éditeur d'Ouizz : choisir un jeu de JigglyBuzz et ses réglages pour une diapo.
+import { IconeJeu } from '../components/Cabaret';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FAMILLES_APERO } from '../apero/jeux';
 import { lireReglages, majeurOk, setMajeurOk } from '../apero/store';
@@ -37,7 +38,7 @@ export default function Choix({ depart }: { depart: unknown }) {
     <BankGate>
       <div className="app in-choix">
         <div className="toolbar"><div className="app-tabs" role="tablist" aria-label="Choisir le jeu">{onglets.map((o) => (
-          <button key={o.id} role="tab" aria-selected={jeu === o.id} className={`app-tab ${jeu === o.id ? 'on' : ''}`} title={o.aide} onClick={() => setJeu(o.id)}><span>{o.emoji}</span> {o.nom}</button>))}</div></div>
+          <button key={o.id} role="tab" aria-selected={jeu === o.id} className={`app-tab ${jeu === o.id ? 'on' : ''}`} title={o.aide} onClick={() => setJeu(o.id)}><IconeJeu id={o.id} /> {o.nom}</button>))}</div></div>
         <div className="page col" key={jeu} data-jeu={jeu}>
           <p className="muted in-aide">{onglets.find((o) => o.id === jeu)?.aide}</p>
           {jeu === 'blind' || jeu === 'time' ? <Musiques jeu={jeu} config={ici as C<'blind' | 'time'> | null} />
@@ -165,7 +166,7 @@ function Aperos({ config }: { config: C<'apero'> | null }) {
       <p className="muted small">Ces mini-jeux n'ont pas de score final : à la fin, tu choisis toi-même qui gagne les points dans Ouizz.</p>
       <section className="card glass"><ReglagesApero r={r} setR={setR} /></section>
       {FAMILLES_APERO.map((f) => <section key={f.nom} className="ap-famille"><h2>{f.nom}</h2><div className="ap-grille">{f.jeux.map((g) => (
-        <button key={g.id} className={`ap-jeu-c ${mini === g.id ? 'on' : ''}`} aria-pressed={mini === g.id} onClick={() => setMini(g.id)}><span className="ap-jeu-e">{g.emoji}</span><b>{g.nom}</b><small>{g.accroche}</small><em>dès {g.min} personnes</em></button>))}</div></section>)}
+        <button key={g.id} className={`ap-jeu-c ${mini === g.id ? 'on' : ''}`} aria-pressed={mini === g.id} onClick={() => setMini(g.id)}><span className="ap-jeu-e"><IconeJeu id={g.id} /></span><b>{g.nom}</b><small>{g.accroche}</small><em>dès {g.min} personnes</em></button>))}</div></section>)}
       <Barre config={mini ? { jeu: 'apero', mini, r } : null} />
     </>
   );

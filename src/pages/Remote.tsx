@@ -1,3 +1,4 @@
+import { Mascotte } from '../components/Mascotte';
 import { useEffect, useRef, useState } from 'react';
 import { ReportForm } from '../components/ReportForm';
 import { SpecialBadge } from '../components/Special';
@@ -57,12 +58,12 @@ export function RemotePage({ pin, local, k }: { pin: string; local: boolean; k: 
   };
 
   if (!k) {
-    return <div className="app phone"><div className="phone-join col center"><div className="big-emoji">📱</div><h2>Télécommande</h2><p className="muted">Scanne le QR code « 📱 Télécommande » affiché sur le grand écran.</p></div></div>;
+    return <div className="app phone"><div className="phone-join col center"><Mascotte humeur="chante" noeud className="loula-page" /><h2>Télécommande</h2><p className="muted">Scanne le QR code « 📱 Télécommande » affiché sur le grand écran.</p></div></div>;
   }
   if (!pub) {
     return (
       <div className="app phone"><div className="phone-join col center">
-        <div className="big-emoji spin-slow">📱</div>
+        <Mascotte humeur="chante" noeud className="loula-page balance" />
         <h2>{net === 'online' ? 'En attente du grand écran…' : 'Connexion…'}</h2>
         <p className="muted small">Salle {pin} · la télécommande s'allume dès qu'un blind test est ouvert sur l'écran.</p>
       </div></div>

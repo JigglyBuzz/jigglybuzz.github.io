@@ -71,7 +71,7 @@ export function PlayerPage({ pin, local }: { pin: string; local: boolean }) {
   if (fini) {
     return (
       <div className="app phone"><div className="phone-join col center">
-        <div className="big-emoji">🌙</div><h2>La soirée est terminée</h2><p className="muted">Merci d'avoir joué !</p>
+        <Mascotte humeur="dort" className="loula-page" /><h2>La soirée est terminée</h2><p className="muted">Merci d'avoir joué !</p>
         <a className="btn" href="#/">Rejoindre une autre salle</a>
       </div></div>
     );
@@ -79,7 +79,7 @@ export function PlayerPage({ pin, local }: { pin: string; local: boolean }) {
   if (kicked) {
     return (
       <div className="app phone"><div className="phone-join col center">
-        <div className="big-emoji">👋</div><h2>Tu as été retiré de la partie</h2>
+        <Mascotte humeur="boude" className="loula-page" /><h2>Tu as été retiré de la partie</h2>
         <button className="btn" onClick={() => { setKicked(false); setMe(null); }}>Rejoindre à nouveau</button>
       </div></div>
     );
@@ -268,7 +268,7 @@ export function Controller({ pin, local, me, onMe, onKicked, onFini, onQuitter }
   if (!pub) {
     return (
       <div className="app phone"><div className="phone-join col center">
-        <div className="big-emoji spin-slow">{me.emoji}</div>
+        <Mascotte humeur="chante" noeud className="loula-page balance" />
         <h2>{net === 'online' ? 'En attente du grand écran…' : 'Connexion…'}</h2>
         {INTEGRE ? <p className="muted small">Le jeu arrive, regarde le grand écran.</p> : <>
         <p className="muted small">Salle {pin} · garde cette page ouverte, elle se réveille dès que le site est ouvert sur l'écran.</p>

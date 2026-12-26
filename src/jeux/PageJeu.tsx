@@ -6,8 +6,10 @@ import { useQuestion } from '../apero/tel';
 import { sfx } from '../audio';
 import { loadBank } from '../bank';
 import { AppSwitch } from '../components/AppSwitch';
+import { Affiche, IconeJeu, Rideaux } from '../components/Cabaret';
 import { Confetti, go, Modal, QR, usePhoneBaseUrl } from '../components/common';
 import { cssVars } from '../components/fx';
+import { Mascotte } from '../components/Mascotte';
 import { SalleAilleurs, SalleBar } from '../components/Salle';
 import { INTEGRE } from '../integre/etat';
 import { envoyer } from '../integre/pont';
@@ -46,7 +48,7 @@ export default function PageJeu({ jeu, local }: { jeu: string; local: boolean })
     // liens gardés d'avant l'arrivée de ces jeux : on redemande la banque une fois
     void loadBank().then((d) => (d.jeux?.pop ? d : loadBank(true))).then((d) => { setB(d.jeux ? d : null); setPret(true); });
   }, []);
-  useEffect(() => { if (salle.statut === 'active') room.annoncer({ nom: x.nom, emoji: x.emoji }); }, [salle.statut, x]);
+  useEffect(() => { if (salle.statut === 'active') room.annoncer({ nom: x.nom, emoji: x.emoji, id: x.id }); }, [salle.statut, x]);
   useEffect(() => () => room.annoncer(undefined), []);
   useEffect(() => { window.scrollTo(0, 0); }, [ouvert]);
   const garder = (n: Lance) => { setL(n); ecrireJeu(CLE, n); };
@@ -56,7 +58,7 @@ export default function PageJeu({ jeu, local }: { jeu: string; local: boolean })
   const majO = (n: object) => { setO(n); ecrireJeu(`buzzik.jeu.o.${jeu}`, n); };
 
   if (!pret) return <div className="app"><div className="page center muted">Chargement du jeu…</div></div>;
-  if (!b?.jeux) return <div className="app"><Haut x={x} /><div className="page narrow center"><div className="big-emoji">📡</div><h2>Le jeu n'a pas pu être chargé</h2><p className="muted">Vérifie la connexion Internet, puis recharge la page.</p><button className="btn btn-primary" onClick={() => location.reload()}>Recharger</button></div></div>;
+  if (!b?.jeux) return <div className="app"><Haut x={x} /><div className="page narrow center"><Mascotte humeur="boude" className="loula-page" /><h2>Le jeu n'a pas pu être chargé</h2><p className="muted">Vérifie la connexion Internet, puis recharge la page.</p><button className="btn btn-primary" onClick={() => location.reload()}>Recharger</button></div></div>;
   if (ouvert && l) return <Table key={l.n} x={x} l={l} b={b} garder={garder} quitter={() => setOuvert(false)} rejouer={lancer} assez={presents.length >= x.min} />;
   return <Reglages x={x} c={b.jeux} o={o} setO={majO} local={local} lancer={lancer} presents={presents} reprendre={l && !l.r ? () => { sfx.unlock(); setOuvert(true); } : undefined} />;
 }
@@ -72,7 +74,7 @@ function Reglages({ x, c, o, setO, local, lancer, presents, reprendre }: { x: De
   return (
     <div className="app"><Haut x={x} />
       <div className="page jx-page" data-jeu={x.id}>
-        <header className="jx-titre"><h1>{x.emoji} {x.logo[0]}<b>{x.logo[1]}</b></h1><p>{x.accroche}</p></header>
+        <Affiche id={x.id} titre={<>{x.logo[0]}<b>{x.logo[1]}</b></>}><p>{x.accroche}</p></Affiche>
         {reprendre && <button className="btn btn-big jx-reprendre" onClick={reprendre}>▶ Reprendre la partie en cours</button>}
         <div className="jx-colonnes">
           <section className="card glass jx-salle">
@@ -119,9 +121,10 @@ export function Table({ x, l, b, garder, quitter, rejouer, assez }: { x: Def; l:
   };
   return (
     <div className="app ap-partie jx-partie" data-jeu={x.id}>
+      <Rideaux lever />
       <header className="ap-entete">
         {INTEGRE ? <span /> : <button className="btn btn-sm" onClick={quitter}>← Quitter</button>}
-        <b>{x.emoji} {x.nom}</b>
+        <b className="ap-nom-jeu"><IconeJeu id={x.id} /> {x.nom}</b>
         <span className="row">{!INTEGRE && <small className="muted">PIN {v.pin}</small>}<button className="btn btn-sm" onClick={() => setAide(true)}>Règles</button></span>
       </header>
       {!x.rejoint && !l.r && nouveaux.length > 0 && <p className="ap-bandeau">{nouveaux.map((j) => `${j.emoji} ${j.name}`).join(', ')} : dans la prochaine partie.</p>}
@@ -140,14 +143,14 @@ function Fin({ n, r, joueurs, rejouer, quitter }: { n: string; r: Resultat; joue
   useEffect(() => { sfx.good(); }, []);
   return (
     <>
-      <h1 className="zoom-in">🏆 Fin de la partie !</h1>
+      <h1 className="zoom-in">Fin de la partie !</h1>
       <div className="podium">{[b, a, c].map((p, i) => p && (
         <div key={p.cle} className={`podium-col p${Math.min(3, rang[p.cle])}`} style={cssVars({ '--delay': `${[500, 1100, 0][i]}ms` })}>
           <div className="podium-e">{p.emoji}</div>
           <div className="podium-n" style={p.couleur ? { color: p.couleur } : undefined}>{p.nom}</div>
           <div className="podium-s">{p.texte ?? p.score}</div>
           <div className="podium-block">{rang[p.cle]}</div>
-        </div>))}</div>
+        </div>))}<Mascotte humeur="chante" noeud /></div>
       {r.lignes.length > 3 && <div className="jx-rangs">{r.lignes.slice(3).map((p) => <span key={p.cle}>{rang[p.cle]}. {p.emoji} {p.nom} <b>{p.texte ?? p.score}</b></span>)}</div>}
       <Confetti after={1200} />
       {INTEGRE ? <div className="ap-actions"><button className="btn btn-primary btn-big" onClick={() => envoyer({ t: 'suite', cle: n })}>▶ Continuer le quiz</button></div> : <div className="ap-actions">

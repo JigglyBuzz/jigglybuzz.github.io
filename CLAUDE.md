@@ -5,8 +5,10 @@ déploiement à chaque push). L'ancienne adresse gab1point0.github.io/buzzik = d
 `tools/ancienne-adresse/index.html`) qui redirige en emportant les données du navigateur (`#import=`, lu par `src/migrate.ts`).
 **Nom** (demande de Gabin, 26/12/2026) : le SITE s'appelle PartyBuzz ; **BlindBuzz = seulement le jeu de musique** (comme TimeBuzz, PopBuzz…).
 Changer de nom ou d'adresse ne doit jamais casser les diaporamas Ouizz déjà faits : `app: 'blindbuzz'` (postMessage), le type de diapo `blindbuzz` et les réglages gardés dans la diapo ne se renomment pas. Une diapo n'enregistre aucune adresse.
-**JigglyBuzz** (26/12/2026, branche `jigglybuzz`, pas encore en ligne) : nouveau nom du site et DA « cabaret de minuit », version sombre seule. Couleurs : `:root` de `styles.css` ; décor, buzzer et onglets : `src/cabaret.css`
-(chargé après, il gagne) et `components/Cabaret.tsx` ; mascotte Loula : `components/Mascotte.tsx` et nulle part ailleurs. Bleu clair = texte foncé (`--encre`). Où changer quoi : `../JigglyBuzz-dossier/BRIEF.md`.
+**JigglyBuzz** (26/12/2026 ; dépôt `JigglyBuzz/jigglybuzz.github.io`, branche `main` = branche locale `jigglybuzz`, distant `jiggly` ; une autre IA peut y travailler : `git pull` avant de modifier ; pas encore en ligne, actions GitHub coupées exprès) : nouveau nom du site et DA « cabaret de minuit », version sombre seule. Couleurs : `:root` de `styles.css` ; décor, buzzer et onglets : `src/cabaret.css`
+(chargé après, il gagne) et `components/Cabaret.tsx` ; mascotte Loula : `components/Mascotte.tsx` et nulle part ailleurs. Bleu clair = texte foncé (`--encre`). Où changer quoi : `docs/BRIEF.md` (écrit pour une autre IA qui passe par GitHub, à tenir à jour).
+Tous les jeux et toutes les pages ont la DA : `<Affiche>` en haut de chaque page de jeu, icônes `TRACES` (un nouveau jeu ou mini-jeu a besoin de la sienne), teintes `--t-…` d'ApéroBuzz et couleurs de la carte (`--mer`, `--terre`) dans `:root`.
+`Modal` est accrochée à `document.body` (`createPortal`) : dans la barre du haut, `backdrop-filter` la coupait.
 Les noms internes restent « buzzik » (clés localStorage `buzzik.*`, bucket, fonction `buzzik-bank`, canal temps réel) : ne pas les changer.
 
 Blind test en direct entre amis (nom provisoire « Buzzik »), même principe que Ouizz (`../Ouizz`) : un **grand écran**

@@ -9,8 +9,8 @@ import { piocher, useGarde } from '../store';
 import { Actions, Carte, Qui, Texte, Tour, useTour, type JeuProps } from '../ui';
 
 const EPREUVES: Record<Epreuve['k'], { nom: string; emoji: string; teinte: string }> = {
-  duel: { nom: 'Duel', emoji: '⚔️', teinte: '#e03131' }, solo: { nom: 'Épreuve', emoji: '🎯', teinte: '#ff6a3d' }, vote: { nom: 'Conseil', emoji: '🗳️', teinte: '#4dabf7' },
-  course: { nom: 'Tous ensemble', emoji: '🏃', teinte: '#f59f00' }, sort: { nom: 'Destin', emoji: '⚡', teinte: '#7c4dff' }, soin: { nom: 'Coup de chance', emoji: '💚', teinte: '#12b886' },
+  duel: { nom: 'Duel', emoji: '⚔️', teinte: 'var(--t-rouge)' }, solo: { nom: 'Épreuve', emoji: '🎯', teinte: 'var(--t-corail)' }, vote: { nom: 'Conseil', emoji: '🗳️', teinte: 'var(--t-bleu)' },
+  course: { nom: 'Tous ensemble', emoji: '🏃', teinte: 'var(--t-or)' }, sort: { nom: 'Destin', emoji: '⚡', teinte: 'var(--t-violet)' }, soin: { nom: 'Coup de chance', emoji: '💚', teinte: 'var(--t-menthe)' },
 };
 type PartieDebout = { qui: string; e: EtatDebout; ep: Epreuve | null; ids: string[] } | null;
 export function Debout({ joueurs, r, c }: JeuProps) {

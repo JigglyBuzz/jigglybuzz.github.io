@@ -3,6 +3,8 @@ import { SalleBar, SalleModal } from '../components/Salle';
 import { room, useRoom } from '../room';
 import { avecSalle } from '../apero/logic';
 import { AppSwitch } from '../components/AppSwitch';
+import { Affiche, IconeJeu, Rideaux } from '../components/Cabaret';
+import { Mascotte } from '../components/Mascotte';
 import { EMOJIS, go, Modal, QR, usePhoneBaseUrl } from '../components/common';
 import { sfx } from '../audio';
 import { loadBank } from '../bank';
@@ -34,7 +36,7 @@ export default function AperoPage({ jeu }: { jeu?: string }) {
   const x = JEUX_APERO.find((g) => g.id === jeu);
   if (!ok) return <Entree onOk={(sansAlcool) => { if (sansAlcool) majR({ ...r, unite: 'points' }); setMajeurOk(); setOk(true); }} />;
   if (c === undefined) return <div className="app"><div className="page center muted">Chargement des jeux…</div></div>;
-  if (c === null) return <div className="app"><Haut /><div className="page narrow center"><div className="big-emoji">📡</div><h2>Les cartes n'ont pas pu être chargées</h2><p className="muted">Vérifie la connexion Internet, puis recharge la page.</p><button className="btn btn-primary" onClick={() => location.reload()}>Recharger</button></div></div>;
+  if (c === null) return <div className="app"><Haut /><div className="page narrow center"><Mascotte humeur="boude" className="loula-page" /><h2>Les cartes n'ont pas pu être chargées</h2><p className="muted">Vérifie la connexion Internet, puis recharge la page.</p><button className="btn btn-primary" onClick={() => location.reload()}>Recharger</button></div></div>;
   if (x && joueurs.length >= x.min) return <Partie key={x.id} x={x} joueurs={joueurs} r={r} c={c} />;
   return <Accueil joueurs={joueurs} aMain={aMain} setJoueurs={majJ} r={r} setR={majR} manque={x} />;
 }
@@ -48,9 +50,7 @@ export function Entree({ onOk }: { onOk: (sansAlcool: boolean) => void }) {
   return (
     <div className="app"><Haut />
       <div className="page narrow ap-entree">
-        <div className="big-emoji">🍻</div>
-        <h1>Apéro<b>Buzz</b></h1>
-        <p>Vingt mini-jeux de soirée sur un seul écran. Réservé aux adultes : certaines questions sont osées.</p>
+        <Affiche id="apero" titre={<>Apéro<b>Buzz</b></>}><p>Vingt mini-jeux de soirée sur un seul écran. Réservé aux adultes : certaines questions sont osées.</p></Affiche>
         <p className="muted">Une gorgée reste une petite gorgée. On alterne avec de l'eau, on peut toujours dire non, et personne ne reprend le volant après avoir bu.</p>
         <div className="ap-actions">
           <button className="btn btn-primary btn-big" onClick={() => onOk(false)}>Nous avons tous 18 ans ou plus</button>
@@ -85,6 +85,13 @@ function Accueil({ joueurs, aMain, setJoueurs, r, setR, manque }: { joueurs: Jou
   return (
     <div className="app"><Haut />
       <div className="page">
+        <Affiche id="apero" titre={<>Apéro<b>Buzz</b></>}>
+          <p>Vingt mini-jeux pour toute la table.</p>
+          <div className="row ap-raccourcis">
+            <button className="btn btn-primary btn-big" disabled={!jouables.length} onClick={() => lancer(hasard(jouables))}>Un jeu au hasard</button>
+            <button className="btn btn-big" onClick={() => setQr(true)}>Un seul téléphone pour tous</button>
+          </div>
+        </Affiche>
         <section className="card glass ap-config">
           <h2>Qui joue ?</h2>
           <form className="row" onSubmit={(e) => { e.preventDefault(); ajouter(); }}>
@@ -106,16 +113,12 @@ function Accueil({ joueurs, aMain, setJoueurs, r, setR, manque }: { joueurs: Jou
           <ReglagesApero r={r} setR={setR} />
         </section>
         {manque && <p className="ap-manque">Pour jouer à « {manque.nom} », il faut au moins {manque.min} personnes.</p>}
-        <div className="row ap-raccourcis">
-          <button className="btn btn-primary btn-big" disabled={!jouables.length} onClick={() => lancer(hasard(jouables))}>🎲 Un jeu au hasard</button>
-          <button className="btn btn-big" onClick={() => setQr(true)}>Un seul téléphone pour tous</button>
-        </div>
         {FAMILLES_APERO.map((f) => (
           <section key={f.nom} className="ap-famille"><h2>{f.nom}</h2>
             <div className="ap-grille">{f.jeux.map((g) => {
               const bloque = joueurs.length < g.min;
               return <button key={g.id} className="ap-jeu-c" disabled={bloque} onClick={() => lancer(g)}>
-                <span className="ap-jeu-e">{g.emoji}</span><b>{g.nom}</b><small>{g.accroche}</small>
+                <span className="ap-jeu-e"><IconeJeu id={g.id} /></span><b>{g.nom}</b><small>{g.accroche}</small>
                 {bloque ? <em>dès {g.min} personnes</em> : nTel >= 2 && g.tel ? <em>📱 {g.tel}</em> : g.passe && <em>l'écran circule</em>}
               </button>;
             })}</div>
@@ -160,15 +163,16 @@ export function Partie({ x, joueurs: tous, r, c, terminer }: { x: Jeu; joueurs: 
   const nouveaux = tous.filter((j) => !p.joueurs.some((q) => q.id === j.id));
   const { joueurs } = p;
   const { statut } = useRoom();
-  useEffect(() => { if (statut === 'active') room.annoncer({ nom: x.nom, emoji: x.emoji }); }, [statut, x]);
+  useEffect(() => { if (statut === 'active') room.annoncer({ nom: x.nom, emoji: x.emoji, id: x.id }); }, [statut, x]);
   useEffect(() => () => room.annoncer(undefined), []);
   useEcranAllume();
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
     <div className="app ap-partie" data-jeu={x.id}>
+      <Rideaux lever />
       <header className="ap-entete">
         {terminer ? <button className="btn btn-sm" onClick={() => setAide(true)}>Règles</button> : <button className="btn btn-sm" onClick={() => go('/apero')}>← Les jeux</button>}
-        <b>{x.emoji} {x.nom}</b>
+        <b className="ap-nom-jeu"><IconeJeu id={x.id} /> {x.nom}</b>
         {terminer ? <button className="btn btn-sm btn-primary" onClick={terminer}>Terminer le jeu ▶</button> : <button className="btn btn-sm" onClick={() => setAide(true)}>Règles</button>}
       </header>
       {statut === 'ailleurs' && <p className="ap-bandeau">📱 La salle est ouverte dans un autre onglet : ici, on joue sans les téléphones.</p>}

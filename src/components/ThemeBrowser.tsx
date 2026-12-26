@@ -82,7 +82,7 @@ function Row({ children }: { children: React.ReactNode }) {
 
 function ThemeCard({ item: { theme, n }, i, onPlay, onEndless }: { item: Item; i: number; onPlay: (t: Theme) => void; onEndless?: (t: Theme) => void }) {
   return (
-    <div className="theme-card stagger-up" style={{ background: `linear-gradient(135deg, ${theme.colors[0]}, ${theme.colors[1]})`, ...cssVars({ '--i': Math.min(i, 16) }) }} {...tilt}>
+    <div className="theme-card stagger-up" style={cssVars({ '--c1': theme.colors[0], '--c2': theme.colors[1], '--i': Math.min(i, 16) })} {...tilt}>
       <button className="theme-main" onClick={() => onPlay(theme)} title={`Jouer ${theme.name}`}>
         <span className="theme-emoji">{theme.emoji}</span>
         <b>{theme.name}</b>

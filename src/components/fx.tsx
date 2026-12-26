@@ -10,7 +10,7 @@ export const reduced = () => typeof window !== 'undefined' && !!window.matchMedi
 /** Variables CSS dans un style React */
 export const cssVars = (o: Record<string, string | number>) => o as CSSProperties;
 
-export const PALETTE = ['#ff3d7f', '#7c4dff', '#ffd43b', '#4dabf7', '#69db7c', '#ffa94d'];
+export const PALETTE = ['#ff7db5', '#a5e2fa', '#ffe08a', '#b39af0', '#fff2f8', '#f06aa6'];
 
 // ---------- budget de particules : jamais plus de ~80 éléments à l'écran en même temps ----------
 const MAX_DOM = 80;

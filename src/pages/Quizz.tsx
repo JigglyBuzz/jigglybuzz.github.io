@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useBank } from '../bank';
 import { sfx } from '../audio';
 import { AppSwitch } from '../components/AppSwitch';
+import { Affiche } from '../components/Cabaret';
 import { go } from '../components/common';
 import { ChoixEpreuves } from '../components/Epreuves';
 import { QuizzThemes } from '../components/QuizzThemes';
@@ -32,10 +33,9 @@ export default function QuizzPage() {
     <div className="app lib">
       <div className="toolbar"><a className="logo" href="#/host">Jiggly<b>Buzz</b></a><AppSwitch page="quizz" /><span className="spacer" /><SalleBar /></div>
       <div className="page col">
-        <div className="card glass qz-intro">
-          <h1>🧠 Quizz<b>Buzz</b></h1>
+        <Affiche id="quizz" titre={<>Quizz<b>Buzz</b></>}>
           <p>Culture générale et pop culture, avec les téléphones comme buzzers. {quizz ? `${quizz.tracks.length.toLocaleString('fr-FR')} questions, ${quizz.suites.length} thèmes surprises et ${quizz.longues.length} face à face.` : ''}</p>
-        </div>
+        </Affiche>
         {quizz && <ChoixEpreuves reglages={reglages} sansFin={!nombre} onChange={(p) => { const r = { ...reglages, ...p }; setReglages(r); garderReglagesQuizz(r); }} />}
         {quizz ? <QuizzThemes quizz={quizz} bouton="▶ Jouer" onJouer={jouer} onNombre={setNombre} /> : <p className="muted center">{bank ? 'Les questions ne sont pas encore arrivées. Recharge la page.' : 'Chargement des questions…'}</p>}
       </div>

@@ -14,6 +14,9 @@ export interface Epingle { lat: number; lon: number; emoji: string; cible?: bool
 
 const modulo = (x: number) => ((x % L) + L) % L;
 
+/** Une couleur de :root (styles.css), pour le dessin de la carte */
+const couleur = (nom: string) => getComputedStyle(document.documentElement).getPropertyValue(nom).trim();
+
 function peindre(cv: HTMLCanvasElement, f: Fond, v: Vue, epingles: Epingle[]) {
   const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
   const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
@@ -21,15 +24,16 @@ function peindre(cv: HTMLCanvasElement, f: Fond, v: Vue, epingles: Epingle[]) {
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   const ctx = cv.getContext('2d')!;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = '#16324f';
+  const [mer, terre, frontiere, encre, but, joueur] = ['--mer', '--terre', '--frontiere', '--encre', '--gold', '--buzz-2'].map(couleur);
+  ctx.fillStyle = mer;
   ctx.fillRect(0, 0, w, h);
   const z = v.z * dpr, gauche = v.x - w / z / 2, haut = v.y - h / z / 2;
   // un tour de plus de chaque côté : la Russie dépasse le bord de la carte
   for (let k = Math.floor(gauche / L) - 1; k * L < gauche + w / z + L; k++) {
     ctx.setTransform(z, 0, 0, z, (k * L - gauche) * z, -haut * z);
-    ctx.fillStyle = '#7fb77e';
+    ctx.fillStyle = terre;
     ctx.fill(f.d, 'evenodd');
-    ctx.strokeStyle = '#2f5d50';
+    ctx.strokeStyle = frontiere;
     ctx.lineWidth = (1.1 * dpr) / z;
     ctx.stroke(f.d);
   }
@@ -40,17 +44,17 @@ function peindre(cv: HTMLCanvasElement, f: Fond, v: Vue, epingles: Epingle[]) {
   const t = Math.max(26, Math.min(44, r.width / 26)) * dpr;
   if (cible) {
     const [cx, cy] = px(cible);
-    ctx.setLineDash([8 * dpr, 7 * dpr]); ctx.lineWidth = 2.5 * dpr; ctx.strokeStyle = 'rgba(18,8,31,.55)';
+    ctx.setLineDash([8 * dpr, 7 * dpr]); ctx.lineWidth = 2.5 * dpr; ctx.strokeStyle = encre;
     for (const e of epingles) if (!e.cible) { const [x, y] = px(e); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke(); }
     ctx.setLineDash([]);
   }
   for (const e of [...epingles].sort((a, b) => Number(!!a.cible) - Number(!!b.cible))) {
     const [x, y] = px(e);
-    ctx.beginPath(); ctx.arc(x, y, 5 * dpr, 0, 7); ctx.fillStyle = e.cible ? '#ffd43b' : '#ff3d7f'; ctx.fill();
-    ctx.lineWidth = 2 * dpr; ctx.strokeStyle = '#12081f'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, 5 * dpr, 0, 7); ctx.fillStyle = e.cible ? but : joueur; ctx.fill();
+    ctx.lineWidth = 2 * dpr; ctx.strokeStyle = encre; ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - t * 0.32, y - t * 0.75); ctx.lineTo(x + t * 0.32, y - t * 0.75); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.arc(x, y - t * 1.05, t * 0.52, 0, 7); ctx.fill(); ctx.stroke();
-    ctx.font = `${t * 0.62}px "Segoe UI Emoji", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#12081f';
+    ctx.font = `${t * 0.62}px "Segoe UI Emoji", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = encre;
     ctx.fillText(e.emoji, x, y - t * 1.02);
   }
 }

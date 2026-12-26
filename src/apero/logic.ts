@@ -104,10 +104,10 @@ export const rang = (v: number) => (v === 1 ? 14 : v);
 
 // ---------- Le Grand Derby ----------
 export const COUREURS = [
-  { nom: 'Le Canard', emoji: '🦆', couleur: '#ffd43b' },
-  { nom: 'La Tortue', emoji: '🐢', couleur: '#69db7c' },
-  { nom: 'Le Homard', emoji: '🦞', couleur: '#ff8787' },
-  { nom: 'La Licorne', emoji: '🦄', couleur: '#e599f7' },
+  { nom: 'Le Canard', emoji: '🦆', couleur: 'var(--t-or)' },
+  { nom: 'La Tortue', emoji: '🐢', couleur: 'var(--t-menthe)' },
+  { nom: 'Le Homard', emoji: '🦞', couleur: 'var(--t-corail)' },
+  { nom: 'La Licorne', emoji: '🦄', couleur: 'var(--t-mauve)' },
 ] as const;
 export const PISTE = 7;
 export interface PasDerby { coureur: number; delta: 1 | -1; pos: number[] }

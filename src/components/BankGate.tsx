@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { applyStats, freshLinks, getCode, loadBank, setCode, type BankState } from '../bank';
 import { pullPlayed, pullStats } from '../cloud';
 import { INTEGRE } from '../integre/etat';
+import { Mascotte } from './Mascotte';
 
 /** Pages de l'animateur : on attend la banque ; sur le site en ligne, elle demande le code JigglyBuzz la première fois. */
 export function BankGate({ children }: { children: ReactNode }) {
@@ -28,14 +29,14 @@ export function BankGate({ children }: { children: ReactNode }) {
   };
   return (
     <Center>
-      <div className="big-emoji" style={{ textAlign: 'center' }}>🔒</div>
+      <Mascotte humeur={state.locked === 'bad' ? 'boude' : 'chante'} noeud className="loula-page" />
       <h2 className="center">Code JigglyBuzz</h2>
       <p className="muted center">
         Les musiques et les jeux sont dans un espace privé. Tape le code une fois sur cet appareil : il s'en souviendra.
       </p>
-      {state.locked === 'changed' && <p className="center" style={{ color: '#ffa94d' }}>Le code JigglyBuzz a changé : tape le nouveau.</p>}
-      {state.locked === 'bad' && <p className="center" style={{ color: '#ff6b6b' }}>Code refusé, vérifie l'orthographe.</p>}
-      {state.locked === 'error' && <p className="center" style={{ color: '#ffa94d' }}>Impossible de joindre le serveur (connexion Internet ?).</p>}
+      {state.locked === 'changed' && <p className="center" style={{ color: 'var(--gold)' }}>Le code JigglyBuzz a changé : tape le nouveau.</p>}
+      {state.locked === 'bad' && <p className="center" style={{ color: 'var(--bad)' }}>Code refusé, vérifie l'orthographe.</p>}
+      {state.locked === 'error' && <p className="center" style={{ color: 'var(--gold)' }}>Impossible de joindre le serveur (connexion Internet ?).</p>}
       <form className="col" onSubmit={(e) => { e.preventDefault(); if (code.trim()) void unlock(); }}>
         <input className="input" autoFocus placeholder="Code" value={code} onChange={(e) => setCodeInput(e.target.value)}
           autoComplete="off" autoCapitalize="none" spellCheck={false} />

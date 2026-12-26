@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import QRCode from 'qrcode';
 import { CATEGORIES, DIFFICULTIES } from '../bank';
@@ -155,12 +156,12 @@ function CarteOeuvre({ card, big, yearBig, compact }: { card: Omit<Card, 'diffic
 }
 
 // ---------- Divers ----------
+/** Fenêtre au centre de l'écran. Accrochée à la page entière : sinon un parent flouté (`backdrop-filter`, comme la barre du haut) la retient et la coupe. */
 export function Modal({ children, onClose, wide }: { children: ReactNode; onClose: () => void; wide?: boolean }) {
-  return (
+  return createPortal(
     <div className="modal-back" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className={`modal ${wide ? 'wide' : ''}`}>{children}</div>
-    </div>
-  );
+    </div>, document.body);
 }
 
 /** Confettis légers : 70 pièces au plus, retirées du DOM quand elles sont tombées. `after` : attendre N ms avant de les lancer. */

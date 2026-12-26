@@ -11,12 +11,12 @@ import { JamaisTel, JuryTel, PreferesTel, QuiTel } from './Votes';
 import { Actions, Carte, Decompte, Minuteur, Texte, Tour, useClavier, useTour, type JeuProps } from '../ui';
 
 const TYPES: Record<CarteJouee['k'], { nom: string; emoji: string; teinte: string }> = {
-  defi: { nom: 'Défi', emoji: '🎯', teinte: '#ff6a3d' }, duel: { nom: 'Duel', emoji: '⚔️', teinte: '#e03131' },
-  tous: { nom: 'Tout le monde', emoji: '🍻', teinte: '#f59f00' }, vote: { nom: 'Vote', emoji: '🗳️', teinte: '#4dabf7' },
-  sort: { nom: 'Coup du sort', emoji: '🎲', teinte: '#7c4dff' }, regle: { nom: 'Nouvelle règle', emoji: '📜', teinte: '#12b886' },
-  fin: { nom: 'Fin de la règle', emoji: '🔓', teinte: '#12b886' }, jamais: { nom: "Je n'ai jamais", emoji: '🙈', teinte: '#d6336c' },
-  qui: { nom: 'Qui de nous', emoji: '👉', teinte: '#4dabf7' }, choix: { nom: 'Tu préfères', emoji: '⚖️', teinte: '#20c997' },
-  verite: { nom: 'Vérité', emoji: '💬', teinte: '#ae3ec9' }, trois: { nom: '5 secondes', emoji: '⏱️', teinte: '#ff6a3d' },
+  defi: { nom: 'Défi', emoji: '🎯', teinte: 'var(--t-corail)' }, duel: { nom: 'Duel', emoji: '⚔️', teinte: 'var(--t-rouge)' },
+  tous: { nom: 'Tout le monde', emoji: '🍻', teinte: 'var(--t-or)' }, vote: { nom: 'Vote', emoji: '🗳️', teinte: 'var(--t-bleu)' },
+  sort: { nom: 'Coup du sort', emoji: '🎲', teinte: 'var(--t-violet)' }, regle: { nom: 'Nouvelle règle', emoji: '📜', teinte: 'var(--t-menthe)' },
+  fin: { nom: 'Fin de la règle', emoji: '🔓', teinte: 'var(--t-menthe)' }, jamais: { nom: "Je n'ai jamais", emoji: '🙈', teinte: 'var(--t-rose)' },
+  qui: { nom: 'Qui de nous', emoji: '👉', teinte: 'var(--t-bleu)' }, choix: { nom: 'Tu préfères', emoji: '⚖️', teinte: 'var(--t-menthe)' },
+  verite: { nom: 'Vérité', emoji: '💬', teinte: 'var(--t-mauve)' }, trois: { nom: '5 secondes', emoji: '⏱️', teinte: 'var(--t-corail)' },
 };
 
 type PartieTournee = { qui: string; moods: string; cartes: CarteJouee[]; i: number } | null;
@@ -84,7 +84,7 @@ export function Jamais({ joueurs, r, c }: JeuProps) {
   useClavier(p.suivant);
   if (tel.tel) return <JamaisTel key={p.n} x={p.x} n={p.n} suivant={p.suivant} joueurs={joueurs} tel={tel} r={r} />;
   return <>
-    <Carte k={p.n} titre="Je n'ai jamais" emoji="🙈" teinte="#d6336c">{p.x}</Carte>
+    <Carte k={p.n} titre="Je n'ai jamais" emoji="🙈" teinte="var(--t-rose)">{p.x}</Carte>
     <p className="ap-regle"><Texte t="Ceux qui l'ont déjà fait [boivent 1]. S'il n'y a qu'une personne, elle raconte." r={r} /></p>
     <Actions><button className="btn btn-big btn-primary" onClick={p.suivant}>Suivante</button></Actions>
   </>;
@@ -96,7 +96,7 @@ export function QuiDeNous({ joueurs, r, c }: JeuProps) {
   useClavier(p.suivant);
   if (tel.tel) return <QuiTel key={p.n} x={p.x} n={p.n} suivant={p.suivant} joueurs={joueurs} tel={tel} r={r} />;
   return <>
-    <Carte k={p.n} titre="Qui de nous" emoji="👉" teinte="#4dabf7">{p.x}</Carte>
+    <Carte k={p.n} titre="Qui de nous" emoji="👉" teinte="var(--t-bleu)">{p.x}</Carte>
     <p className="ap-regle"><Texte t="La personne la plus pointée [boit 2]. En cas d'égalité, elles boivent toutes." r={r} /></p>
     <Actions><Decompte key={p.n} mot="Pointez !" /><button className="btn btn-big btn-primary" onClick={p.suivant}>Suivante</button></Actions>
   </>;
@@ -144,7 +144,7 @@ export function ActionVerite({ joueurs, r, c }: JeuProps) {
       <button className="btn btn-huge ap-ver" onClick={() => tirer('Vérité')}>💬 Vérité</button>
       <button className="btn btn-big" onClick={() => tirer(Math.random() < 0.5 ? 'Action' : 'Vérité')}>🎲 Au hasard</button>
     </Actions> : <>
-      <Carte k={x.t} titre={x.k} emoji={x.k === 'Action' ? '🔥' : '💬'} teinte={x.k === 'Action' ? '#ff6a3d' : '#ae3ec9'}>{x.t}</Carte>
+      <Carte k={x.t} titre={x.k} emoji={x.k === 'Action' ? '🔥' : '💬'} teinte={x.k === 'Action' ? 'var(--t-corail)' : 'var(--t-mauve)'}>{x.t}</Carte>
       <p className="ap-regle"><Texte t="On peut toujours refuser : [boire 3]." r={r} /></p>
       <Actions><button className="btn btn-big btn-primary" onClick={suite}>Au suivant</button><button className="btn" onClick={() => tirer(x.k)}>Autre carte</button></Actions>
     </>}
@@ -163,7 +163,7 @@ export function Tribunal({ joueurs, r, c }: JeuProps) {
   const verdict = (coupable: boolean) => { (coupable ? sfx.bad : sfx.good)(); setPhase(coupable ? 'coupable' : 'innocent'); };
   const suite = () => { setA(nouvelle()); setPhase('acte'); };
   return <>
-    <Carte k={a.n} titre="Le tribunal est ouvert" emoji="⚖️" teinte="#b08968"><Texte t={`{A}, on t'accuse d'${a.t}.`} noms={noms} r={r} /></Carte>
+    <Carte k={a.n} titre="Le tribunal est ouvert" emoji="⚖️" teinte="var(--t-or)"><Texte t={`{A}, on t'accuse d'${a.t}.`} noms={noms} r={r} /></Carte>
     {phase === 'acte' && <><p className="ap-regle"><Texte t="{B} accuse {A} pendant 20 secondes, puis {A} a 20 secondes pour se défendre. Inventez tout !" noms={noms} r={r} /></p>
       <Actions><button className="btn btn-big btn-primary" onClick={() => { sfx.unlock(); setPhase('accuse'); }}>La parole à l'accusation</button></Actions></>}
     {(phase === 'accuse' || phase === 'defend') && <>
@@ -204,7 +204,7 @@ export function Roue({ joueurs, r, c }: JeuProps) {
     <Tour j={tour.j}>{double ? ', double effet !' : undefined}</Tour>
     <div className="ap-roue-z">
       <i className="ap-fleche">▼</i>
-      <div className="ap-roue" style={{ transform: `rotate(${angle}deg)`, background: `conic-gradient(${c.ROUE.map((_, i) => `${['#ff3d7f', '#7c4dff', '#ff6a3d', '#3b5bdb'][i % 4]} ${i * part}deg ${(i + 1) * part}deg`).join(',')})` }}>
+      <div className="ap-roue" style={{ transform: `rotate(${angle}deg)`, background: `conic-gradient(${c.ROUE.map((_, i) => `${['var(--t-rose)', 'var(--t-violet)', 'var(--t-bleu)', 'var(--rideau-3)'][i % 4]} ${i * part}deg ${(i + 1) * part}deg`).join(',')})` }}>
         {c.ROUE.map((s, i) => <span key={i} style={{ transform: `rotate(${(i + 0.5) * part}deg) translateY(calc(var(--rayon) * -.76))` }}>{s.e}</span>)}
       </div>
     </div>
