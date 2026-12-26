@@ -6,9 +6,9 @@
 
 - **Le code** : dépôt GitHub `JigglyBuzz/jigglybuzz.github.io`, branche `main`. Tout est dedans : tu n'as besoin d'aucun dossier de l'ordinateur de Gabin.
 - **L'ancien site** (PartyBuzz) reste en ligne sur https://blindbuzz.github.io/, dans un autre dépôt (`BlindBuzz/blindbuzz.github.io`). N'y touche pas : les diaporamas Ouizz s'en servent encore.
-- **Le nouveau site n'est pas encore en ligne** (état au 26/12/2026). Quand il le sera, chaque changement de la branche `main` se verra tout de suite sur https://jigglybuzz.github.io/. Pour un gros changement, travaille sur une branche à toi et fais une « pull request ».
+- **Le nouveau site n'est pas encore en ligne** (état au 26/12/2026), et **ce n'est pas à toi de le publier** : quand tu as terminé, dis-le à Gabin, qui le fera mettre en ligne depuis son ordinateur. N'active ni les actions GitHub ni GitHub Pages. Une fois le site en ligne, chaque changement de la branche `main` se verra tout de suite sur https://jigglybuzz.github.io/. Pour un gros changement, travaille sur une branche à toi et fais une « pull request ».
 - **Fait** : toute la DA, sur tous les jeux et toutes les pages (accueil, réglages, parties, téléphones, fins de partie, banque, télécommande, écrans affichés dans Ouizz).
-- **Pas fait** : la mise en ligne et la nouvelle adresse (partie 8).
+- **Pas fait** : la mise en ligne à la nouvelle adresse (partie 8, pas pour toi).
 
 Le site propose neuf jeux de soirée, avec un **grand écran** (PC ou télé) et un **téléphone par joueur** (QR code). Technique : Vite, React 19, TypeScript, Vitest. **Lis d'abord `CLAUDE.md`**, à la racine : c'est la référence du projet.
 
@@ -83,7 +83,7 @@ Aujourd'hui, c'est Loula : un personnage original, une petite loir mauve qui se 
 
 - Une demande visuelle ne doit changer ni les règles, ni les points, ni la synchronisation des téléphones.
 - Regarde le résultat sur grand écran et sur téléphone (375 px de large).
-- Montre le résultat à Gabin avant toute mise en ligne.
+- Enregistre ton travail dans le dépôt (branche `main`, ou « pull request »), puis dis à Gabin en quelques lignes ce que tu as changé et ce que tu n'as pas pu vérifier.
 
 ## 6. À ne jamais casser
 
@@ -119,7 +119,7 @@ Certains robots cliquent sur des textes ou des classes CSS (`.app-tab`, `.stage-
 
 ## 8. Mettre en ligne
 
-Seulement avec l'accord de Gabin, dans cet ordre :
+**Cette partie ne te concerne pas** : la mise en ligne se fait depuis l'ordinateur de Gabin, après ton travail. Les étapes, pour mémoire :
 
 1. **Les musiques et les questions** : ajoute `https://jigglybuzz.github.io` à la liste `ORIGINS` de `supabase/functions/buzzik-bank/index.ts`, **en gardant les adresses déjà présentes**, puis fais redéployer la fonction (la commande est en haut du fichier ; elle se lance sur l'ordinateur de Gabin). Sans cela, le nouveau site s'ouvre mais aucun jeu ne charge.
 2. **Le site** : dans le dépôt, Settings, Actions, General : autorise les actions (elles sont coupées exprès). Puis Settings, Pages : source « GitHub Actions ». Relance ensuite « Déployer sur GitHub Pages » dans l'onglet Actions.
