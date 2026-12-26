@@ -1,4 +1,4 @@
-// Dans l'éditeur d'Ouizz : choisir un jeu de BlindBuzz et ses réglages pour une diapo.
+// Dans l'éditeur d'Ouizz : choisir un jeu de PartyBuzz et ses réglages pour une diapo.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FAMILLES_APERO } from '../apero/jeux';
 import { lireReglages, majeurOk, setMajeurOk } from '../apero/store';
@@ -111,7 +111,7 @@ function Musiques({ jeu, config }: { jeu: 'blind' | 'time'; config: C<'blind' | 
       <ThemeBrowser families={families} tracks={tracks} adapt={adapt} onPlay={(t) => setChoix({ nom: t.name, filtres: t.filters })} />
       <details className="card glass"><summary>⚙️ Réglages de la partie (durées, points, équipes…)</summary><SettingsForm value={reglages} onChange={setReglages} /></details>
       <details className="card glass" open={!!miens.length}><summary>💿 Un de mes blind tests BlindBuzz</summary>
-        <p className="muted small">Sur BlindBuzz, clique 📤 Exporter sur ton blind test, puis importe ici le fichier obtenu.</p>
+        <p className="muted small">Sur PartyBuzz, clique 📤 Exporter sur ton blind test, puis importe ici le fichier obtenu.</p>
         <div className="chips">{miens.map((t) => <button key={t.id} className={`chip-btn ${choix.pistes?.join() === t.trackIds.join() ? 'on' : ''}`} onClick={() => { setChoix({ nom: t.name, pistes: t.trackIds }); setReglages(reglagesJeu(jeu, t.settings)); }}>{t.name} <small>{t.trackIds.length}</small></button>)}
           <button className="chip-btn" onClick={() => fichier.current?.click()}>📥 Importer un fichier</button></div>
         <input ref={fichier} type="file" accept=".json" hidden onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) { await importTests(f).catch(() => 0); setTests(listTests()); } }} />

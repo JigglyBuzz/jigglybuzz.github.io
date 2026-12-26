@@ -1,7 +1,7 @@
-// BlindBuzz affiché dans un cadre par Ouizz (adresses #/integre/…). Décidé une fois au chargement de la page : un cadre ne change pas de rôle.
+// PartyBuzz affiché dans un cadre par Ouizz (adresses #/integre/…). Décidé une fois au chargement de la page : un cadre ne change pas de rôle.
 export const INTEGRE = typeof location !== 'undefined' && location.hash.startsWith('#/integre');
 
-/** Ce qui est gardé pendant une partie jouée dans Ouizz ne doit pas se mélanger avec la soirée BlindBuzz du même navigateur */
+/** Ce qui est gardé pendant une partie jouée dans Ouizz ne doit pas se mélanger avec la soirée PartyBuzz du même navigateur */
 export const cleGardee = (cle: string) => (INTEGRE ? cle.replace(/^buzzik\./, 'buzzik.integre.') : cle);
 
 /** Navigateur réglé pour bloquer le stockage des cadres : on garde les données en mémoire, le temps de la page */

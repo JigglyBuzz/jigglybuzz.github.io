@@ -4,6 +4,7 @@ import { origineAcceptee, type DepuisOuizz, type Role, type VersOuizz } from './
 
 /** le site qui nous a parlé en premier, une fois vérifié : on ne répond qu'à lui */
 let origine = '';
+// `app: 'blindbuzz'` = ancien nom du site, gardé exprès : Ouizz n'écoute que celui-là. Ne pas le renommer.
 export const envoyer = (m: VersOuizz) => { if (origine) window.parent.postMessage({ app: 'blindbuzz', ...m }, origine); };
 
 type Init = Extract<DepuisOuizz, { t: 'init' }>;

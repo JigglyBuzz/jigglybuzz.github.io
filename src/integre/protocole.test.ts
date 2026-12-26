@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { lignesDeJeu, lignesDePartie, lireConfig, origineAcceptee } from './protocole';
 
-describe('sites autorisés à afficher BlindBuzz', () => {
+describe('sites autorisés à afficher PartyBuzz', () => {
   it('Ouizz et le PC de développement, personne d\'autre', () => {
     expect(origineAcceptee('https://gab1point0.github.io', false)).toBe(true);
     expect(origineAcceptee('http://localhost:5200', false)).toBe(true);

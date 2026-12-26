@@ -28,7 +28,7 @@ export function Nav({ active }: { active: 'tests' | 'bank' }) {
   const app = useApp();
   return (
     <div className="toolbar">
-      <a className="logo" href="#/host">{app === 'time' ? 'Time' : 'Blind'}<b>Buzz</b></a>
+      <a className="logo" href="#/host">Party<b>Buzz</b></a>
       <AppSwitch />
       <button className={`btn btn-ghost ${active === 'tests' ? 'active' : ''}`} onClick={() => go('/host')}>🎵 Mes blind tests</button>
       <button className={`btn btn-ghost ${active === 'bank' ? 'active' : ''}`} onClick={() => go('/banque')}>📚 Banque{bank ? ` (${bank.tracks.length})` : ''}</button>

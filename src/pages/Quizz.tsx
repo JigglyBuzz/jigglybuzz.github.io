@@ -30,7 +30,7 @@ export default function QuizzPage() {
   };
   return (
     <div className="app lib">
-      <div className="toolbar"><a className="logo" href="#/quizz">Quizz<b>Buzz</b></a><AppSwitch page="quizz" /><span className="spacer" /><SalleBar /></div>
+      <div className="toolbar"><a className="logo" href="#/host">Party<b>Buzz</b></a><AppSwitch page="quizz" /><span className="spacer" /><SalleBar /></div>
       <div className="page col">
         <div className="card glass qz-intro">
           <h1>🧠 Quizz<b>Buzz</b></h1>

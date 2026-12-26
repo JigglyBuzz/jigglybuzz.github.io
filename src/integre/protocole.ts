@@ -1,4 +1,4 @@
-// Contrat entre Ouizz (le quiz, qui affiche le cadre) et BlindBuzz (dans le cadre). Copie côté Ouizz : src/blindbuzz.ts — à changer ensemble.
+// Contrat entre Ouizz (le quiz, qui affiche le cadre) et PartyBuzz (dans le cadre). Copie côté Ouizz : src/blindbuzz.ts — à changer ensemble.
 //   #/integre/choix  : dans l'éditeur d'Ouizz, on choisit le jeu et ses réglages -> message « choix »
 //   #/integre/partie : sur le grand écran, la partie elle-même -> « fin » avec le classement, puis « suite » quand on clique « Continuer le quiz »
 //   #/integre/tel    : sur chaque téléphone, qui entre tout seul avec le pseudo d'Ouizz
@@ -19,7 +19,7 @@ export type ConfigIntegree =
   | { jeu: JeuTel; o: Record<string, unknown> }
   | { jeu: 'apero'; mini: string; r: Reglages };
 
-/** Ce qu'Ouizz affiche de ce choix. `auto` : BlindBuzz sait dire qui a gagné ; sinon l'animateur le choisit. */
+/** Ce qu'Ouizz affiche de ce choix. `auto` : PartyBuzz sait dire qui a gagné ; sinon l'animateur le choisit. */
 export interface ResumeIntegre { jeu: string; emoji: string; titre: string; details: string[]; min: number; auto: boolean }
 
 /** `on` : son téléphone est connecté à Ouizz en ce moment */
@@ -40,7 +40,7 @@ export type DepuisOuizz =
   | { t: 'joueurs'; joueurs: JoueurIntegre[] }
   | { t: 'son'; coupe: boolean };
 
-/** Les sites qui ont le droit de piloter BlindBuzz dans un cadre */
+/** Les sites qui ont le droit de piloter PartyBuzz dans un cadre */
 export function origineAcceptee(o: string, dev: boolean): boolean {
   if (o === 'https://gab1point0.github.io') return true;
   if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return true;

@@ -26,7 +26,7 @@ const PageIntegre = lazy(() => import('./integre/Page'));
 //   #/quizz       -> QuizzBuzz : choix des thèmes (la partie se joue ensuite dans #/run/<id>)
 //   #/avant, #/bluff, #/draw, #/mime, #/geo, #/pop -> jeux à téléphones (src/jeux) ; ?l=1 = salle de test
 //   #/apero[/jeu] -> ApéroBuzz, mini-jeux de soirée
-//   #/integre/choix, /partie, /tel -> BlindBuzz dans un cadre d'Ouizz (src/integre)
+//   #/integre/choix, /partie, /tel -> PartyBuzz dans un cadre d'Ouizz (src/integre)
 const ANIMATEUR = ['host', 'banque', 'edit', 'run', 'apero', 'quizz', 'avant', 'bluff', 'draw', 'mime', 'geo', 'pop'];
 
 export function App() {

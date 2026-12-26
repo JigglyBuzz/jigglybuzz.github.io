@@ -41,7 +41,7 @@ export default function AperoPage({ jeu }: { jeu?: string }) {
 
 function Haut() {
   if (INTEGRE) return null;
-  return <div className="toolbar"><a className="logo" href="#/apero">Apéro<b>Buzz</b></a><AppSwitch page="apero" /><span className="spacer" /><SalleBar /></div>;
+  return <div className="toolbar"><a className="logo" href="#/host">Party<b>Buzz</b></a><AppSwitch page="apero" /><span className="spacer" /><SalleBar /></div>;
 }
 
 export function Entree({ onOk }: { onOk: (sansAlcool: boolean) => void }) {
@@ -126,7 +126,7 @@ function Accueil({ joueurs, aMain, setJoueurs, r, setR, manque }: { joueurs: Jou
       {salleOuverte && <SalleModal onClose={() => setSalleOuverte(false)} />}
       {qr && <Modal onClose={() => setQr(false)}>
         <h2>Un seul téléphone pour tous</h2>
-        <p className="muted">Le téléphone remplace le grand écran et passe de main en main. Scanne, tape le code BlindBuzz une fois, puis ajoute les prénoms.</p>
+        <p className="muted">Le téléphone remplace le grand écran et passe de main en main. Scanne, tape le code PartyBuzz une fois, puis ajoute les prénoms.</p>
         <div className="ap-qr"><QR text={`${base}#/apero`} size={210} /></div>
         <button className="btn" onClick={() => setQr(false)}>Fermer</button>
       </Modal>}
