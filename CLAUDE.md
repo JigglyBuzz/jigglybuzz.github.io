@@ -1,10 +1,12 @@
-# PartyBuzz (ex-BlindBuzz, ex-Buzzik) — notes pour Claude
+# JigglyBuzz (ex-PartyBuzz, ex-BlindBuzz, ex-Buzzik) — notes pour Claude
 
 **Adresse** : https://blindbuzz.github.io/ (dépôt `BlindBuzz/blindbuzz.github.io`, organisation créée par Gabin le 15/12/2026,
 déploiement à chaque push). L'ancienne adresse gab1point0.github.io/buzzik = dépôt `Gab1point0/buzzik` (copie de
 `tools/ancienne-adresse/index.html`) qui redirige en emportant les données du navigateur (`#import=`, lu par `src/migrate.ts`).
 **Nom** (demande de Gabin, 26/12/2026) : le SITE s'appelle PartyBuzz ; **BlindBuzz = seulement le jeu de musique** (comme TimeBuzz, PopBuzz…).
 Changer de nom ou d'adresse ne doit jamais casser les diaporamas Ouizz déjà faits : `app: 'blindbuzz'` (postMessage), le type de diapo `blindbuzz` et les réglages gardés dans la diapo ne se renomment pas. Une diapo n'enregistre aucune adresse.
+**JigglyBuzz** (26/12/2026, branche `jigglybuzz`, pas encore en ligne) : nouveau nom du site et DA « cabaret de minuit », version sombre seule. Couleurs : `:root` de `styles.css` ; décor, buzzer et onglets : `src/cabaret.css`
+(chargé après, il gagne) et `components/Cabaret.tsx` ; mascotte Loula : `components/Mascotte.tsx` et nulle part ailleurs. Bleu clair = texte foncé (`--encre`). Où changer quoi : `../JigglyBuzz-dossier/BRIEF.md`.
 Les noms internes restent « buzzik » (clés localStorage `buzzik.*`, bucket, fonction `buzzik-bank`, canal temps réel) : ne pas les changer.
 
 Blind test en direct entre amis (nom provisoire « Buzzik »), même principe que Ouizz (`../Ouizz`) : un **grand écran**
@@ -198,7 +200,7 @@ Un seul code, une seule connexion et les mêmes joueurs pour TOUS les jeux du si
 - Tests : `room.test.ts`, `node tests/e2e-soiree.mjs` (soirée entière BlindBuzz -> ApéroBuzz -> TimeBuzz ; `--online` = vrai réseau).
 
 ## Dans Ouizz (24/12/2026, demande de Gabin : « intégrer les jeux de BlindBuzz dans les diaporamas » d'Ouizz)
-Une diapo « Jeu PartyBuzz » d'Ouizz (`../Ouizz`) affiche ce site dans un cadre ; aucun jeu n'est recopié là-bas. Tout est dans `src/integre/` :
+Une diapo « Jeu PartyBuzz » (nom affiché dans Ouizz, pas encore changé là-bas) d'Ouizz (`../Ouizz`) affiche ce site dans un cadre ; aucun jeu n'est recopié là-bas. Tout est dans `src/integre/` :
 - `#/integre/choix` (éditeur d'Ouizz : `Choix.tsx`, 10 onglets), `#/integre/partie` (grand écran : `Partie.tsx`, écran d'attente puis le jeu), `#/integre/tel`
   (téléphone : `Controller` avec le pseudo d'Ouizz, sans code à taper). Échanges par `postMessage` : `protocole.ts` = contrat, **copié dans `Ouizz/src/blindbuzz.ts`,
   à changer des deux côtés ensemble**. `origineAcceptee` : seuls Ouizz en ligne et le PC de développement peuvent piloter le cadre.

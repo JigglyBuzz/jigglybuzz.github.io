@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { bankUrl, freshLinks, useBank } from '../bank';
 import { buzzSound, sfx, TrackPlayer } from '../audio';
+import { Rideaux } from '../components/Cabaret';
+import { Mascotte } from '../components/Mascotte';
 import { CardView, Confetti, go, Modal, PlayerChip, QR, Ring, useNow, usePhoneBaseUrl } from '../components/common';
 import { Burst, CountUp, cssVars, Delayed, RankArrow, reduced, useFlip, useGrow, useStandings, type StandingRow } from '../components/fx';
 import { HintPill } from '../components/Hint';
@@ -256,6 +258,7 @@ export function Stage({ game }: { game: HostGame }) {
   return (
     <div className={`app stage phase-${pub.phase} mode-${pub.mode} ${pub.special ? `special-${pub.special}` : ''} ${badOn ? 'bad-on' : ''}`} data-phase={pub.phase}>
       <div className="stage-bg" />
+      <Rideaux key={pub.phase === 'lobby' ? 'salle' : 'partie'} lever={pub.phase !== 'lobby'} />
       {ailleurs && <SalleAilleurs />}
       {badK > 0 && badOn && <div key={badK} className="bad-flash" />}
       <header className="stage-top">
@@ -482,6 +485,7 @@ function Listen({ pub, game, audioState }: { pub: PubState; game: HostGame; audi
         <div className="buzz-overlay">
           <div className="buzz-flash" />
           <span className="buzz-wave" aria-hidden /><span className="buzz-wave w2" aria-hidden />
+          <div className="buzz-scene"><i className="faisceau" aria-hidden />
           <div className="buzz-card">
             <div className="buzz-emoji">{buzzer.emoji}</div>
             <div className="buzz-name">{buzzer.name}</div>
@@ -500,6 +504,8 @@ function Listen({ pub, game, audioState }: { pub: PubState; game: HostGame; audi
               {pub.special === 'bonus' && <button className="btn btn-good" onClick={() => game.judge(buzzer.pid, true, true)}>✅ + artiste</button>}
               <button className="btn btn-bad" onClick={() => game.judge(buzzer.pid, false)}>❌ Mauvaise réponse</button>
             </div>
+          </div>
+          <Mascotte humeur="surprise" />
           </div>
         </div>
       )}

@@ -62,7 +62,7 @@ export default function PageJeu({ jeu, local }: { jeu: string; local: boolean })
 }
 
 type Def = JeuDef<object>;
-const Haut = ({ x }: { x: Def }) => <div className="toolbar"><a className="logo" href="#/host">Party<b>Buzz</b></a><AppSwitch page={x.id === 'avant' ? 'time' : x.id} /><span className="spacer" /><SalleBar /></div>;
+const Haut = ({ x }: { x: Def }) => <div className="toolbar"><a className="logo" href="#/host">Jiggly<b>Buzz</b></a><AppSwitch page={x.id === 'avant' ? 'time' : x.id} /><span className="spacer" /><SalleBar /></div>;
 
 function Reglages({ x, c, o, setO, local, lancer, presents, reprendre }: { x: Def; c: ContenuJeux; o: object; setO: (o: object) => void; local: boolean; lancer: () => void; presents: Joueur[]; reprendre?: () => void }) {
   const v = useRoom();

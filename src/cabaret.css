@@ -1,0 +1,96 @@
+/* JigglyBuzz — le décor « cabaret de minuit ». Les couleurs viennent de :root (styles.css), rien n'est à changer ici pour une autre teinte. */
+
+/* ---------- lettres ---------- */
+body { font-synthesis-weight: none; }
+/* Limelight ne sert qu'aux grands titres : le petit et le long restent en Outfit */
+.work-title, .trophy-title, .year-row .yr-guess, .sp-label, .modal h1 { font-family: var(--font); font-weight: 800; }
+h1, .logo, .buzz-name { font-weight: 400; letter-spacing: 0; }
+.logo { color: var(--accent2); }
+.logo b { background: none; color: inherit; font-weight: inherit; }
+
+/* ---------- boutons ---------- */
+.btn { border-radius: 26px; }
+.btn-big, .btn-huge { border-radius: 40px; }
+.btn-primary { background: var(--accent2); color: var(--encre); box-shadow: none; font-weight: 800; }
+.seg-btn { border-radius: 20px; }
+.seg-btn.on, .bc-toggle.on, .encore-btn.on, .ap-dix button.on { background: var(--accent2); color: var(--encre); }
+.cover-back, .vinyl-label, .podium-block { color: var(--encre); }
+/* texte foncé sur les fonds clairs (rose, bleu clair) */
+.encore-banner, .tr-play.on, .qz-epreuve.on .qz-ep-rang, .ap-jeu.dos { color: var(--encre); }
+.time-banner h1 b, .qz-intro h1 b, .jx-titre h1 b { background: none; color: var(--accent2); font-weight: inherit; }
+.card { border-radius: 22px; }
+
+/* ---------- rideaux ---------- */
+.rideaux { --bord: 64px; position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 6; border-radius: inherit; }
+.rideau { position: absolute; top: 0; bottom: 0; width: var(--bord); background: repeating-linear-gradient(90deg, var(--rideau-1) 0 20px, var(--rideau-2) 36px, var(--rideau-3) 52px, var(--rideau-1) 74px); }
+.rideau.g { left: 0; } .rideau.d { right: 0; transform: scaleX(-1); }
+.feston { position: absolute; left: 0; right: 0; top: 0; height: 32px; background: radial-gradient(ellipse 30px 28px at 30px 0, var(--rideau-1) 0 80%, var(--rideau-3) 81% 98%, transparent 100%) 0 0 / 60px 32px repeat-x; }
+.lever .rideau { animation: rideau 1s .1s cubic-bezier(.6, 0, .2, 1) backwards; }
+@keyframes rideau { from { width: 50.5%; } }
+
+/* ---------- scène de l'accueil ---------- */
+.scene { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: stretch; min-height: 440px; border-radius: 22px; overflow: hidden; background: radial-gradient(ellipse 520px 460px at 74% 55%, var(--scene-1) 0, var(--scene-2) 50%, var(--scene-3) 100%); }
+.scene-texte { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 56px 0 36px 98px; }
+.scene h1 { font-size: clamp(2.3em, 4.6vw, 3.7em); line-height: 1.06; text-wrap: balance; }
+.scene .express, .scene .annee-carte { padding: 0; border: 0; background: none; backdrop-filter: none; gap: 12px; }
+.scene .btn-huge { padding: 16px 28px; font-size: 1.4em; }
+.scene .express-go small, .scene .annee-go small { font-size: .6em; }
+.scene .express-opts { flex: 1 1 100%; flex-flow: row wrap; }
+.scene .seg-btn { background: rgba(29, 20, 64, .62); } .scene .seg-btn.on { background: var(--accent2); }
+.annee-carte { border-color: var(--line); }
+.annee-go { background: linear-gradient(120deg, #dc3a7e, #a92b70); border-color: transparent; }
+.scene-artiste { position: relative; margin-right: 64px; display: flex; align-items: flex-end; justify-content: center; }
+.scene-artiste .mascotte { position: relative; width: min(94%, 340px); margin-bottom: 38px; transform-origin: 46% 92%; animation: chanter 2.4s ease-in-out infinite; }
+.faisceau { position: absolute; left: 50%; top: 0; bottom: 34px; width: min(100%, 400px); translate: -54% 0; background: linear-gradient(var(--projecteur-1), var(--projecteur-2)); clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); }
+.rond { position: absolute; left: 50%; bottom: 22px; width: min(100%, 370px); height: 48px; translate: -54% 0; border-radius: 50%; background: var(--projecteur-1); }
+.scene-lumieres { position: absolute; inset: 0 64px 0 58%; background-image: radial-gradient(circle, var(--accent2) 0 3px, transparent 4px), radial-gradient(circle, var(--accent2) 0 2px, transparent 3px); background-size: 190px 170px, 230px 210px; background-position: 40px 20px, 130px 90px; opacity: .55; }
+@keyframes chanter { 50% { transform: rotate(-2.5deg) scale(1.025, .985); } }
+
+/* ---------- onglets des jeux ---------- */
+.app-tabs { gap: 8px; padding: 0; border: 0; border-radius: 0; background: none; }
+.app-tab { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 12px 7px; border-radius: 14px 14px 4px 4px; background: var(--card); border-bottom: 4px solid var(--accent2); font-weight: 600; opacity: 1; }
+.app-tab:hover { background: var(--card2); }
+.app-tab.on { background: var(--accent2); color: var(--encre); }
+.icone-jeu { width: 26px; height: 26px; }
+
+/* ---------- le buzzer du téléphone ---------- */
+.buzzer { background: radial-gradient(circle at 38% 30%, var(--buzz-1), var(--buzz-2) 60%, var(--buzz-3)); font-size: 3.5em; letter-spacing: 0; margin: 12px 12px 24px;
+  box-shadow: 0 0 0 12px var(--accent2), 0 16px 0 11px var(--buzz-socle), 0 0 80px color-mix(in srgb, var(--buzz-2) 55%, transparent); }
+.buzzer:active, .buzzer.pressed { transform: translateY(12px) scale(.98); box-shadow: 0 0 0 12px var(--accent2), 0 4px 0 11px var(--buzz-socle), 0 0 40px color-mix(in srgb, var(--buzz-2) 40%, transparent); }
+.buzzer.locked { box-shadow: 0 0 0 12px #6b6390, 0 10px 0 11px #2a2350; }
+.ripple { border-color: var(--accent2); background: color-mix(in srgb, var(--buzz-2) 25%, transparent); }
+.tel-loula { width: 128px; margin-top: 4px; }
+@media (max-height: 700px) { .tel-loula { display: none; } }
+.join-loula { width: 170px; margin: 0 auto -6px; }
+
+/* ---------- le buzz sur le grand écran ---------- */
+.stage > .rideaux { --bord: 46px; }
+.stage-top { padding: 40px 66px 8px; } .stage-foot { padding: 10px 62px 14px; } .stage-main { padding: 0 66px; }
+.stage-main > .hint-pill { left: 66px; } .stage-main > .encore-count { right: 66px; }
+.stage-bg { background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--scene-2) 75%, transparent), transparent 62%); }
+.phase-buzz .stage-bg { background: radial-gradient(circle at 50% 50%, var(--scene-1), var(--scene-2) 45%, transparent 78%); }
+.buzz-flash { background: radial-gradient(circle at 50% 50%, #fff, color-mix(in srgb, var(--buzz-2) 65%, transparent) 50%, color-mix(in srgb, var(--buzz-2) 35%, transparent)); }
+.listen > :not(.buzz-overlay) { transition: opacity .3s; } .phase-buzz .listen > :not(.buzz-overlay) { opacity: .15; }
+.buzz-wave { border-color: var(--accent2); }
+.buzz-scene { position: relative; display: flex; align-items: flex-end; }
+.buzz-scene .faisceau { top: -30vh; bottom: -24px; width: 130%; translate: -50% 0; animation: fade-in .5s ease-out both; }
+.buzz-card { background: var(--card); border: 3px solid var(--accent2); border-radius: 28px; box-shadow: 0 30px 90px rgba(10, 4, 40, .55); }
+.buzz-name { font-size: 5em; line-height: 1.1; color: var(--accent2); }
+.buzz-scene .mascotte { position: absolute; left: calc(100% - 26px); bottom: -12px; width: 230px; animation: buzz-in .75s .15s var(--ease-spring) both; }
+@media (max-width: 1150px) { .buzz-scene .mascotte { display: none; } }
+
+/* le champ de recherche des thèmes doit montrer tout son texte d'aide */
+.theme-search { flex-basis: 420px; }
+
+/* ---------- petits écrans ---------- */
+@media (max-width: 900px) {
+  .rideaux { --bord: 26px; } .stage > .rideaux { --bord: 14px; }
+  .stage-main > .hint-pill { left: 24px; } .stage-main > .encore-count { right: 24px; }
+  .stage-top, .stage-foot, .stage-main { padding-left: 24px; padding-right: 24px; } .stage-top { flex-wrap: wrap; }
+  .scene { grid-template-columns: 1fr; }
+  .scene-texte { order: 2; padding: 4px 42px 30px; text-align: center; }
+  .scene-artiste { margin: 0; padding-top: 34px; } .scene-artiste .mascotte { width: 190px; margin-bottom: 24px; } .faisceau { width: 260px; } .rond { width: 230px; height: 32px; bottom: 12px; }
+  .scene .express-opts { justify-content: center; }
+}
+@media (max-width: 480px) { .icone-jeu { width: 22px; height: 22px; } }
+@media (prefers-reduced-motion: reduce) { .scene-artiste .mascotte, .buzz-scene .mascotte { animation: none !important; } }

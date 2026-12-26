@@ -1,4 +1,4 @@
-// PartyBuzz dans un cadre d'Ouizz : #/integre/choix, #/integre/partie, #/integre/tel (contrat : protocole.ts)
+// JigglyBuzz dans un cadre d'Ouizz : #/integre/choix, #/integre/partie, #/integre/tel (contrat : protocole.ts)
 import { lazy, Suspense, useState, type ReactNode } from 'react';
 import { couperSon } from '../audio';
 import { Controller } from '../pages/Player';
@@ -16,7 +16,7 @@ export default function PageIntegre({ role }: { role: string }) {
 
 const Message = ({ children }: { children: ReactNode }) => <div className="app phone"><div className="phone-join col center">{children}</div></div>;
 const Attente = () => <Message><div className="big-emoji spin-slow">🎵</div><p className="muted">Le jeu arrive…</p></Message>;
-const Seul = () => <Message><div className="big-emoji">🧩</div><h2>Cette page s'ouvre depuis Ouizz</h2><p className="muted">Ajoute une diapo « Jeu PartyBuzz » dans un quiz.</p><a className="btn" href="./">Aller sur PartyBuzz</a></Message>;
+const Seul = () => <Message><div className="big-emoji">🧩</div><h2>Cette page s'ouvre depuis Ouizz</h2><p className="muted">Ajoute une diapo « Jeu JigglyBuzz » dans un quiz.</p><a className="btn" href="./">Aller sur JigglyBuzz</a></Message>;
 
 function PageChoix() {
   const { init, seul } = usePont('choix');
@@ -32,7 +32,7 @@ function Partie0() {
   return seul ? <Seul /> : !init ? <Attente /> : <Suspense fallback={<Attente />}><Partie init={init} joueurs={joueurs ?? init.joueurs} /></Suspense>;
 }
 
-/** Le téléphone : même écran qu'une soirée PartyBuzz, sans pseudo à taper ni code */
+/** Le téléphone : même écran qu'une soirée JigglyBuzz, sans pseudo à taper ni code */
 function PageTel() {
   const { init, seul } = usePont('tel');
   const [sorti, setSorti] = useState(false);

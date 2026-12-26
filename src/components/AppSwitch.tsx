@@ -1,4 +1,5 @@
 import { getApp, setApp, useApp } from '../appMode';
+import { IconeJeu } from './Cabaret';
 import { go } from './common';
 
 export const JEUX = [
@@ -29,7 +30,7 @@ export function AppSwitch({ page }: { page?: Id }) {
             if (getApp() !== j.id) setApp(j.id);
             if (page) go('/host');
           }}>
-          <span>{j.emoji}</span> {j.nom}
+          <IconeJeu id={j.id} /> {j.nom}
         </button>
       ))}
     </div>

@@ -1,9 +1,10 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { filtersFor, settingsFor, useApp } from '../appMode';
 import { CATEGORIES, CATEGORY_LIST, useBank } from '../bank';
 import { AnneeCarte } from '../components/AnneeCarte';
 import { familiesFor } from '../themes';
 import { AppSwitch } from '../components/AppSwitch';
+import { Scene } from '../components/Cabaret';
 import { SalleBar } from '../components/Salle';
 import { ThemeBrowser } from '../components/ThemeBrowser';
 import { go, Modal, getPhoneUrlSetting, setPhoneUrlSetting } from '../components/common';
@@ -28,7 +29,7 @@ export function Nav({ active }: { active: 'tests' | 'bank' }) {
   const app = useApp();
   return (
     <div className="toolbar">
-      <a className="logo" href="#/host">Party<b>Buzz</b></a>
+      <a className="logo" href="#/host">Jiggly<b>Buzz</b></a>
       <AppSwitch />
       <button className={`btn btn-ghost ${active === 'tests' ? 'active' : ''}`} onClick={() => go('/host')}>🎵 Mes blind tests</button>
       <button className={`btn btn-ghost ${active === 'bank' ? 'active' : ''}`} onClick={() => go('/banque')}>📚 Banque{bank ? ` (${bank.tracks.length})` : ''}</button>
@@ -68,14 +69,13 @@ export function LibraryPage() {
     <div className="app lib">
       <Nav active="tests" />
       <div className="page col">
-        {app === 'time' && (
+        <QuickStart tracks={bank?.tracks ?? []} apres={app === 'time' && (
           <div className="card time-banner glass">
             <h1>⏱️ Time<b>Buzz</b></h1>
             <p>Ici, <b>l'œuvre est affichée dès le début</b> : il faut trouver <b>l'année de sortie</b> ! Chacun tape une seule année sur son téléphone : plus on est proche, plus on marque.</p>
             <button className="btn btn-big time-avant" onClick={() => go('/avant')}>⏳ Avant ou après ? <small>Lequel est sorti en premier ? Une erreur et c'est fini.</small></button>
           </div>
-        )}
-        <QuickStart tracks={bank?.tracks ?? []} />
+        )} />
         <SoireeCard />
         <Generator tracks={bank?.tracks ?? []} />
 
@@ -122,7 +122,7 @@ const KEY_COUNT = 'buzzik.express.count';
 const KEY_MODE = 'buzzik.express.mode';
 const KEY_HIDE = 'buzzik.gen.hide';
 
-function QuickStart({ tracks }: { tracks: Track[] }) {
+function QuickStart({ tracks, apres }: { tracks: Track[]; /** juste sous la scène */ apres?: ReactNode }) {
   const app = useApp();
   const time = app === 'time';
   const [count, setCount] = useState<number>(() => {
@@ -155,8 +155,8 @@ function QuickStart({ tracks }: { tracks: Track[] }) {
 
   return (
     <>
-      {!time && <AnneeCarte tracks={tracks} onChoisir={(t) => launch(t.name, t.filters, count)} />}
-      <div className="card express glass">
+      <Scene titre={time ? "C’était en quelle année ?" : 'Qui tiendra toute la nuit ?'}>
+      <div className="express">
         <button className="btn btn-primary btn-huge express-go" disabled={!tracks.length} onClick={express}>
           ⚡ Partie express <small>{time ? `${count} musiques : trouve l'année !` : `${count} musiques, on y va !`}</small>
         </button>
@@ -174,6 +174,9 @@ function QuickStart({ tracks }: { tracks: Track[] }) {
             )}
         </div>
       </div>
+      {!time && <AnneeCarte tracks={tracks} onChoisir={(t) => launch(t.name, t.filters, count)} />}
+      </Scene>
+      {apres}
 
       <ThemeBrowser families={families} tracks={tracks} adapt={adapt}
         onPlay={(t) => launch(t.name, t.filters, t.count ?? 20)} onEndless={(t) => launch(`${t.name} (sans fin)`, t.filters, 0, true)} />

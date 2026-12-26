@@ -13,6 +13,8 @@
     "demo": "node scripts/make-demo.mjs"
   },
   "dependencies": {
+    "@fontsource/limelight": "^6.0.0",
+    "@fontsource/outfit": "^6.0.0",
     "@supabase/supabase-js": "^2.119.0",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",

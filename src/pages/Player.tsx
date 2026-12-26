@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CardView, Confetti, EMOJIS, go, Ring, useClockOffset, useNow } from '../components/common';
+import { Mascotte } from '../components/Mascotte';
 import { Burst, CountUp, EmojiRain } from '../components/fx';
 import { HintPill } from '../components/Hint';
 import { SpecialBadge, SpecialBanner } from '../components/Special';
@@ -47,7 +48,8 @@ export function JoinPage() {
   return (
     <div className="app phone">
       <div className="phone-join col">
-        <div className="logo big">Party<b>Buzz</b></div>
+        <Mascotte className="join-loula" noeud />
+        <div className="logo big">Jiggly<b>Buzz</b></div>
         <p className="muted center">Entre le code affiché sur le grand écran</p>
         <input className="input pin-input" inputMode="numeric" maxLength={6} placeholder="PIN" value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))} />
         <button className="btn btn-primary btn-big" disabled={pin.length !== 6} onClick={() => go(`/j/${pin}`)}>Continuer</button>
@@ -104,7 +106,8 @@ function NameForm({ pin, onDone }: { pin: string; onDone: (m: Me) => void }) {
   return (
     <div className="app phone">
       <form className="phone-join col" onSubmit={(e) => { e.preventDefault(); submit(); }}>
-        <div className="logo big">Party<b>Buzz</b></div>
+        <Mascotte className="join-loula" noeud />
+        <div className="logo big">Jiggly<b>Buzz</b></div>
         <div className="muted center small">Salle {pin} · tu restes connecté pour toute la soirée</div>
         <button type="button" className="avatar-btn" onClick={() => setPick(!pick)}>{emoji}</button>
         {pick && (
@@ -498,7 +501,7 @@ function BuzzerPad({ pub, me, offset, sent, answer, onBuzz, onPeek, onJudge }: {
   }
 
   if (blocked) {
-    return <div className="col center"><div className="buzzer locked"><span className="lock-ico">🔒</span></div><h2 className="pop">Bloqué pour cette {pub.target === 'culture' ? 'question' : 'musique'}</h2><p className="muted">Les autres peuvent encore buzzer.</p></div>;
+    return <div className="col center"><div className="buzzer locked"><span className="lock-ico">🔒</span></div><h2 className="pop">Bloqué pour cette {pub.target === 'culture' ? 'question' : 'musique'}</h2><p className="muted">Les autres peuvent encore buzzer.</p><Mascotte className="tel-loula" humeur="boude" /></div>;
   }
   const waiting = sent && Date.now() - sent < 2500;
   return (
@@ -512,10 +515,11 @@ function BuzzerPad({ pub, me, offset, sent, answer, onBuzz, onPeek, onJudge }: {
           window.setTimeout(() => setRipples((l) => l.filter((x) => x !== id)), 800);
           onBuzz();
         }}>
-          BUZZ
+          Buzz
         </button>
       </div>
       <p className="muted">{paused ? 'Pause…' : waiting ? '…' : 'Appuie dès que tu sais !'}</p>
+      <Mascotte className="tel-loula" humeur={paused ? 'dort' : waiting ? 'surprise' : 'chante'} noeud />
     </div>
   );
 }
