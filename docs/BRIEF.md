@@ -54,15 +54,22 @@ Si tu ne peux pas lancer le site, modifie le code, puis dis à Gabin ce que tu n
 
 ### La mascotte dans le code
 
-`<Mascotte humeur="chante" noeud className="…" />` : c'est la seule porte d'entrée. Garde le nom du composant, ses cinq humeurs et le cadre `viewBox="0 0 325 300"`, et tous les écrans suivront sans autre changement. La taille se règle en CSS, sur la classe donnée.
+`<Mascotte humeur="chante" noeud className="…" />` : c'est la seule porte d'entrée. Garde le nom du composant, ses huit humeurs et le cadre `viewBox="0 0 325 300"`, et tous les écrans suivront sans autre changement. La taille se règle en CSS, sur la classe donnée.
 
 | Humeur | Où elle apparaît |
 |---|---|
-| `chante` | Accueil, salle d'attente, sous le buzzer, podiums, page du code |
-| `surprise` | Quand quelqu'un buzze ; affiches de QuizzBuzz, GéoBuzz et « Avant ou après » |
-| `boude` | Mauvaise réponse, page introuvable ou code faux ; affiche de BluffBuzz |
+| `chante` | Accueil, affiches des jeux, salle d'attente, sous le buzzer, page du code |
+| `victoire` | Bonne réponse (grand écran et téléphone), podiums : elle saute de joie |
+| `stress` | Les 5 dernières secondes d'un chrono, à côté de lui (`ChronoLoula`) et sous le buzzer |
+| `decu` | Personne n'a trouvé, ou réponse ratée sur son téléphone |
+| `surprise` | Quand quelqu'un buzze |
+| `boude` | Joueur bloqué après une mauvaise réponse, page introuvable ou code faux |
 | `dort` | Partie en pause, grand écran absent |
 | `bulle` | Affiche de PopBuzz |
+
+**Accessoires** : `objet="crayon"` remplace le micro (humeurs `chante` et `victoire` seulement). Quel jeu a quel objet : `OBJETS` dans `src/components/Cabaret.tsx` (TimeBuzz réveil, « Avant ou après » sablier, QuizzBuzz ampoule, BluffBuzz masque, DrawBuzz crayon, MimeBuzz béret et gants, GéoBuzz globe, ApéroBuzz verre). Le dessin des objets : `Accessoire` dans `Mascotte.tsx`, la main est au point 0, 0.
+
+**Entrée en scène** : à l'accueil elle arrive des coulisses quand les rideaux s'ouvrent (`m-entree`), et au lancement d'une partie elle entre, salue et repart en 3 secondes (`Salut` dans `Cabaret.tsx`).
 
 L'icône du navigateur (`public/icon.svg`) est un dessin à part : si la mascotte change, pense à la changer aussi.
 

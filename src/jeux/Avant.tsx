@@ -7,7 +7,7 @@ import { bankUrl, CATEGORIES } from '../bank';
 import { fmtYear } from '../game/rules';
 import { workKey } from '../generate';
 import type { Track } from '../types';
-import { Chrono, finChacun, Manche, Segments, Suite, useEtat, useQuand, type JeuDef, type PartieProps } from './commun';
+import { Chrono, finChacun, Manche, Reaction, Segments, Suite, useEtat, useQuand, type JeuDef, type PartieProps } from './commun';
 import { bilanAvant, choisirPaire, FAMILLES_AVANT, reserveAvant, type FamilleAvant, type Scores } from './logic';
 
 interface O { famille: FamilleAvant; vies: number; temps: number }
@@ -36,8 +36,8 @@ function Partie({ n, joueurs, o, tracks, fin }: PartieProps<O>) {
   };
   const mot = (j: Joueur) => {
     if (!s.vies[j.id] && !s.rates.includes(j.id)) return { titre: 'Hors course', texte: `${s.tenues[j.id] ?? 0} manche${(s.tenues[j.id] ?? 0) > 1 ? 's' : ''}`, sous: 'Ton parcours est fini, regarde la suite sur le grand écran.' };
-    if (!s.rates.includes(j.id)) return { titre: 'Bien vu', texte: '✅', sous: 'Tu continues.' };
-    return { titre: s.choix[j.id] ? 'Raté' : 'Pas de réponse', texte: '❌', sous: s.sauves ? 'Tout le monde s\'est trompé : personne ne sort !' : s.vies[j.id] ? `Il te reste ${s.vies[j.id]} vie${s.vies[j.id] > 1 ? 's' : ''}.` : 'Ton parcours s\'arrête ici.' };
+    if (!s.rates.includes(j.id)) return { titre: 'Bien vu', texte: '✅', sous: 'Tu continues.', humeur: 'victoire' as const };
+    return { humeur: 'decu' as const, titre: s.choix[j.id] ? 'Raté' : 'Pas de réponse', texte: '❌', sous: s.sauves ? 'Tout le monde s\'est trompé : personne ne sort !' : s.vies[j.id] ? `Il te reste ${s.vies[j.id]} vie${s.vies[j.id] > 1 ? 's' : ''}.` : 'Ton parcours s\'arrête ici.' };
   };
   const q = useQuestion(`${n}:${s.m}:${s.phase}`, s.phase === 'q'
     ? { k: 'choix', titre: 'Lequel est le plus ancien ?', joueurs: ids(joueurs), pour: ids(vivants), prive: Object.fromEntries(joueurs.filter((j) => !vivants.includes(j)).map((j) => [j.id, mot(j)])), options: [A, B].map((t, i) => ({ v: 'ab'[i], label: t ? `${t.title}${t.category === 'chanson' && t.artist ? ` (${t.artist})` : ''}` : '' })) }
@@ -70,7 +70,7 @@ function Partie({ n, joueurs, o, tracks, fin }: PartieProps<O>) {
     </div>
     {s.phase === 'q' ? <div className="jx-bas"><Chrono fin={s.fin} total={o.temps} onFin={reveler} /><Attente attendus={vivants} reps={q.reps} tel={tel} /></div> : <>
       <p className="jx-verdict-texte">{s.sauves ? 'Tout le monde s\'est trompé : personne ne sort !' : !s.rates.length ? 'Tout le monde a bon !' : s.rates.map((id) => { const j = joueurs.find((x) => x.id === id); return `${j?.emoji} ${j?.name} ${s.vies[id] ? `perd une vie (reste ${s.vies[id]})` : 'sort'}`; }).join(' · ')}</p>
-      <Suite key={s.m} auto={termine ? 0 : 9} onClick={suite}>{termine ? '🏆 Voir le résultat' : 'Suivante'}</Suite>
+      <Reaction ok={!s.sauves}><Suite key={s.m} auto={termine ? 0 : 9} onClick={suite}>{termine ? '🏆 Voir le résultat' : 'Suivante'}</Suite></Reaction>
     </>}
   </>;
 }

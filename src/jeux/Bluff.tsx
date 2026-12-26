@@ -4,7 +4,7 @@ import { piocher } from '../apero/store';
 import { Attente, ids, useQuestion, useTel } from '../apero/tel';
 import { sfx } from '../audio';
 import type { LigneBluff } from './contenu';
-import { Chrono, finChacun, Manche, nomDe, pts, Rangs, Segments, Suite, useEtat, useQuand, type JeuDef, type PartieProps } from './commun';
+import { Chrono, finChacun, Manche, nomDe, pts, Rangs, Reaction, Segments, Suite, useEtat, useQuand, type JeuDef, type PartieProps } from './commun';
 import { ajouter, ordreRevelation, pointsBluff, preparerVote, TAILLE_BLUFF, type ReponseBluff, type Scores } from './logic';
 
 interface O { manches: number; temps: number }
@@ -47,7 +47,7 @@ function Partie({ n, joueurs, o, c, fin }: PartieProps<O>) {
   const bilan = (id: string) => {
     const pieges = Object.entries(s.votes).filter(([v, i]) => v !== id && s.reponses[i]?.auteurs.includes(id)).map(([v]) => nomDe(joueurs, v));
     const juste = s.trouve.includes(id) || s.reponses[s.votes[id]]?.vraie;
-    return { titre: juste ? '✅ Tu as la vraie réponse' : 'Cette manche', texte: `+${s.gains[id] ?? 0}`, sous: pieges.length ? `Tu as piégé ${pieges.join(', ')}.` : juste ? undefined : 'La prochaine sera la bonne.' };
+    return { humeur: s.gains[id] ? 'victoire' as const : 'decu' as const, titre: juste ? '✅ Tu as la vraie réponse' : 'Cette manche', texte: `+${s.gains[id] ?? 0}`, sous: pieges.length ? `Tu as piégé ${pieges.join(', ')}.` : juste ? undefined : 'La prochaine sera la bonne.' };
   };
   const J = ids(joueurs);
   const q = useQuestion(`${n}:${s.m}:${s.phase}`,
@@ -103,7 +103,7 @@ function Partie({ n, joueurs, o, c, fin }: PartieProps<O>) {
     {s.phase === 'vote' && <div className="jx-bas"><Chrono fin={s.fin} total={VOTE} onFin={versRevele} taille={90} /><Attente attendus={votants} reps={q.reps} tel={tel} quoi="Quelle est la vraie réponse ? Votez." /></div>}
     {s.phase === 'revele' && fini && s.trouve.length > 0 && <p className="jx-verdict-texte">✍️ {s.trouve.map((id) => nomDe(joueurs, id)).join(', ')} : la vraie réponse écrite du premier coup, +{pts(2 * fois)}</p>}
     {s.phase === 'revele' && (fini
-      ? <><Rangs joueurs={joueurs} scores={s.scores} gains={s.gains} /><Suite key={`f${s.m}`} onClick={suite}>{derniere ? '🏆 Voir le podium' : 'Question suivante'}</Suite></>
+      ? <><Rangs joueurs={joueurs} scores={s.scores} gains={s.gains} /><Reaction ok={s.trouve.length > 0 || Object.values(s.votes).some((v) => s.reponses[Number(v)]?.vraie)}><Suite key={`f${s.m}`} onClick={suite}>{derniere ? '🏆 Voir le podium' : 'Question suivante'}</Suite></Reaction></>
       : <Suite key={s.etape} auto={5} onClick={suite}>Révéler la suite</Suite>)}
   </>;
 }

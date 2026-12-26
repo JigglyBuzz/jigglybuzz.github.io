@@ -6,7 +6,7 @@ import { useQuestion } from '../apero/tel';
 import { sfx } from '../audio';
 import { loadBank } from '../bank';
 import { AppSwitch } from '../components/AppSwitch';
-import { Affiche, IconeJeu, Rideaux } from '../components/Cabaret';
+import { Affiche, IconeJeu, OBJETS, Rideaux } from '../components/Cabaret';
 import { Confetti, go, Modal, QR, usePhoneBaseUrl } from '../components/common';
 import { cssVars } from '../components/fx';
 import { Mascotte } from '../components/Mascotte';
@@ -121,7 +121,7 @@ export function Table({ x, l, b, garder, quitter, rejouer, assez }: { x: Def; l:
   };
   return (
     <div className="app ap-partie jx-partie" data-jeu={x.id}>
-      <Rideaux lever />
+      <Rideaux lever salut={x.id} />
       <header className="ap-entete">
         {INTEGRE ? <span /> : <button className="btn btn-sm" onClick={quitter}>← Quitter</button>}
         <b className="ap-nom-jeu"><IconeJeu id={x.id} /> {x.nom}</b>
@@ -129,17 +129,17 @@ export function Table({ x, l, b, garder, quitter, rejouer, assez }: { x: Def; l:
       </header>
       {!x.rejoint && !l.r && nouveaux.length > 0 && <p className="ap-bandeau">{nouveaux.map((j) => `${j.emoji} ${j.name}`).join(', ')} : dans la prochaine partie.</p>}
       {v.statut === 'off' && !INTEGRE && <p className="ap-bandeau">📱 La salle est fermée. <button className="btn btn-sm" onClick={() => room.ouvrir({ local: v.local })}>Ouvrir la salle</button></p>}
-      <main className="ap-scene jx-scene">{l.r ? <Fin n={l.n} r={l.r} joueurs={joueurs} rejouer={assez ? rejouer : undefined} quitter={quitter} /> : <x.Partie n={l.n} joueurs={joueurs} o={l.o as object} c={b.jeux!} tracks={b.tracks} fin={fin} />}</main>
+      <main className="ap-scene jx-scene">{l.r ? <Fin id={x.id} n={l.n} r={l.r} joueurs={joueurs} rejouer={assez ? rejouer : undefined} quitter={quitter} /> : <x.Partie n={l.n} joueurs={joueurs} o={l.o as object} c={b.jeux!} tracks={b.tracks} fin={fin} />}</main>
       {v.statut === 'ailleurs' && <SalleAilleurs />}
       {aide && <Modal onClose={() => setAide(false)}><h2>{x.emoji} {x.nom}</h2><ul className="ap-aide">{reglesDe(x, l.o as object).map((t) => <li key={t}>{t}</li>)}</ul><button className="btn btn-primary" onClick={() => setAide(false)}>Compris</button></Modal>}
     </div>
   );
 }
 
-function Fin({ n, r, joueurs, rejouer, quitter }: { n: string; r: Resultat; joueurs: Joueur[]; rejouer?: () => void; quitter: () => void }) {
+function Fin({ id: jeu, n, r, joueurs, rejouer, quitter }: { id: string; n: string; r: Resultat; joueurs: Joueur[]; rejouer?: () => void; quitter: () => void }) {
   const rang = useMemo(() => places(Object.fromEntries(r.lignes.map((l) => [l.cle, l.score]))), [r]);
   const [a, b, c] = r.lignes as (LigneFin | undefined)[];
-  useQuestion('fin', { k: 'info', titre: a ? `🏆 ${r.lignes.filter((l) => rang[l.cle] === 1).map((l) => l.nom).join(' et ')}` : 'Fin de la partie', joueurs: joueurs.map((j) => j.id), prive: Object.fromEntries(Object.entries(r.mots).map(([id, texte]) => [id, { titre: 'Ton résultat', texte }])), suite: rejouer && 'Rejouer' }, rejouer);
+  useQuestion('fin', { k: 'info', titre: a ? `🏆 ${r.lignes.filter((l) => rang[l.cle] === 1).map((l) => l.nom).join(' et ')}` : 'Fin de la partie', joueurs: joueurs.map((j) => j.id), prive: Object.fromEntries(Object.entries(r.mots).map(([id, texte]) => [id, { titre: 'Ton résultat', texte, humeur: rang[id] === 1 ? 'victoire' : 'chante' }])), suite: rejouer && 'Rejouer' }, rejouer);
   useEffect(() => { sfx.good(); }, []);
   return (
     <>
@@ -150,7 +150,7 @@ function Fin({ n, r, joueurs, rejouer, quitter }: { n: string; r: Resultat; joue
           <div className="podium-n" style={p.couleur ? { color: p.couleur } : undefined}>{p.nom}</div>
           <div className="podium-s">{p.texte ?? p.score}</div>
           <div className="podium-block">{rang[p.cle]}</div>
-        </div>))}<Mascotte humeur="chante" noeud /></div>
+        </div>))}<Mascotte humeur="victoire" objet={OBJETS[jeu]} noeud /></div>
       {r.lignes.length > 3 && <div className="jx-rangs">{r.lignes.slice(3).map((p) => <span key={p.cle}>{rang[p.cle]}. {p.emoji} {p.nom} <b>{p.texte ?? p.score}</b></span>)}</div>}
       <Confetti after={1200} />
       {INTEGRE ? <div className="ap-actions"><button className="btn btn-primary btn-big" onClick={() => envoyer({ t: 'suite', cle: n })}>▶ Continuer le quiz</button></div> : <div className="ap-actions">

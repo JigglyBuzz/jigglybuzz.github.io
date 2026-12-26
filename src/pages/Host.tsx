@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { bankUrl, freshLinks, useBank } from '../bank';
 import { buzzSound, sfx, TrackPlayer } from '../audio';
-import { Affiche, Rideaux } from '../components/Cabaret';
-import { Mascotte } from '../components/Mascotte';
+import { Affiche, jeuDe, OBJETS, Rideaux } from '../components/Cabaret';
+import { ChronoLoula, Mascotte } from '../components/Mascotte';
 import { CardView, Confetti, go, Modal, PlayerChip, QR, Ring, useNow, usePhoneBaseUrl } from '../components/common';
 import { Burst, CountUp, cssVars, Delayed, RankArrow, reduced, useFlip, useGrow, useStandings, type StandingRow } from '../components/fx';
 import { HintPill } from '../components/Hint';
@@ -257,7 +257,7 @@ export function Stage({ game }: { game: HostGame }) {
   return (
     <div className={`app stage phase-${pub.phase} mode-${pub.mode} ${pub.special ? `special-${pub.special}` : ''} ${badOn ? 'bad-on' : ''}`} data-phase={pub.phase}>
       <div className="stage-bg" />
-      <Rideaux key={pub.phase === 'lobby' ? 'salle' : 'partie'} lever={pub.phase !== 'lobby'} />
+      <Rideaux key={pub.phase === 'lobby' ? 'salle' : 'partie'} lever={pub.phase !== 'lobby'} salut={pub.phase !== 'lobby' && pub.idx < 1 ? jeuDe(pub.target) : undefined} />
       {ailleurs && <SalleAilleurs />}
       {badK > 0 && badOn && <div key={badK} className="bad-flash" />}
       <header className="stage-top">
@@ -458,7 +458,7 @@ function Listen({ pub, game, audioState }: { pub: PubState; game: HostGame; audi
       </div>
       )}
       <div className="listen-info">
-        {pub.lecture ? <PointsDuel pub={pub} /> : listening && <Ring left={left} total={pub.dur} size={150} />}
+        {pub.lecture ? <PointsDuel pub={pub} /> : listening && <ChronoLoula left={left} actif={!paused} className="grand"><Ring left={left} total={pub.dur} size={150} /></ChronoLoula>}
         <div className="listen-hint">
           {audioState === 'loading' && listening ? '⏳ Ça charge…'
             : audioState === 'error' ? '⚠️ Fichier audio introuvable'
@@ -523,7 +523,7 @@ function Serie({ pub, game }: { pub: PubState; game: HostGame }) {
   return (
     <div className="qz-serie">
       <div className="qz-serie-haut"><Nom p={pub.players.find((p) => p.pid === s.pid)} /><span className="qz-serie-theme">{s.emoji} {s.titre}</span></div>
-      <div className="qz-serie-ligne"><Marches s={s} /><Ring left={left} total={pub.dur} size={120} /></div>
+      <div className="qz-serie-ligne"><Marches s={s} /><ChronoLoula left={left} actif={!paused} className="droite"><Ring left={left} total={pub.dur} size={120} /></ChronoLoula></div>
       <div key={s.n} className="qz-question zoom-in">{s.q}</div>
       <Dernier s={s} />
       <div className="row center-row">
@@ -577,6 +577,7 @@ function Reveal({ pub, onReport }: { pub: PubState; onReport?: () => void }) {
       <div className="reveal-card zoom-in"><CardView card={pub.card} big yearBig={pub.target === 'annee'} /></div>
       {pub.target === 'annee' && <YearResults pub={pub} />}
       <div className="reveal-who slide-up">
+        {pub.target !== 'annee' && <Mascotte className="reveal-loula" humeur={winners.length ? 'victoire' : 'decu'} objet={OBJETS[jeuDe(pub.target)]} noeud />}
         {winners.length === 0 && <span className="nobody">{pub.target === 'annee' ? "😶 Personne n'était assez proche" : "😶 Personne n'a trouvé"}</span>}
         {pub.mode === 'buzzer' && winners[0] && <span className="winner">🎉 {winners[0].p?.emoji} <b>{winners[0].p?.name}</b> a trouvé ! <b>+{winners[0].pts}</b></span>}
         {pub.mode === 'buzzer' && winners[0] && qualifie(pub, winners[0].pid) && <span className="winner qz-qualif pop">🎯 {pub.tournoi!.cap} points : place assurée pour la suite !</span>}
@@ -598,6 +599,7 @@ function YearResults({ pub }: { pub: PubState }) {
   const silent = pub.players.filter((p) => !answered.has(p.pid));
   return (
     <div className="year-list">
+      <Mascotte className="reveal-loula" humeur={rows.some((r) => r.pts > 0) ? 'victoire' : 'decu'} objet={OBJETS.time} noeud />
       {rows.map((r) => {
         const p = pub.players.find((x) => x.pid === r.pid);
         return (
@@ -716,7 +718,7 @@ function EndPodium({ pub }: { pub: PubState }) {
             <div className="podium-block">{[2, 1, 3][i]}</div>
           </div>
         ))}
-        <Mascotte humeur="chante" noeud />
+        <Mascotte humeur="victoire" objet={OBJETS[jeuDe(pub.target)]} noeud />
       </div>
       {a && <Confetti after={delayOf(a) + 450} />}
       {a && <Delayed ms={delayOf(a) + 400}><Burst fixed x="50%" y="48%" count={50} spread={340} /></Delayed>}

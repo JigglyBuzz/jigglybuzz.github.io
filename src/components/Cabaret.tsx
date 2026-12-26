@@ -1,18 +1,30 @@
 // Le décor du cabaret : rideaux, feston, projecteur, et les icônes au trait des jeux. Styles : src/cabaret.css.
-import type { ReactNode } from 'react';
-import { Mascotte, type Humeur } from './Mascotte';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Mascotte, type Humeur, type Objet } from './Mascotte';
 
 /** Les rideaux s'ouvrent quand ils apparaissent (`lever`), sinon ils sont déjà ouverts. Changer leur `key` les rejoue. */
-export function Rideaux({ lever = false }: { lever?: boolean }) {
-  return <div className={`rideaux ${lever ? 'lever' : ''}`} aria-hidden><i className="rideau g" /><i className="rideau d" /><i className="feston" /></div>;
+export function Rideaux({ lever = false, salut }: { lever?: boolean; salut?: string }) {
+  return <div className={`rideaux ${lever ? 'lever' : ''}`} aria-hidden>{salut && <Salut id={salut} />}<i className="rideau g" /><i className="rideau d" /><i className="feston" /></div>;
+}
+
+/** L'accessoire de chaque jeu (les autres jeux gardent le micro). Un nouvel objet se dessine dans Mascotte.tsx. */
+export const OBJETS: Record<string, Objet> = { time: 'reveil', avant: 'sablier', quizz: 'ampoule', bluff: 'masque', draw: 'crayon', mime: 'mime', geo: 'globe', apero: 'verre' };
+/** Le jeu d'une partie de Blind / Time / QuizzBuzz, d'après ce qu'on cherche */
+export const jeuDe = (target?: string) => (target === 'annee' ? 'time' : target === 'culture' ? 'quizz' : 'blind');
+
+/** Au lancement d'une partie : la mascotte entre avec l'accessoire du jeu, salue, et repart (3 s, puis elle disparaît de la page) */
+export function Salut({ id }: { id: string }) {
+  const [la, setLa] = useState(true);
+  useEffect(() => { const t = window.setTimeout(() => setLa(false), 3000); return () => clearTimeout(t); }, []);
+  return la ? <Mascotte className="salut" humeur={HUMEURS[id] ?? 'chante'} objet={OBJETS[id]} noeud /> : null;
 }
 
 let dejaOuvert = false;
 /** La scène de l'accueil : un titre, les boutons pour jouer, et la mascotte sous le projecteur */
 export function Scene({ titre, children }: { titre: ReactNode; children: ReactNode }) {
-  const lever = !dejaOuvert; // une seule fois par ouverture du site
+  const [lever] = useState(() => !dejaOuvert); // une seule fois par ouverture du site
   return (
-    <section className="scene" ref={() => { dejaOuvert = true; }}>
+    <section className={`scene ${lever ? 'ouvre' : ''}`} ref={() => { dejaOuvert = true; }}>
       <div className="scene-lumieres" aria-hidden />
       <div className="scene-texte"><h1>{titre}</h1>{children}</div>
       <div className="scene-artiste" aria-hidden><i className="faisceau" /><i className="rond" /><Mascotte humeur="chante" noeud /></div>
@@ -26,12 +38,12 @@ export function Affiche({ id, titre, children }: { id: string; titre: ReactNode;
   return (
     <section className="affiche" data-affiche={id}>
       <div className="affiche-texte"><h1>{titre}</h1>{children}</div>
-      <div className="affiche-artiste" aria-hidden><i className="faisceau" /><i className="rond" /><Mascotte humeur={HUMEURS[id] ?? 'chante'} noeud /><span className="enseigne"><IconeJeu id={id} /></span></div>
+      <div className="affiche-artiste" aria-hidden><i className="faisceau" /><i className="rond" /><Mascotte key={id} humeur={HUMEURS[id] ?? 'chante'} objet={OBJETS[id]} noeud /><span className="enseigne"><IconeJeu id={id} /></span></div>
       <Rideaux />
     </section>
   );
 }
-const HUMEURS: Record<string, Humeur> = { avant: 'surprise', quizz: 'surprise', pop: 'bulle', bluff: 'boude', geo: 'surprise' };
+const HUMEURS: Record<string, Humeur> = { pop: 'bulle' };
 
 /** Les icônes au trait : les jeux du site, puis les mini-jeux d'ApéroBuzz, puis les épreuves de QuizzBuzz (cadre de 32 sur 32) */
 const TRACES: Record<string, ReactNode> = {

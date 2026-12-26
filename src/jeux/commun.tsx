@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Joueur } from '../apero/core';
 import { sfx } from '../audio';
 import { Ring, useLatest, useNow } from '../components/common';
+import { ChronoLoula, Mascotte } from '../components/Mascotte';
 import { cleGardee } from '../integre/etat';
 import type { Track } from '../types';
 import type { ContenuJeux } from './contenu';
@@ -68,8 +69,11 @@ export function Chrono({ fin, total, onFin, taille = 110, fige }: { fin: number;
     return () => clearTimeout(t);
   }, [fin, fige, f]);
   useEffect(() => { if (fige === undefined && sec > 0 && sec <= 5) sfx.tick(); }, [sec, fige]);
-  return <Ring left={reste} total={total * 1000} size={taille} />;
+  return <ChronoLoula left={reste} actif={fige === undefined}><Ring left={reste} total={total * 1000} size={taille} /></ChronoLoula>;
 }
+
+/** Fin d'une question : la mascotte saute de joie si quelqu'un a trouvé, ou se désole, à gauche du bouton */
+export const Reaction = ({ ok, children }: { ok: boolean; children?: ReactNode }) => <div className="jx-bas"><Mascotte className="jx-loula" humeur={ok ? 'victoire' : 'decu'} noeud />{children}</div>;
 
 /** Bouton « suite » qui s'enclenche tout seul après `auto` secondes (0 = jamais) */
 export function Suite({ children, auto = 0, onClick }: { children: ReactNode; auto?: number; onClick: () => void }) {

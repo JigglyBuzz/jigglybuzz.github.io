@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CardView, Confetti, EMOJIS, go, Ring, useClockOffset, useNow } from '../components/common';
-import { Mascotte } from '../components/Mascotte';
+import { Mascotte, STRESS_MS } from '../components/Mascotte';
 import { Burst, CountUp, EmojiRain } from '../components/fx';
 import { HintPill } from '../components/Hint';
 import { SpecialBadge, SpecialBanner } from '../components/Special';
@@ -366,6 +366,7 @@ export function Controller({ pin, local, me, onMe, onKicked, onFini, onQuitter }
             <div className={`my-result ${myFound ? 'good fx-good' : pub.blocked.includes(me.pid) ? 'bad fx-bad' : 'bad pop'}`}>{myFound ? `✅ +${myFound.pts} pt${myFound.pts > 1 ? 's' : ''}` : pub.blocked.includes(me.pid) ? '❌ Raté' : qualifie(pub, me.pid) || (pub.duel && !pub.duel.includes(me.pid)) ? '👀 La réponse' : '😶 Pas trouvé'}</div>
             )}
             {myFound && qualifie(pub, me.pid) && <p className="qz-role">🎯 {pub.tournoi!.cap} points : ta place est assurée pour la suite !</p>}
+            {(myFound || !(qualifie(pub, me.pid) || (pub.duel && !pub.duel.includes(me.pid)))) && <Mascotte className="tel-loula tel-reaction" humeur={(pub.target === 'annee' ? pub.yearRes?.some((r) => r.pid === me.pid && r.pts > 0) : myFound) ? 'victoire' : 'decu'} noeud />}
             <CardView card={pub.card} yearBig={pub.target === 'annee'} />
             {pub.encore && (
               pub.encore.on
@@ -504,6 +505,8 @@ function BuzzerPad({ pub, me, offset, sent, answer, onBuzz, onPeek, onJudge }: {
     return <div className="col center"><div className="buzzer locked"><span className="lock-ico">🔒</span></div><h2 className="pop">Bloqué pour cette {pub.target === 'culture' ? 'question' : 'musique'}</h2><p className="muted">Les autres peuvent encore buzzer.</p><Mascotte className="tel-loula" humeur="boude" /></div>;
   }
   const waiting = sent && Date.now() - sent < 2500;
+  // les dernières secondes de la musique (le « face à face » n'a pas de chrono)
+  const presse = !pub.lecture && pub.phase === 'listen' && pub.deadline > now && pub.deadline - now <= STRESS_MS;
   return (
     <div className="col center">
       <div className="buzzer-wrap">
@@ -519,7 +522,7 @@ function BuzzerPad({ pub, me, offset, sent, answer, onBuzz, onPeek, onJudge }: {
         </button>
       </div>
       <p className="muted">{paused ? 'Pause…' : waiting ? '…' : 'Appuie dès que tu sais !'}</p>
-      <Mascotte className="tel-loula" humeur={paused ? 'dort' : waiting ? 'surprise' : 'chante'} noeud />
+      <Mascotte className="tel-loula" humeur={paused ? 'dort' : waiting ? 'surprise' : presse ? 'stress' : 'chante'} noeud />
     </div>
   );
 }
@@ -596,6 +599,7 @@ function TypePad({ pub, offset, found, attempts, onGuess }: {
         <div className="my-result good fx-good">✅ Trouvé ! +{found.pts} pts</div>
         <p className="muted">Attends les autres…</p>
         <Ring left={left} total={pub.dur} size={100} />
+        <Mascotte className="tel-loula" humeur="victoire" noeud />
       </div>
     );
   }

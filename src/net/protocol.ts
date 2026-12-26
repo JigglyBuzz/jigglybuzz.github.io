@@ -197,7 +197,8 @@ export interface PubState {
 /** Bouton proposé sur un téléphone */
 export interface OptionTel { v: string; label: string; emoji?: string; ton?: 'bon' | 'mauvais' }
 /** Ce qu'un seul joueur doit voir (mot secret, nombre, résultat personnel). `cache` = il faut toucher pour lire */
-export interface PriveTel { titre?: string; texte: string; sous?: string; cache?: boolean; options?: OptionTel[] }
+/** `humeur` : la mascotte réagit sous le message (absente si rien) */
+export interface PriveTel { humeur?: 'victoire' | 'decu' | 'chante'; titre?: string; texte: string; sous?: string; cache?: boolean; options?: OptionTel[] }
 /**
  * Question posée par la salle : choix = boutons, nombre = 1 à 10, texte = une réponse à taper, chrono = chrono caché, buzz = premier arrivé, info = rien à faire,
  * carte = un point sur la carte du monde (« lat,lon »), dessin = une personne dessine, les autres buzzent ou écrivent, pop = autant d'essais qu'on veut (tout passe par `flux`).

@@ -7,6 +7,7 @@ import { demanderImages, imageUrl } from '../bank';
 import { useLatest } from '../components/common';
 import { room, useRoom } from '../room';
 import type { LignePop } from './contenu';
+import { Mascotte } from '../components/Mascotte';
 import { Chrono, finChacun, nomDe, pts, Segments, Suite, useEtat, useQuand, type JeuDef, type PartieProps } from './commun';
 import { ajouter, type Scores } from './logic';
 import { clePop, filtrerPop, formesPop, jugerPop, pointsPop, reservePop, secondes, themePop, themeSuivant, THEMES_POP, type QuestionPop } from './popRegles';
@@ -120,7 +121,7 @@ function Partie({ n, joueurs, o, c, fin }: PartieProps<O>) {
           </div>}
       </section>
       <aside>
-        <div className="jx-pop-chrono">{s.phase === 'q' && s.debut > 0 ? <Chrono key={s.m} fin={s.fin} total={o.duree} onFin={reveler} taille={112} /> : <span className="big-emoji">{s.phase === 'r' ? (premier ? '🎉' : '🙈') : '👀'}</span>}</div>
+        <div className="jx-pop-chrono">{s.phase === 'q' && s.debut > 0 ? <Chrono key={s.m} fin={s.fin} total={o.duree} onFin={reveler} taille={112} /> : s.phase === 'r' ? <Mascotte className="jx-loula" humeur={premier ? 'victoire' : 'decu'} noeud /> : <span className="big-emoji">👀</span>}</div>
         <small className="muted">Premier à {pts(o.but)}</small>
         <ol className="jx-pop-rangs">{rangs.map((j) => { const t = trouve(j.id); return (
           <li key={j.id} className={t ? 'plus' : ''}><i style={{ width: `${Math.min(100, (total(j.id) / o.but) * 100)}%` }} /><span>{j.emoji} {j.name}</span>{t && <em>+{t.pts}</em>}<b>{total(j.id)}</b></li>); })}</ol>

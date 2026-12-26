@@ -81,7 +81,7 @@ function Question({ q, me, prive, redemande, avis, joueurs, meneur, send }: { av
     <div className="col center tel-q">
       <h2>{q.titre}</h2>
       {q.sous && <p className="tel-sous">{q.sous}</p>}
-      {prive ? prive.x.texte && <Prive x={prive.x} /> : attendPrive && <p className="muted">Ça arrive…</p>}
+      {prive ? <>{prive.x.texte && <Prive x={prive.x} />}{prive.x.humeur && <Mascotte humeur={prive.x.humeur} noeud className="tel-loula" />}</> : attendPrive && <p className="muted">Ça arrive…</p>}
       {actif && !fait && <>
         {q.k === 'choix' && options && <Choix options={options} onPick={repondre} />}
         {q.k === 'nombre' && <div className="ap-dix tel-dix">{Array.from({ length: 10 }, (_, i) => i + 1).map((n) => <button key={n} onClick={() => repondre(String(n))}>{n}</button>)}</div>}

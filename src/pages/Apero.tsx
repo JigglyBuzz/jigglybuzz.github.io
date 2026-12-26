@@ -169,7 +169,7 @@ export function Partie({ x, joueurs: tous, r, c, terminer }: { x: Jeu; joueurs: 
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
     <div className="app ap-partie" data-jeu={x.id}>
-      <Rideaux lever />
+      <Rideaux lever salut="apero" />
       <header className="ap-entete">
         {terminer ? <button className="btn btn-sm" onClick={() => setAide(true)}>Règles</button> : <button className="btn btn-sm" onClick={() => go('/apero')}>← Les jeux</button>}
         <b className="ap-nom-jeu"><IconeJeu id={x.id} /> {x.nom}</b>

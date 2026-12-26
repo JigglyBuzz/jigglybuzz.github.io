@@ -3,7 +3,7 @@ import { piocher } from '../apero/store';
 import { Attente, ids, useQuestion, useTel, type Rep } from '../apero/tel';
 import { sfx } from '../audio';
 import type { LigneLieu } from './contenu';
-import { Chrono, finChacun, Manche, nomDe, pts, Rangs, Segments, Suite, useEtat, useQuand, type JeuDef, type PartieProps } from './commun';
+import { Chrono, finChacun, Manche, nomDe, pts, Rangs, Reaction, Segments, Suite, useEtat, useQuand, type JeuDef, type PartieProps } from './commun';
 import { fmtKm, lirePoint } from './carte';
 import { ajouter, bilanCarte, choixDrapeau, drapeauJuste, paysDe, pointsRapidite, type Scores } from './logic';
 import { MondeEcran } from './Monde';
@@ -38,8 +38,8 @@ function Partie({ n, joueurs, o, c, fin }: PartieProps<O>) {
   };
   const mot = (id: string) => {
     const r = s.reps.find((y) => y.pid === id), g = s.gains[id] ?? 0;
-    if (!r) return { titre: 'Tes points', texte: '+0', sous: 'Pas de réponse cette fois.' };
-    return { titre: 'Tes points', texte: `+${g}`, sous: carte ? fmtKm(s.km[id]).replace(/^\d/, 'À $&') : g ? 'Bonne réponse !' : `Tu as répondu « ${o.ecrit ? r.v : paysDe(r.v)[1]} »` };
+    if (!r) return { titre: 'Tes points', texte: '+0', sous: 'Pas de réponse cette fois.', humeur: 'decu' as const };
+    return { titre: 'Tes points', texte: `+${g}`, humeur: g ? 'victoire' as const : 'decu' as const, sous: carte ? fmtKm(s.km[id]).replace(/^\d/, 'À $&') : g ? 'Bonne réponse !' : `Tu as répondu « ${o.ecrit ? r.v : paysDe(r.v)[1]} »` };
   };
   const q = useQuestion(`${n}:${s.m}:${s.phase}`,
     s.phase === 'r' ? { k: 'info', titre: carte && x.lieu[1] ? `${reponse}, ${x.lieu[1]}` : reponse, joueurs: J, prive: Object.fromEntries(J.map((id) => [id, mot(id)])), suite: derniere ? 'Voir le podium' : 'Suivante' }
@@ -75,7 +75,7 @@ function Partie({ n, joueurs, o, c, fin }: PartieProps<O>) {
     </>}
     {s.phase === 'q' ? <div className="jx-bas"><Chrono key={s.m} fin={s.fin} total={duree(x)} onFin={reveler} taille={90} /><Attente attendus={joueurs} reps={q.reps} tel={tel} quoi={carte ? 'Posez votre épingle sur la carte de votre téléphone.' : 'Répondez sur vos téléphones : la première bonne réponse rapporte 10 points.'} /></div> : <>
       <div className="jx-rangs">{ordre.map((r) => <span key={r.pid} className={s.gains[r.pid] ? 'plus' : ''}>{emoji(r.pid)} {nomDe(joueurs, r.pid)} <small>{carte ? fmtKm(s.km[r.pid]) : s.gains[r.pid] ? '✅' : o.ecrit ? r.v : paysDe(r.v)[1]}</small>{!!s.gains[r.pid] && <em>+{s.gains[r.pid]}</em>}</span>)}{!ordre.length && <span>Personne n'a répondu</span>}</div>
-      <Suite key={s.m} auto={carte ? 14 : 9} onClick={suite}>{derniere ? '🏆 Voir le podium' : 'Suivante'}</Suite>
+      <Reaction ok={Object.values(s.gains).some((g) => g > 0)}><Suite key={s.m} auto={carte ? 14 : 9} onClick={suite}>{derniere ? '🏆 Voir le podium' : 'Suivante'}</Suite></Reaction>
       <Rangs joueurs={joueurs} scores={s.scores} />
     </>}
   </>;

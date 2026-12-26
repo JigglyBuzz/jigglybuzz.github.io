@@ -1,4 +1,5 @@
 import { IconeJeu } from './Cabaret';
+import { Mascotte } from './Mascotte';
 import { useMemo } from 'react';
 import { CAP_TOURNOI, CAPS, BUT_SUITE, EPREUVES, minutage, planEpreuves, pointsSuite, TOUTES } from '../game/epreuves';
 import type { PubPlayer, PubSerie, PubState } from '../net/protocol';
@@ -130,6 +131,7 @@ export function Bilan({ pub, petit }: { pub: PubState; petit?: boolean }) {
       <h1 className="zoom-in">{s.mieux >= BUT_SUITE ? '🔥 4 à la suite !' : s.mieux ? `${s.mieux} à la suite` : 'Aucune bonne réponse'}</h1>
       <div className={`my-result ${s.pts ? 'good fx-good' : 'bad pop'}`}>{s.pts ? `+${pluriel(s.pts, 'point')}` : '0 point'}</div>
       <Dernier s={s} />
+      <Mascotte className={petit ? 'tel-loula' : 'qz-loula'} humeur={s.pts ? 'victoire' : 'decu'} noeud />
     </div>
   );
 }

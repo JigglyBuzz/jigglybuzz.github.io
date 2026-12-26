@@ -400,3 +400,82 @@ h1, .logo, .buzz-name { font-weight: 400; letter-spacing: 0; }
     animation: none !important;
   }
 }
+
+/* ---------- victoire, stress, déception ---------- */
+.mascotte { overflow: visible; } /* elle peut sauter plus haut que son cadre */
+.mascotte.m-victoire .m-saut { transform-origin: 154px 280px; animation: m-saut-joie .92s ease-in-out infinite; }
+.mascotte.m-victoire .m-bras-g { transform-box: fill-box; transform-origin: right bottom; animation: m-bras-fete .46s ease-in-out infinite alternate; }
+.mascotte.m-victoire .m-confettis { transform-origin: 154px 130px; animation: m-confettis 1.84s ease-in-out infinite; }
+.mascotte.m-stress .m-corps { transform-origin: 154px 262px; animation: m-tremble .22s linear infinite; }
+.mascotte.m-stress .m-iris { animation: m-regard-fuit 1.5s ease-in-out infinite; }
+.mascotte .m-goutte-1 { animation: m-goutte 1.1s ease-in infinite; }
+.mascotte .m-goutte-2 { animation: m-goutte 1.1s ease-in infinite .45s backwards; }
+.mascotte.m-decu .m-corps { transform-origin: 154px 262px; animation: m-soupir 3.2s ease-in-out infinite; }
+.mascotte.m-decu .m-larme { animation: m-larme 3.2s ease-in infinite; }
+.mascotte .m-objet { animation: m-objet 1.9s ease-in-out infinite; } /* elle balance l'accessoire, autour de sa main */
+.mascotte .m-lueur { animation: m-choc-pulse 1.2s ease-in-out infinite; }
+.mascotte.m-chante .m-mains { animation: m-mur 2.8s ease-in-out infinite; } /* le mur invisible du mime */
+
+/* ---------- l'entrée en scène : elle arrive des coulisses en sautillant ---------- */
+.ouvre .scene-artiste .mascotte { animation: m-entree 1.25s .5s ease-out backwards, chanter 2.4s 1.75s ease-in-out infinite; }
+.affiche-artiste .mascotte, .affiche-artiste .mascotte.m-bulle { animation: m-entree .85s ease-out backwards, chanter 2.4s .85s ease-in-out infinite; }
+.in-attente .in-loula { animation: m-entree 1.1s .4s ease-out backwards; }
+/* au lancement d'une partie : elle entre, salue, et repart avant la première question */
+.salut { position: absolute; right: calc(var(--bord) - 6px); bottom: 74px; width: 168px; animation: m-salut 2.5s .35s ease-in-out both; }
+@media (max-width: 900px) { .salut { display: none; } }
+
+/* ---------- où elle réagit pendant les jeux ---------- */
+/* à côté du chrono, dans les 5 dernières secondes : jamais par-dessus, et rien ne bouge autour */
+.chrono-loula { position: relative; display: inline-grid; }
+.chrono-loula > .mascotte { position: absolute; right: calc(100% + 4px); bottom: 0; width: 84%; animation: m-apparait .35s var(--ease-spring) both; }
+.chrono-loula.grand > .mascotte { width: 116%; right: calc(100% + 10px); bottom: -6px; }
+.chrono-loula.droite > .mascotte { right: auto; left: calc(100% + 10px); }
+@media (max-width: 900px) { .chrono-loula > .mascotte { display: none; } }
+.reveal-who, .year-list { position: relative; } .reveal-who:has(.found-list) { max-width: 66vw; }
+.reveal-loula { position: absolute; right: calc(100% + 10px); top: 50%; translate: 0 -50%; width: 134px; animation: m-apparait .5s .5s var(--ease-spring) both; }
+@media (max-width: 900px) { .reveal-loula { display: none; } }
+/* sur un petit écran, l'enseigne cacherait son visage ou son accessoire */
+@media (max-width: 700px) { .affiche-artiste .enseigne { display: none; } }
+@media (min-width: 701px) { [data-affiche='apero'] .mascotte { left: -46px; } }
+.jx-loula { width: clamp(64px, 13vh, 116px); margin-block: -14px; flex: none; animation: m-apparait .45s .2s var(--ease-spring) both; }
+.qz-loula { width: 150px; }
+.podium .mascotte.m-victoire { animation: m-apparait .5s 1.1s var(--ease-spring) both; } /* le saut est dans le dessin */
+.tel-loula.m-victoire, .tel-loula.m-decu { animation: m-apparait .45s .15s var(--ease-spring) both; }
+
+@keyframes m-saut-joie {
+  0%, 100% { transform: translateY(0) scale(1.06, .93); }
+  18% { transform: translateY(-10px) scale(.97, 1.05); }
+  48% { transform: translateY(-38px) scale(1); }
+  80% { transform: translateY(-4px) scale(.98, 1.03); }
+}
+@keyframes m-bras-fete { to { transform: rotate(-12deg); } }
+@keyframes m-confettis { 0%, 100% { transform: scale(.94); opacity: .75; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes m-tremble { 0%, 100% { transform: translateX(-1.6px) rotate(-.4deg); } 50% { transform: translateX(1.6px) rotate(.4deg); } }
+@keyframes m-regard-fuit { 0%, 35%, 100% { transform: translateX(-6px); } 50%, 85% { transform: translateX(6px); } }
+@keyframes m-goutte { 0% { opacity: 0; transform: translateY(-8px) scale(.6); } 30% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(24px); } }
+@keyframes m-soupir { 0%, 100% { transform: scale(1, 1); } 35% { transform: scale(.985, 1.02); } 65% { transform: scale(1.025, .955); } }
+@keyframes m-larme { 0%, 40% { opacity: 0; transform: translateY(-6px) scale(.4); } 55% { opacity: 1; transform: translateY(0) scale(1); } 88% { opacity: 1; transform: translateY(34px); } 100% { opacity: 0; transform: translateY(42px); } }
+@keyframes m-objet { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+@keyframes m-mur { 0%, 100% { transform: translateX(-4px); } 50% { transform: translateX(4px); } }
+@keyframes m-entree {
+  0% { transform: translateX(150%) rotate(6deg); }
+  20% { transform: translate(105%, -16%) rotate(-3deg); }
+  38% { transform: translateX(66%) rotate(5deg) scale(1.04, .95); }
+  56% { transform: translate(34%, -13%) rotate(-3deg); }
+  72% { transform: translateX(8%) rotate(4deg) scale(1.05, .94); }
+  86% { transform: translate(0, -6%); }
+  100% { transform: none; }
+}
+@keyframes m-salut {
+  0% { transform: translateX(170%); }
+  10% { transform: translate(110%, -14%) rotate(-3deg); }
+  20% { transform: translateX(45%) scale(1.04, .95); }
+  30% { transform: translate(0, -10%) rotate(-3deg); }
+  38%, 48% { transform: none; }
+  56% { transform: rotate(-9deg) scale(1.03, .95); } /* la révérence */
+  66%, 74% { transform: none; }
+  86% { transform: translate(70%, -12%) rotate(5deg); }
+  100% { transform: translateX(170%); }
+}
+@keyframes m-apparait { from { opacity: 0; transform: translateY(14px) scale(.6); } }
+@media (prefers-reduced-motion: reduce) { .salut { display: none; } .mascotte { animation: none !important; } }

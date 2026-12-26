@@ -7,7 +7,7 @@ import { useLatest, useNow } from '../components/common';
 import type { FluxTel, Trait } from '../net/protocol';
 import { room, useRoom } from '../room';
 import type { LigneMot } from './contenu';
-import { Chrono, finChacun, Manche, nomDe, pts, Rangs, Segments, Suite, useEtat, useQuand, type JeuDef, type PartieProps } from './commun';
+import { Chrono, finChacun, Manche, nomDe, pts, Rangs, Reaction, Segments, Suite, useEtat, useQuand, type JeuDef, type PartieProps } from './commun';
 import { comparer, recevoirTrait, Toile } from './DessinTel';
 import { aide, ajouter, BONUS_MOT, formesDessin, jugerDessin, melanger, motsDeLaBanque, pointsArtiste, pointsDessin, type Scores } from './logic';
 
@@ -105,7 +105,7 @@ function Partie({ n, joueurs, o, c, tracks, fin }: PartieProps<O>) {
   const q = useQuestion(`${n}:${s.m}:${s.artiste}:${s.phase}`,
     s.phase === 'choix' ? { k: 'choix', titre: `${artiste} choisit son mot`, joueurs: J, pour: [s.artiste], prive: { [s.artiste]: { titre: 'À toi de dessiner', texte: 'Choisis ton mot', options: s.choix.map((x, i) => ({ v: String(i), label: `${x[0]} · ${prix(x[2])}` })) } } }
       : s.phase === 'dessin' ? { k: 'dessin', titre: `${artiste} dessine`, joueurs: J, dessin: { cle: `${n}:${s.m}`, artiste: s.artiste, parole: s.parole?.pid, bloques, ...(ecrit ? { ecrit: trouves.map(({ pid, pts: p }) => ({ pid, pts: p })) } : {}) }, prive: { [s.artiste]: { titre: 'Fais deviner', texte: s.mot![0], sous: 'Sans lettres, ni chiffres, ni parler' } } }
-        : { k: 'info', titre: s.mot![0], sous: ecrit ? bilan : s.gagne ? `Trouvé par ${nomDe(joueurs, s.gagne)} : +${s.mot![2]} pour les deux` : 'Personne n\'a trouvé', joueurs: J, ...(ecrit ? { prive: Object.fromEntries(Object.entries(gains).map(([id, p]) => [id, { titre: id === s.artiste ? 'Ton dessin' : 'Ta réponse', texte: `+${pts(p)}` }])) } : {}), suite: suivant ? 'Dessin suivant' : 'Voir le podium' }, suite);
+        : { k: 'info', titre: s.mot![0], sous: ecrit ? bilan : s.gagne ? `Trouvé par ${nomDe(joueurs, s.gagne)} : +${s.mot![2]} pour les deux` : 'Personne n\'a trouvé', joueurs: J, ...(ecrit ? { prive: Object.fromEntries(Object.entries(gains).map(([id, p]) => [id, { titre: id === s.artiste ? 'Ton dessin' : 'Ta réponse', texte: `+${pts(p)}`, humeur: p ? 'victoire' as const : 'decu' as const }])) } : {}), suite: suivant ? 'Dessin suivant' : 'Voir le podium' }, suite);
   const rep = q.reps.find((r) => r.pid === s.artiste)?.v;
   const ch = useLatest(choisir);
   useEffect(() => { if (s.phase === 'choix' && rep !== undefined) ch.current(Number(rep)); }, [rep, s.phase, ch]);
@@ -156,6 +156,7 @@ function Partie({ n, joueurs, o, c, tracks, fin }: PartieProps<O>) {
         </> : <>
           <div className="jx-mot pop">{mot[0]}</div>
           <p className="jx-verdict-texte">{ecrit ? `${trouves.length ? '✅ ' : ''}${bilan}` : s.gagne ? `✅ ${nomDe(joueurs, s.gagne)} a trouvé : +${mot[2]} chacun` : 'Personne n\'a trouvé'}</p>
+          <Reaction ok={ecrit ? trouves.length > 0 : !!s.gagne} />
           <Suite key={s.m} auto={12} onClick={suite}>{suivant ? 'Dessin suivant' : '🏆 Voir le podium'}</Suite>
         </>}
         <Rangs joueurs={joueurs} scores={s.scores} gains={gains} />

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Msg, PubQ, Verdict } from '../net/protocol';
 import { appuiSuite } from '../room';
+import { Mascotte } from '../components/Mascotte';
 
 /** Verdict d'un essai, envoyé par le grand écran */
 export interface Avis { id: string; n: number; v: Verdict; pts?: number }
@@ -63,6 +64,7 @@ export function PopTel({ q, me, avis, meneur, send }: { q: PubQ; me: string; avi
         : fini ? <div className="tel-fait"><small>Pas trouvé cette fois · ton total : {p.scores[me] ?? 0} / {p.but}</small></div>
           : dernier && <VerdictEssai key={dernier.n} x={dernier} />}
       {q.suite && meneur && <button className="btn btn-big tel-suite" onPointerDown={(ev) => ev.preventDefault()} onClick={() => { navigator.vibrate?.(20); send({ t: 'rep', pid: me, id: q.id, v: appuiSuite(q) }); }}>⏭ {q.suite}</button>}
+      {(gain || fini) && <Mascotte key={gain ? 'v' : 'd'} humeur={gain ? 'victoire' : 'decu'} noeud className="tel-loula" />}
     </div>
   );
 }
