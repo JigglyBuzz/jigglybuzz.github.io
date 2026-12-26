@@ -61,7 +61,7 @@ h1, .logo, .buzz-name { font-weight: 400; letter-spacing: 0; }
 .ripple { border-color: var(--accent2); background: color-mix(in srgb, var(--buzz-2) 25%, transparent); }
 .tel-loula { width: 128px; margin-top: 4px; }
 @media (max-height: 700px) { .tel-loula { display: none; } }
-/* question écrite sur le téléphone : plus de place pour elle, Loula seulement sur les grands écrans */
+/* question écrite sur le téléphone : plus de place pour elle, la mascotte seulement sur les grands écrans */
 @media (max-height: 880px) { .phone-main:has(.qz-tel, .qz-lecture-tel) .tel-loula { display: none; } }
 .join-loula { width: 170px; margin: 0 auto -6px; }
 
@@ -162,7 +162,7 @@ h1, .logo, .buzz-name { font-weight: 400; letter-spacing: 0; }
 .work-card, .trophy-card, .mode-banner { border-radius: 24px; } .trophy-card, .my-trophy { border-color: var(--gold); }
 .year-row.exact { background: color-mix(in srgb, var(--good) 22%, var(--card)); }
 
-/* ---------- fins de partie : podium et Loula ---------- */
+/* ---------- fins de partie : podium et mascotte ---------- */
 .podium { position: relative; isolation: isolate; }
 .podium::before { content: ''; position: absolute; z-index: -1; left: 50%; top: -70px; bottom: 0; width: 520px; translate: -50% 0; background: linear-gradient(var(--projecteur-1), transparent); clip-path: polygon(42% 0, 58% 0, 88% 100%, 12% 100%); opacity: .5; }
 .podium .mascotte { position: absolute; left: calc(100% + 16px); bottom: 0; width: 190px; transform-origin: 46% 92%; animation: chanter 2.4s ease-in-out infinite; }
@@ -212,3 +212,191 @@ h1, .logo, .buzz-name { font-weight: 400; letter-spacing: 0; }
 }
 @media (max-height: 760px) { .affiche { min-height: 200px; } .affiche-artiste .mascotte { width: 156px; } }
 @media (prefers-reduced-motion: reduce) { .affiche .mascotte, .podium .mascotte, .balance { animation: none !important; } }
+
+/* ---------- animations internes de la mascotte (toutes humeurs & écrans JigglyBuzz) ---------- */
+.mascotte .m-yeux {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: m-cligne 4.4s ease-in-out infinite;
+}
+
+/* le regard : --rx et --ry sont posées par Mascotte.tsx */
+.mascotte .m-iris { transform: translate(var(--rx, 0px), var(--ry, 0px)); transition: transform .12s ease-out; }
+
+.mascotte.m-chante .m-bouche-chante {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: m-chante-bouche 1.2s ease-in-out infinite;
+}
+.mascotte.m-chante .m-micro {
+  transform-origin: 222px 202px;
+  animation: m-micro-rythme 2.4s ease-in-out infinite;
+}
+.mascotte.m-chante .m-bras-g {
+  transform-origin: 84px 182px;
+  animation: m-bras-rythme 2.4s ease-in-out infinite;
+}
+.mascotte.m-chante .m-note-1 {
+  transform-box: fill-box; transform-origin: center;
+  animation: m-note-monte 2.3s ease-out infinite;
+}
+.mascotte.m-chante .m-note-2 {
+  transform-box: fill-box; transform-origin: center;
+  animation: m-note-monte-g 2.7s ease-out infinite .75s backwards;
+}
+
+.mascotte.m-surprise .m-corps {
+  transform-origin: 154px 262px;
+  animation: m-sursaut 1.8s ease-in-out infinite;
+}
+.mascotte.m-surprise .m-choc {
+  transform-origin: 154px 72px;
+  animation: m-choc-pulse 1.2s ease-in-out infinite;
+}
+.mascotte.m-surprise .m-eclat {
+  animation: m-eclat-scintille 1.4s ease-in-out infinite;
+}
+
+.mascotte.m-boude .m-corps {
+  transform-origin: 154px 255px;
+  animation: m-boude-gonfle 2.2s ease-in-out infinite;
+}
+
+.mascotte.m-dort .m-corps {
+  transform-origin: 154px 264px;
+  animation: m-dort-respire 3.4s ease-in-out infinite;
+}
+.mascotte.m-dort .m-bouche-dort {
+  transform-origin: 154px 199px;
+  animation: m-dort-souffle 3.4s ease-in-out infinite;
+}
+.mascotte .m-zzz-1, .mascotte .m-zzz-2 { transform-box: fill-box; transform-origin: center; } /* sinon les « z » traversent l'oreille */
+.mascotte.m-dort .m-zzz-1 {
+  animation: m-zzz-flotte 2.6s ease-out infinite;
+}
+.mascotte.m-dort .m-zzz-2 {
+  animation: m-zzz-flotte 2.6s ease-out infinite 1.1s backwards;
+}
+
+.mascotte.m-bulle .m-bulle-gomme {
+  transform-origin: 154px 199px; /* la bouche */
+  animation: m-bulle-gonfle 4.6s ease-in-out infinite;
+}
+
+/* Variations selon l'écran du site */
+.podium .mascotte {
+  animation: m-podium-fete 1.35s ease-in-out infinite;
+}
+.affiche-artiste .mascotte.m-boude {
+  animation: m-boude-scene 2.6s ease-in-out infinite;
+}
+.affiche-artiste .mascotte.m-bulle {
+  animation: m-bulle-scene 3s ease-in-out infinite;
+}
+.affiche-artiste .mascotte.m-surprise {
+  animation: m-surprise-scene 2.2s ease-in-out infinite;
+}
+.pause-box .mascotte {
+  transform-origin: 48% 92%;
+  animation: m-dort-respire 3.6s ease-in-out infinite;
+}
+.tel-loula.m-chante {
+  transform-origin: 48% 92%;
+  animation: chanter 2.6s ease-in-out infinite;
+}
+.tel-loula.m-boude {
+  transform-origin: 48% 92%;
+  animation: m-boude-scene 2.2s ease-in-out infinite;
+}
+
+@keyframes m-cligne {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(.08); }
+}
+@keyframes m-chante-bouche {
+  0%, 100% { transform: scale(1, 1); }
+  45% { transform: scale(1.08, .82); }
+  75% { transform: scale(.96, 1.08); }
+}
+@keyframes m-micro-rythme {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-6deg) translateY(-3px); }
+}
+@keyframes m-bras-rythme {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(8deg); }
+}
+@keyframes m-note-monte {
+  0% { opacity: 0; transform: translate(0, 14px) rotate(-8deg) scale(.75); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(16px, -30px) rotate(12deg) scale(1.08); }
+}
+@keyframes m-note-monte-g {
+  0% { opacity: 0; transform: translate(0, 12px) rotate(8deg) scale(.75); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-14px, -30px) rotate(-12deg) scale(1.05); }
+}
+@keyframes m-sursaut {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-6px) scale(.98, 1.03); }
+  65% { transform: translateY(0) scale(1.02, .98); }
+}
+@keyframes m-choc-pulse {
+  0%, 100% { opacity: .95; transform: scale(1); }
+  50% { opacity: .45; transform: scale(1.07); }
+}
+@keyframes m-eclat-scintille {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.22) rotate(14deg); }
+}
+@keyframes m-boude-gonfle {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.04, .97); }
+}
+@keyframes m-boude-scene {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-1.8deg); }
+  75% { transform: rotate(1.8deg); }
+}
+@keyframes m-dort-respire {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.03, .975) translateY(2px); }
+}
+@keyframes m-dort-souffle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22, 1.15); }
+}
+@keyframes m-zzz-flotte {
+  0% { opacity: 0; transform: translate(0, 8px) scale(.72); }
+  30% { opacity: .95; }
+  100% { opacity: 0; transform: translate(16px, -28px) scale(1.12); }
+}
+/* la bulle gonfle, tient un instant, éclate, puis recommence */
+@keyframes m-bulle-gonfle {
+  0%, 8% { opacity: 1; transform: scale(.12); }
+  55% { transform: scale(1); }
+  65% { transform: scale(.96); }
+  80% { opacity: 1; transform: scale(1.06); }
+  84% { opacity: 0; transform: scale(1.3); }
+  85%, 100% { opacity: 0; transform: scale(.12); }
+}
+@keyframes m-bulle-scene {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes m-surprise-scene {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(2deg) translateY(-4px); }
+}
+@keyframes m-podium-fete {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  35% { transform: translateY(-10px) rotate(-3deg) scale(.98, 1.04); }
+  70% { transform: translateY(0) rotate(2deg) scale(1.03, .97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascotte,
+  .mascotte * {
+    animation: none !important;
+  }
+}

@@ -14,7 +14,7 @@
 
 const BUCKET = "buzzik";
 const LINK_SECONDS = 24 * 3600;
-const ORIGINS = ["https://blindbuzz.github.io", "https://gab1point0.github.io", "http://localhost:5230"];
+const ORIGINS = ["https://jigglybuzz.github.io", "https://blindbuzz.github.io", "https://gab1point0.github.io", "http://localhost:5230"];
 const MAX_BODY = 200_000;
 
 function cors(req: Request) {

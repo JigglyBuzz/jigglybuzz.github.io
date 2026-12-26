@@ -8,7 +8,7 @@ export function Rideaux({ lever = false }: { lever?: boolean }) {
 }
 
 let dejaOuvert = false;
-/** La scène de l'accueil : un titre, les boutons pour jouer, et Loula sous le projecteur */
+/** La scène de l'accueil : un titre, les boutons pour jouer, et la mascotte sous le projecteur */
 export function Scene({ titre, children }: { titre: ReactNode; children: ReactNode }) {
   const lever = !dejaOuvert; // une seule fois par ouverture du site
   return (
@@ -21,7 +21,7 @@ export function Scene({ titre, children }: { titre: ReactNode; children: ReactNo
   );
 }
 
-/** L'affiche en haut de la page d'un jeu : son nom, une phrase, et Loula sous l'enseigne du jeu. L'humeur de chaque jeu : HUMEURS. */
+/** L'affiche en haut de la page d'un jeu : son nom, une phrase, et la mascotte sous l'enseigne du jeu. L'humeur de chaque jeu : HUMEURS. */
 export function Affiche({ id, titre, children }: { id: string; titre: ReactNode; children?: ReactNode }) {
   return (
     <section className="affiche" data-affiche={id}>

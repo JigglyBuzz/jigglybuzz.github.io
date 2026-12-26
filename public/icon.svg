@@ -1,1 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffa3ca"/><stop offset=".6" stop-color="#ee4a90"/><stop offset="1" stop-color="#bb2b6c"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="#1d1440"/><circle cx="32" cy="32" r="27" fill="#a5e2fa"/><circle cx="32" cy="32" r="21" fill="url(#g)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="b" cx="42%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#ffe0f0"/>
+      <stop offset="68%" stop-color="#ffa8cf"/>
+      <stop offset="100%" stop-color="#eb7eb3"/>
+    </radialGradient>
+    <radialGradient id="e" cx="42%" cy="36%" r="62%">
+      <stop offset="0%" stop-color="#7ee8fa"/>
+      <stop offset="60%" stop-color="#19b5be"/>
+      <stop offset="100%" stop-color="#0f5c73"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="#1d1440"/>
+  <circle cx="32" cy="32" r="28" fill="none" stroke="#a5e2fa" stroke-width="2.6"/>
+  <path d="M16 27C13 18 14 12 17 11C20 10 26 14 29 18Z" fill="#ffa8cf" stroke="#331a5c" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M18 24C16.5 18.5 17 15 19 14.5C21 14 24.5 16 26.5 19Z" fill="#341a5e"/>
+  <path d="M48 27C51 18 50 12 47 11C44 10 38 14 35 18Z" fill="#ffa8cf" stroke="#331a5c" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M46 24C47.5 18.5 47 15 45 14.5C43 14 39.5 16 37.5 19Z" fill="#341a5e"/>
+  <circle cx="32" cy="35" r="19" fill="url(#b)" stroke="#331a5c" stroke-width="1.9"/>
+  <path d="M26 18C25.5 11.5 34.5 10 38 14.8C41 19 38.5 25.5 33 26C28.8 26.5 26.5 23.5 27.6 20.5C28.6 18 32.5 17.8 34 20C35 21.5 33 23.5 31 22.6" fill="#ffe0f0" stroke="#331a5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="23.5" cy="34" r="6" fill="#fff" stroke="#331a5c" stroke-width="1.5"/>
+  <circle cx="23.5" cy="34" r="4.3" fill="url(#e)"/>
+  <circle cx="21.8" cy="32.1" r="1.6" fill="#fff"/>
+  <circle cx="40.5" cy="34" r="6" fill="#fff" stroke="#331a5c" stroke-width="1.5"/>
+  <circle cx="40.5" cy="34" r="4.3" fill="url(#e)"/>
+  <circle cx="38.8" cy="32.1" r="1.6" fill="#fff"/>
+  <path d="M29.2 40.5Q32 43.2 34.8 40.5" fill="none" stroke="#331a5c" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M32 49.5L26 46.5V52.5ZM32 49.5L38 46.5V52.5Z" fill="#e13b7b" stroke="#331a5c" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="32" cy="49.5" r="2.2" fill="#86e3fa" stroke="#331a5c" stroke-width="1.1"/>
+</svg>

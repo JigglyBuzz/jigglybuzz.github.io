@@ -6,9 +6,9 @@
 
 - **Le code** : dépôt GitHub `JigglyBuzz/jigglybuzz.github.io`, branche `main`. Tout est dedans : tu n'as besoin d'aucun dossier de l'ordinateur de Gabin.
 - **L'ancien site** (PartyBuzz) reste en ligne sur https://blindbuzz.github.io/, dans un autre dépôt (`BlindBuzz/blindbuzz.github.io`). N'y touche pas : les diaporamas Ouizz s'en servent encore.
-- **Le nouveau site n'est pas encore en ligne** (état au 26/12/2026), et **ce n'est pas à toi de le publier** : quand tu as terminé, dis-le à Gabin, qui le fera mettre en ligne depuis son ordinateur. N'active ni les actions GitHub ni GitHub Pages. Une fois le site en ligne, chaque changement de la branche `main` se verra tout de suite sur https://jigglybuzz.github.io/. Pour un gros changement, travaille sur une branche à toi et fais une « pull request ».
+- **Le nouveau site** est en ligne sur https://jigglybuzz.github.io/ depuis le 26/12/2026. **Chaque changement de la branche `main` se met en ligne tout seul en quelques minutes** : travaille sur une branche à toi et fais une « pull request », ou demande l'accord de Gabin avant d'envoyer sur `main`.
 - **Fait** : toute la DA, sur tous les jeux et toutes les pages (accueil, réglages, parties, téléphones, fins de partie, banque, télécommande, écrans affichés dans Ouizz).
-- **Pas fait** : la mise en ligne à la nouvelle adresse (partie 8, pas pour toi).
+- **Pas fait** : Ouizz et la redirection de l'ancienne adresse (partie 8, pas pour toi).
 
 Le site propose neuf jeux de soirée, avec un **grand écran** (PC ou télé) et un **téléphone par joueur** (QR code). Technique : Vite, React 19, TypeScript, Vitest. **Lis d'abord `CLAUDE.md`**, à la racine : c'est la référence du projet.
 
@@ -66,7 +66,7 @@ Si tu ne peux pas lancer le site, modifie le code, puis dis à Gabin ce que tu n
 
 L'icône du navigateur (`public/icon.svg`) est un dessin à part : si la mascotte change, pense à la changer aussi.
 
-Aujourd'hui, c'est Loula : un personnage original, une petite loir mauve qui se prend pour une diva. Elle ne doit jamais cacher une réponse, un chrono ou un bouton. Sur les petits téléphones, elle disparaît pour laisser la place au buzzer.
+Le dessin actuel a été fourni par Gabin le 26/12/2026 (l'ancienne mascotte, Loula, reste dans l'historique git). Ses animations sont à la fin de `src/cabaret.css`. Elle ne doit jamais cacher une réponse, un chrono ou un bouton. Sur les petits téléphones, elle disparaît pour laisser la place au buzzer.
 
 ## 4. La DA, à respecter
 
@@ -83,7 +83,7 @@ Aujourd'hui, c'est Loula : un personnage original, une petite loir mauve qui se 
 
 - Une demande visuelle ne doit changer ni les règles, ni les points, ni la synchronisation des téléphones.
 - Regarde le résultat sur grand écran et sur téléphone (375 px de large).
-- Enregistre ton travail dans le dépôt (branche `main`, ou « pull request »), puis dis à Gabin en quelques lignes ce que tu as changé et ce que tu n'as pas pu vérifier.
+- Enregistre ton travail dans le dépôt (« pull request »), puis dis à Gabin en quelques lignes ce que tu as changé et ce que tu n'as pas pu vérifier.
 
 ## 6. À ne jamais casser
 
@@ -119,13 +119,10 @@ Certains robots cliquent sur des textes ou des classes CSS (`.app-tab`, `.stage-
 
 ## 8. Mettre en ligne
 
-**Cette partie ne te concerne pas** : la mise en ligne se fait depuis l'ordinateur de Gabin, après ton travail. Les étapes, pour mémoire :
+**Cette partie ne te concerne pas** : elle se fait depuis l'ordinateur de Gabin. Fait le 26/12/2026 : adresse ajoutée à `ORIGINS` de `supabase/functions/buzzik-bank/index.ts`, actions GitHub et GitHub Pages activées. Reste à faire, avec l'accord de Gabin :
 
-1. **Les musiques et les questions** : ajoute `https://jigglybuzz.github.io` à la liste `ORIGINS` de `supabase/functions/buzzik-bank/index.ts`, **en gardant les adresses déjà présentes**, puis fais redéployer la fonction (la commande est en haut du fichier ; elle se lance sur l'ordinateur de Gabin). Sans cela, le nouveau site s'ouvre mais aucun jeu ne charge.
-2. **Le site** : dans le dépôt, Settings, Actions, General : autorise les actions (elles sont coupées exprès). Puis Settings, Pages : source « GitHub Actions ». Relance ensuite « Déployer sur GitHub Pages » dans l'onglet Actions.
-3. Vérifie la nouvelle adresse : une partie complète, avec un vrai téléphone.
-4. **Ouizz** : ajoute la nouvelle adresse dans `bbUrl()` (`src/blindbuzz.ts` du projet Ouizz), publie, puis rouvre un ancien diaporama pour vérifier.
-5. En dernier, remplace le site de l'ancienne adresse par une page de redirection. Le modèle est `tools/ancienne-adresse/index.html` : il emporte les blind tests et les réglages du navigateur, relus par `src/migrate.ts`. Mets aussi à jour celle du dépôt `Gab1point0/buzzik`.
+1. **Ouizz** : change l'adresse dans `bbUrl()` (`src/blindbuzz.ts` du projet Ouizz), publie, puis rouvre un ancien diaporama pour vérifier.
+2. En dernier, remplace le site de l'ancienne adresse par une page de redirection. Le modèle est `tools/ancienne-adresse/index.html` : il emporte les blind tests et les réglages du navigateur, relus par `src/migrate.ts`. Mets aussi à jour celle du dépôt `Gab1point0/buzzik`.
 
 **Ne supprime et ne renomme pas l'organisation BlindBuzz** : l'ancienne adresse s'arrêterait net.
 
