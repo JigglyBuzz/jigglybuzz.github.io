@@ -8,7 +8,7 @@ export function Rideaux({ lever = false, salut }: { lever?: boolean; salut?: str
 }
 
 /** L'accessoire de chaque jeu (les autres jeux gardent le micro). Un nouvel objet se dessine dans Mascotte.tsx. */
-export const OBJETS: Record<string, Objet> = { time: 'reveil', avant: 'sablier', quizz: 'ampoule', bluff: 'masque', draw: 'crayon', mime: 'mime', geo: 'globe', apero: 'verre' };
+export const OBJETS: Record<string, Objet> = { time: 'reveil', avant: 'sablier', quizz: 'ampoule', bluff: 'masque', draw: 'crayon', mime: 'mime', geo: 'globe', bac: 'crayon', apero: 'verre' };
 /** Le jeu d'une partie de Blind / Time / QuizzBuzz, d'après ce qu'on cherche */
 export const jeuDe = (target?: string) => (target === 'annee' ? 'time' : target === 'culture' ? 'quizz' : 'blind');
 
@@ -55,6 +55,7 @@ const TRACES: Record<string, ReactNode> = {
   draw: <path d="M5 27l3-9L22 4l6 6-14 14z" />,
   mime: <><circle cx="16" cy="7" r="4" /><path d="M16 11v9M5 11l11 4 11-4M10 29l6-9 6 9" /></>,
   geo: <><path d="M16 29Q6 18 6 12a10 10 0 0120 0q0 6-10 17z" /><circle cx="16" cy="12" r="3" /></>,
+  bac: <><path d="M6 3h15l5 5v21H6zM21 3v5h5" /><path d="M10 17l3-8 3 8M11 14.5h4M10 21h12M10 25h8" /></>,
   apero: <path d="M6 5h20l-10 12zM16 17v11M10 28h12" />,
   avant: <path d="M8 4h16M8 28h16M10 4q0 8 6 12 6-4 6-12M10 28q0-8 6-12 6 4 6 12" />,
 

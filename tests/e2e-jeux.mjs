@@ -1,5 +1,5 @@
-// Joue en entier Avant ou après, BluffBuzz, DrawBuzz, MimeBuzz, GéoBuzz ou PopBuzz avec 4 téléphones (salle de test). Captures : .tmp/shots/jeux-<jeu>-*.png
-// Usage : node tests/e2e-jeux.mjs --only=avant|bluff|draw|mime|geo|drapeaux|pop   [--ecrit] [--online] (--ecrit = DrawBuzz en réponse écrite ; --online = vrai réseau Supabase ; --cloud = en plus, banque privée en ligne avec le code de .tmp/code-buzzik.txt ; serveur de dev lancé, depuis PowerShell ; à lancer en parallèle)
+// Joue en entier Avant ou après, BluffBuzz, DrawBuzz, MimeBuzz, GéoBuzz, PopBuzz ou BacBuzz avec 4 téléphones (salle de test). Captures : .tmp/shots/jeux-<jeu>-*.png
+// Usage : node tests/e2e-jeux.mjs --only=avant|bluff|draw|mime|geo|drapeaux|pop|bac   [--ecrit] [--online] (--ecrit = DrawBuzz en réponse écrite ; --online = vrai réseau Supabase ; --cloud = en plus, banque privée en ligne avec le code de .tmp/code-buzzik.txt ; serveur de dev lancé, depuis PowerShell ; à lancer en parallèle)
 import fs from 'node:fs';
 import puppeteer from 'puppeteer-core';
 const JEU = process.argv.find((a) => a.startsWith('--only='))?.slice(7) ?? 'bluff', PAGE = JEU === 'drapeaux' ? 'geo' : JEU, CLOUD = process.argv.includes('--cloud'), ECRIT = process.argv.includes('--ecrit'), ONLINE = CLOUD || process.argv.includes('--online'), Q = ONLINE ? '' : '?l=1';
@@ -8,7 +8,7 @@ const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync('.tmp/shots', { recursive: true });
 const errors = []; let etape = 'ouverture';
-const b = await puppeteer.launch({ executablePath: EDGE, headless: true, args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows'] });
+const b = await puppeteer.launch({ executablePath: EDGE, headless: true, protocolTimeout: 30000, args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows'] });
 const surveille = (p, nom) => {
   p.on('pageerror', (e) => errors.push(`${etape} ${nom} : ${e.message}`));
   p.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load/.test(m.text())) errors.push(`${etape} ${nom} : ${m.text().slice(0, 300)}`); });
@@ -251,6 +251,55 @@ try {
       fini = /Voir le podium/.test(await texte(hote)); await clic(m % 2 ? hote : tels[0], 'Suivante|Voir le podium').catch(() => {}); // passe aussi tout seul
     }
     verif(fini, 'personne n\'atteint 50 points'); verif(themes.every((t, i) => !i || t !== themes[i - 1]), `même thème de suite : ${themes}`); console.log(`  thèmes tirés : ${themes}`);
+  }
+
+  if (JEU === 'bac') {
+    await clic(hote, '^5 catégories$', '.seg-btn'); await clic(hote, '^2$', '.seg-btn'); await clic(hote, 'Classique', '.seg-btn'); await hote.type('.jx-bac-perso input', 'Truc du robot'); await clic(hote, 'Lancer la partie');
+    const feuille = (p) => voit(p, '.tel-bac');
+    const remplir = async (p, l) => { for (const [i, v] of l.entries()) { if (!v) continue; await p.evaluate((k) => { const c = document.querySelectorAll('.tel-bac input')[k]; c.focus(); c.select(); }, i); await p.keyboard.type(v); } };
+    const mots = () => hote.$$eval('.jx-bac-mots button', (l) => l.map((e) => ({ t: e.querySelector('b').textContent, n: e.querySelector('em').textContent, non: e.className === 'non' })));
+    const mot = async (t) => (await mots()).find((x) => x.t === t);
+    const ok = () => tous((p) => clic(p, 'bon pour moi'));
+    const lettres = [];
+    for (let m = 1; m <= 2; m++) {
+      etape = `manche ${m}`; await phase(`Manche ${m}\\b`); await voit(hote, '.jx-bac-cats li'); if (m === 1) await shot(hote, '1-tirage');
+      await voit(hote, '.jx-bac-tete .ring'); await tous(feuille);
+      const L = await hote.$eval('.jx-bac-lettre', (e) => e.textContent), cats = await hote.$$eval('.jx-bac-cats li', (l) => l.map((e) => e.textContent)); lettres.push(L);
+      verif(cats.length === 5 && cats[0] === 'Truc du robot', `catégories : ${cats}`);
+      const [A, B, C, D] = tels, x = (s) => L + s.toLowerCase(), autre = L === 'Z' ? 'Yaourt' : 'Zèbre';
+      if (m === 1) {
+        // cat. 1 : Alice et Bruno pareil, Chloé unique, David mauvaise lettre ; cat. 2 : Alice seule ; cat. 3 : un mot contesté ; cat. 4 et 5 : Alice et personne d'autre
+        await remplir(B, ['Le ' + x('abri') + 's', '', x('iris')]); await remplir(C, [x('ocarina'), '', x('orne')]);
+        await remplir(D, [autre, '', x('uber')]); await attends(D, 'pas un mot en');
+        await attends(hote, 'Bruno 2/5', 6000); await attends(hote, 'Chloé 2/5', 6000);
+        await shot(D, '1-tel'); await shot(hote, '1-question'); verif((await tient(hote, 'question')) <= 1, 'la question déborde en hauteur');
+        // téléphone rechargé puis grand écran rechargé : rien n'est perdu
+        etape = 'téléphone rechargé'; await B.reload({ waitUntil: 'domcontentloaded' }); await feuille(B); verif((await B.$eval('.tel-bac input', (e) => e.value)) === 'Le ' + x('abri') + 's', 'mots perdus sur le téléphone');
+        etape = 'écran rechargé'; await hote.bringToFront(); await hote.reload({ waitUntil: 'domcontentloaded' }); await clic(hote, 'Reprendre la partie'); await voit(hote, '.jx-bac-tete'); await sleep(ONLINE ? 2500 : 500); await tous(feuille);
+        verif((await C.$eval('.tel-bac input', (e) => e.value)) === x('ocarina'), 'mots perdus après le rechargement du grand écran'); etape = 'arrivée en cours'; const e = await entrer('Emma'); NOMS.push('Emma'); await feuille(e); etape = 'manche 1'; await attends(hote, 'Bruno 2/5', 6000);
+        verif(!(await texte(A)).includes("J'ai fini"), 'feuille vide déjà finissable');
+        await remplir(A, [x('abri'), x('amande'), x('ananas'), x('epi'), x('oie')]); await clic(A, "J'ai fini");
+        await attends(hote, 'Alice a fini'); await attends(B, 'Alice a fini'); await shot(hote, '2-stop'); await shot(B, '2-tel'); verif((await tient(hote, 'fin de manche')) <= 1, 'l\'écran « a fini » déborde en hauteur');
+        await voit(hote, '.jx-bac-mots button', 20000); etape = 'correction'; await tous((p) => voit(p, '.tel-bac-vote'));
+        let l = await mots(); verif(l.length === 3 && l.filter((y) => y.n === '+1').length === 1 && l.filter((y) => y.n === '+2').length === 1 && l.filter((y) => y.non).length === 1, `cat. 1 : ${JSON.stringify(l)}`);
+        await clic(hote, autre, '.jx-bac-mots button'); await sleep(400); verif((await mot(autre))?.n === '+2', 'réponse non acceptée au clic'); await clic(hote, autre, '.jx-bac-mots button');
+        await shot(hote, '3-correction'); await shot(A, '3-tel'); verif((await tient(hote, 'correction')) <= 1, 'la correction déborde en hauteur');
+        await ok(); await attends(hote, 'catégorie 2'); await sleep(500); l = await mots(); verif(l.length === 1 && l[0].n === '+3', `cat. 2 : ${JSON.stringify(l)}`);
+        await tous((p) => attends(p, cats[1])); await ok(); await attends(hote, 'catégorie 3'); await tous((p) => attends(p, x('uber')));
+        const contester = (p) => p.evaluate((t) => [...document.querySelectorAll('.tel-bac-vote > div')].find((d) => d.querySelector('b').textContent === t).querySelector('button').click(), x('uber'));
+        await contester(A); await contester(B); await sleep(900); verif((await mot(x('uber')))?.n === '+2', '2 contestations sur 4 suffisent à refuser');
+        await contester(C); await sleep(900); verif((await mot(x('uber')))?.non, '3 contestations sur 4 ne refusent pas'); await attends(D, 'Refusé'); await shot(hote, '4-conteste'); await shot(A, '4-tel');
+        await contester(C); await sleep(900); verif((await mot(x('uber')))?.n === '+2', 'contestation non annulée');
+        await contester(C); await sleep(900); for (const k of [4, 5]) { await ok(); await attends(hote, `catégorie ${k}`); await tous((p) => attends(p, cats[k - 1])); } await ok();
+        await attends(hote, 'meilleure feuille'); const r = await hote.evaluate(() => document.querySelector('.jx-rangs').innerText.replace(/\s+/g, ' '));
+        for (const [q, g] of [['Alice', 12], ['Bruno', 3], ['Chloé', 4]]) verif(new RegExp(`${q} ${g} ?\\+${g}\\b`).test(r), `points de ${q} (attendu ${g}) : ${r}`); verif(/David 0(?! ?\+)/.test(r), `points de David : ${r}`);
+        await attends(A, '\\+12'); await shot(hote, '5-manche'); await shot(A, '5-tel'); verif((await tient(hote, 'fin de manche')) <= 1, 'la fin de manche déborde en hauteur'); await clic(A, 'Lettre suivante');
+      } else {
+        verif(lettres[0] !== lettres[1], 'même lettre deux fois'); await remplir(B, [x('abri')]); await remplir(C, ['', x('orne')]); await attends(hote, 'Bruno 1/5', 6000); await B.evaluate(() => { BroadcastChannel.prototype.postMessage = () => {}; }); await clic(hote, 'Ramasser');
+        await attends(hote, 'catégorie 1', 20000); verif((await mots())[0]?.n === '+3', 'feuille non ramassée'); for (let k = 1; k <= 5; k++) { await attends(hote, `catégorie ${k}`); await tous((p) => attends(p, cats[k - 1])); if (k === 2) verif((await mots())[0]?.n === '+3', 'feuille de Chloé non ramassée'); if (k === 3) await attends(hote, "Personne n'a rien trouvé"); await ok(); await clic(hote, k < 5 ? 'Catégorie suivante' : 'Compter les points').catch(() => {}); }
+        await clic(hote, 'Voir le podium');
+      }
+    }
   }
 
   if (CLOUD) verif((await hote.evaluate(() => performance.getEntriesByType('resource').filter((r) => /\/sign\/.*\/pop-/.test(r.name)).length)) > 0, 'aucune image venue de l\'espace privé');

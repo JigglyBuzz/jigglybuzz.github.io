@@ -202,10 +202,11 @@ export interface PriveTel { humeur?: 'victoire' | 'decu' | 'chante'; titre?: str
 /**
  * Question posée par la salle : choix = boutons, nombre = 1 à 10, texte = une réponse à taper, chrono = chrono caché, buzz = premier arrivé, info = rien à faire,
  * carte = un point sur la carte du monde (« lat,lon »), dessin = une personne dessine, les autres buzzent ou écrivent, pop = autant d'essais qu'on veut (tout passe par `flux`).
+ * bac = BacBuzz : la feuille à remplir (`rep` = liste en JSON), puis les réponses d'une catégorie à contester (`rep` = « ok »).
  * `prive` ne part jamais dans l'état public : chaque part est envoyée à son joueur.
  */
 export interface QuestionTel {
-  k: 'choix' | 'nombre' | 'texte' | 'chrono' | 'buzz' | 'info' | 'carte' | 'dessin' | 'pop';
+  k: 'choix' | 'nombre' | 'texte' | 'chrono' | 'buzz' | 'info' | 'carte' | 'dessin' | 'pop' | 'bac';
   titre: string;
   sous?: string;
   options?: OptionTel[];
@@ -221,6 +222,12 @@ export interface QuestionTel {
   dessin?: { /** la même après un rechargement du grand écran : le téléphone retrouve son dessin */ cle: string; artiste: string; parole?: string; bloques: string[]; /** réponse écrite : qui a déjà trouvé (absent = au buzzer) ; les essais passent par `flux` */ ecrit?: { pid: string; pts: number }[] };
   /** PopBuzz : essais libres (par `flux`), qui a trouvé, puis la réponse (`rep`) */
   pop?: { but: number; scores: Record<string, number>; trouves: { pid: string; pts: number }[]; texte?: string; image?: string; rep?: string; info?: string };
+  /** BacBuzz : `feuille` pendant l'écriture, `vote` pendant la correction */
+  bac?: {
+    lettre: string;
+    feuille?: { /** la même après un rechargement du grand écran : le téléphone retrouve ses mots */ cle: string; cats: { t: string; nom?: boolean }[]; duree: number; /** quelqu'un a fini : il reste `s` secondes */ stop?: { pid: string; s: number }; /** le temps est écoulé : envoyer tout de suite */ ramasse?: boolean };
+    vote?: { l: { cle: string; t: string; pids: string[]; ok: boolean; pts: number }[]; /** ce que chacun conteste, tel que le grand écran l'a reçu */ contre: Record<string, string[]> };
+  };
   prive?: Record<string, PriveTel>;
 }
 /** Un trait, en coordonnées 0-1000. `p` = x1, y1, x2, y2… */
@@ -235,7 +242,10 @@ export type FluxTel =
   | { k: 'buzz' }
   | { k: 'juge'; ok: boolean; qui: string }
   /** PopBuzz, et DrawBuzz à l'écrit : un essai ; `n` = son numéro, le même quand il est renvoyé */
-  | { k: 'essai'; n: number; v: string };
+  | { k: 'essai'; n: number; v: string }
+  /** BacBuzz : la feuille en cours (secours si l'envoi final se perd), et toutes les réponses que ce joueur conteste */
+  | { k: 'brouillon'; l: string[] }
+  | { k: 'contre'; l: string[] };
 export interface PubQ extends Omit<QuestionTel, 'prive'> {
   id: string;
   /** joueurs dont la réponse est arrivée (sans dire laquelle) */

@@ -14,7 +14,7 @@ export interface LigneFin { cle: string; emoji: string; nom: string; score: numb
 export interface Resultat { lignes: LigneFin[]; soiree: { name: string; score: number }[]; mots: Record<string, string> }
 export interface PartieProps<O> { n: string; joueurs: Joueur[]; o: O; c: ContenuJeux; tracks: Track[]; fin: (r: Resultat) => void }
 export interface JeuDef<O> {
-  id: 'avant' | 'bluff' | 'draw' | 'mime' | 'geo' | 'pop';
+  id: 'avant' | 'bluff' | 'draw' | 'mime' | 'geo' | 'pop' | 'bac';
   nom: string; logo: [string, string]; emoji: string; accroche: string;
   min: number;
   /** on peut entrer en cours de partie */

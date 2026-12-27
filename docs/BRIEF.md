@@ -10,7 +10,7 @@
 - **Fait** : toute la DA, sur tous les jeux et toutes les pages (accueil, réglages, parties, téléphones, fins de partie, banque, télécommande, écrans affichés dans Ouizz).
 - **Pas fait** : Ouizz et la redirection de l'ancienne adresse (partie 8, pas pour toi).
 
-Le site propose neuf jeux de soirée, avec un **grand écran** (PC ou télé) et un **téléphone par joueur** (QR code). Technique : Vite, React 19, TypeScript, Vitest. **Lis d'abord `CLAUDE.md`**, à la racine : c'est la référence du projet.
+Le site propose dix jeux de soirée, avec un **grand écran** (PC ou télé) et un **téléphone par joueur** (QR code). Technique : Vite, React 19, TypeScript, Vitest. **Lis d'abord `CLAUDE.md`**, à la racine : c'est la référence du projet.
 
 ## 2. Voir le site
 

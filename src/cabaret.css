@@ -479,3 +479,35 @@ h1, .logo, .buzz-name { font-weight: 400; letter-spacing: 0; }
 }
 @keyframes m-apparait { from { opacity: 0; transform: translateY(14px) scale(.6); } }
 @media (prefers-reduced-motion: reduce) { .salut { display: none; } .mascotte { animation: none !important; } }
+
+/* ---------- BacBuzz ---------- (la lettre reste en Outfit : le O et le Q de Limelight sont illisibles seuls) */
+.jx-bac-tete { display: flex; align-items: center; justify-content: center; gap: clamp(60px, 11vw, 150px); }
+.jx-bac-lettre { display: grid; place-items: center; width: clamp(96px, 20vh, 168px); aspect-ratio: 1; border-radius: 28px; background: var(--accent2); color: var(--encre); font-family: var(--font); font-weight: 900; font-size: clamp(66px, 14.5vh, 120px); line-height: 1; box-shadow: 0 0 0 6px var(--card), 0 0 0 9px var(--accent2), 0 20px 60px rgba(10, 4, 40, .5); }
+.jx-bac-lettre { margin-block: 12px; } .jx-bac-lettre.tire { background: var(--card2); color: var(--accent2); }
+.jx-bac-cats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 1100px; }
+.jx-bac-cats li { padding: 9px 20px; border-radius: 40px; background: var(--card); border: 2px solid var(--accent2); font-size: clamp(1.05em, 1.7vw, 1.4em); font-weight: 650; }
+.jx-bac-etat { justify-content: center; }
+.jx-bac-mots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; width: min(1100px, 100%); min-height: 0; overflow: auto; padding: 4px; }
+.jx-bac-mots button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 10px 20px; border-radius: 24px; border: 2px solid var(--good); background: color-mix(in srgb, var(--good) 14%, var(--card)); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.jx-bac-mots b { font-size: 1.4em; overflow-wrap: anywhere; } .jx-bac-mots span { grid-column: 1; color: var(--muted); }
+.jx-bac-mots em { grid-column: 2; grid-row: 1; font-style: normal; font-weight: 800; color: var(--good); } .jx-bac-mots small { grid-column: 2; grid-row: 2; justify-self: end; font-weight: 700; color: var(--gold); }
+.jx-bac-mots .non { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--card)); } .jx-bac-mots .non b { text-decoration: line-through; color: var(--muted); } .jx-bac-mots .non em { color: var(--bad); }
+.jx-bac-mots.serre { gap: 8px; } .jx-bac-mots.serre button { padding: 6px 16px; } .jx-bac-mots.serre b { font-size: 1.15em; }
+.jx-bac-mots > p { grid-column: 1 / -1; text-align: center; }
+[data-jeu='bac'] .jx-bas > .muted { max-width: 34em; }
+.jx-bac-perso { width: 100%; }
+/* téléphone : la lettre et le temps restent en haut quand le clavier est ouvert */
+.salle-tel[data-q='bac'] .phone-main { justify-content: flex-start; padding-top: 30px; }
+.tel-q:has(.tel-bac) > h2 { display: none; }
+.tel-bac { display: grid; gap: 10px; width: 100%; text-align: left; }
+.tel-bac-haut { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 14px; padding: 8px 14px; border-radius: 22px; background: var(--card); border: 3px solid var(--accent2); font-weight: 700; }
+.tel-bac-haut > span { flex: 1; min-width: 0; } .tel-bac-lettre { font-size: 2.6em; font-weight: 900; line-height: 1; color: var(--accent2); } .tel-bac-temps { font-size: 1.5em; font-variant-numeric: tabular-nums; }
+.tel-bac-haut.vite { border-color: var(--bad); } .tel-bac-haut.vite .tel-bac-temps { color: var(--bad); }
+.tel-bac label { display: grid; gap: 4px; } .tel-bac label > span { display: flex; justify-content: space-between; gap: 8px; padding-left: 6px; font-weight: 650; font-size: .95em; } .tel-bac label em { font-style: normal; font-weight: 500; color: var(--gold); }
+.tel-bac .input { font-size: 17px; padding: 10px 14px; scroll-margin-top: 110px; } .tel-bac .bon .input { border-color: var(--good); } .tel-bac .faux .input { border-color: var(--gold); }
+.tel-bac .btn { margin-top: 6px; } .tel-bac > small { text-align: center; }
+.tel-bac-vote { display: grid; gap: 10px; width: 100%; }
+.tel-bac-vote > div { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 18px; background: var(--card); border: 2px solid var(--line); text-align: left; } .tel-bac-vote > div > span { flex: 1; min-width: 0; display: grid; }
+.tel-bac-vote b { font-size: 1.15em; overflow-wrap: anywhere; } .tel-bac-vote small { color: var(--muted); } .tel-bac-vote em { font-style: normal; font-weight: 800; color: var(--good); }
+.tel-bac-vote .moi { border-color: var(--accent2); } .tel-bac-vote .refus b { text-decoration: line-through; color: var(--muted); } .tel-bac-vote .refus em { color: var(--bad); }
+.tel-bac-vote .btn-sm { min-height: 44px; }

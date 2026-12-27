@@ -24,10 +24,10 @@ const PageIntegre = lazy(() => import('./integre/Page'));
 //   #/edit/<id>   -> construire un blind test
 //   #/run/<id>    -> lancer une partie (grand écran)
 //   #/quizz       -> QuizzBuzz : choix des thèmes (la partie se joue ensuite dans #/run/<id>)
-//   #/avant, #/bluff, #/draw, #/mime, #/geo, #/pop -> jeux à téléphones (src/jeux) ; ?l=1 = salle de test
+//   #/avant, #/bluff, #/draw, #/mime, #/geo, #/pop, #/bac -> jeux à téléphones (src/jeux) ; ?l=1 = salle de test
 //   #/apero[/jeu] -> ApéroBuzz, mini-jeux de soirée
 //   #/integre/choix, /partie, /tel -> JigglyBuzz dans un cadre d'Ouizz (src/integre)
-const ANIMATEUR = ['host', 'banque', 'edit', 'run', 'apero', 'quizz', 'avant', 'bluff', 'draw', 'mime', 'geo', 'pop'];
+const ANIMATEUR = ['host', 'banque', 'edit', 'run', 'apero', 'quizz', 'avant', 'bluff', 'draw', 'mime', 'geo', 'pop', 'bac'];
 
 export function App() {
   const { path, query } = useHashRoute();
@@ -42,7 +42,7 @@ export function App() {
     case 'edit': return <BankGate><EditorPage key={arg} testId={arg} /></BankGate>;
     case 'run': return <BankGate><HostPage key={arg} testId={arg} /></BankGate>;
     case 'quizz': return <BankGate><Suspense fallback={null}><QuizzPage /></Suspense></BankGate>;
-    case 'avant': case 'bluff': case 'draw': case 'mime': case 'geo': case 'pop':
+    case 'avant': case 'bluff': case 'draw': case 'mime': case 'geo': case 'pop': case 'bac':
       return <BankGate><Suspense fallback={null}><PageJeu key={page} jeu={page} local={local} /></Suspense></BankGate>;
     case 'apero': return <BankGate><Suspense fallback={null}><AperoPage jeu={arg} /></Suspense></BankGate>;
     case 'integre': return <Suspense fallback={null}><PageIntegre role={arg} /></Suspense>;

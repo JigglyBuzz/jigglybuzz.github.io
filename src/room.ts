@@ -4,6 +4,7 @@
 import { useSyncExternalStore } from 'react';
 import { normalize } from './bank';
 import { cleGardee, INTEGRE } from './integre/etat';
+import { lireGrille } from './jeux/bacRegles';
 import { lirePoint } from './jeux/carte';
 import type { FluxTel, Msg, PriveTel, PubQ, PubRoom, QuestionTel, Verdict } from './net/protocol';
 import { openTransport, type NetStatus, type Transport } from './net/transport';
@@ -381,6 +382,7 @@ export function reponseValide(def: QuestionTel, pid: string, v: string): string 
     case 'texte': { const s = v.trim().slice(0, def.max ?? 40); return s || null; }
     case 'buzz': return 'buzz';
     case 'carte': return lirePoint(v) ? v : null;
+    case 'bac': { if (!def.bac?.feuille) return v === 'ok' ? v : null; const l = lireGrille(v, def.bac.feuille.cats.length); return l && JSON.stringify(l); }
     default: return null;
   }
 }

@@ -3,6 +3,7 @@ import type { Msg, OptionTel, PriveTel, PubQ, PubRoom } from '../net/protocol';
 import type { NetStatus } from '../net/transport';
 import { INTEGRE } from '../integre/etat';
 import { appuiSuite } from '../room';
+import { BacFeuille, BacVote } from '../jeux/BacTel';
 import { DessinTel } from '../jeux/DessinTel';
 import { CarteTel } from '../jeux/Monde';
 import { PopTel, type Avis } from '../jeux/PopTel';
@@ -87,10 +88,12 @@ function Question({ q, me, prive, redemande, avis, joueurs, meneur, send }: { av
         {q.k === 'nombre' && <div className="ap-dix tel-dix">{Array.from({ length: 10 }, (_, i) => i + 1).map((n) => <button key={n} onClick={() => repondre(String(n))}>{n}</button>)}</div>}
         {q.k === 'texte' && <Saisie max={q.max ?? 40} onSend={repondre} />}
         {q.k === 'carte' && <CarteTel onSend={repondre} />}
+        {q.k === 'bac' && q.bac?.feuille && <BacFeuille lettre={q.bac.lettre} f={q.bac.feuille} me={me.pid} joueurs={joueurs} onSend={repondre} brouillon={(l) => send({ t: 'flux', pid: me.pid, id: q.id, x: { k: 'brouillon', l } })} />}
         {q.k === 'chrono' && <ChronoCache onSend={repondre} />}
         {q.k === 'buzz' && <button className="btn btn-primary tel-buzz" onPointerDown={() => repondre('buzz')}>J'ai trouvé !</button>}
       </>}
-      {actif && fait && <div className="tel-fait pop">✅ {q.k === 'buzz' ? 'Buzz envoyé, regarde le grand écran' : 'C\'est envoyé'}{q.k !== 'buzz' && total > 1 && <small>{q.recu.length} réponse{q.recu.length > 1 ? 's' : ''} sur {total}</small>}<Mascotte humeur="chante" noeud className="tel-loula" /></div>}
+      {q.k === 'bac' && q.bac?.vote && <BacVote v={q.bac.vote} me={me.pid} joueurs={joueurs} pret={fait} onPret={() => repondre('ok')} contester={(l) => send({ t: 'flux', pid: me.pid, id: q.id, x: { k: 'contre', l } })} />}
+      {actif && fait && !q.bac?.vote && <div className="tel-fait pop">✅ {q.k === 'buzz' ? 'Buzz envoyé, regarde le grand écran' : 'C\'est envoyé'}{q.k !== 'buzz' && total > 1 && <small>{q.recu.length} réponse{q.recu.length > 1 ? 's' : ''} sur {total}</small>}<Mascotte humeur="chante" noeud className="tel-loula" /></div>}
       {q.k === 'dessin' && q.dessin && <DessinTel q={q} d={q.dessin} me={me.pid} joueurs={joueurs} redemande={redemande} avis={avis} send={send} />}
       {q.suite && meneur && <button className="btn btn-big tel-suite" onClick={() => { navigator.vibrate?.(20); send({ t: 'rep', pid: me.pid, id: q.id, v: appuiSuite(q) }); }}>⏭ {q.suite}</button>}
     </div>

@@ -169,7 +169,7 @@ règles pures dans `logic.ts` et `carte.ts` (tests `jeux.test.ts`). Adresses `#/
   `public/geo/` est public : fond Natural Earth (domaine public) et drapeaux flag-icons (MIT), fabriqués par `tools/carte.mjs`.
 - **Textes PRIVÉS** (clé `jeux` de bank.json) : sources `.tmp/work/jeux/{bluff,dessin,mime,geo}.txt` -> `py -3 tools/jeux.py` (contrôle + coordonnées Wikidata, corrections dans `geo-corrections.json`) -> `py -3 tools/upload_bank.py`.
   Anecdotes de BluffBuzz vérifiées en ligne le 23/12/2026 : toute nouvelle doit l'être aussi (une fausse « vraie réponse » casse le jeu).
-- Robot : `node tests/e2e-jeux.mjs --only=avant|bluff|draw|mime|geo|drapeaux|pop [--online]` (indépendants, à lancer en même temps ; `--online` = vrai réseau).
+- Robot : `node tests/e2e-jeux.mjs --only=avant|bluff|draw|mime|geo|drapeaux|pop|bac [--online]` (indépendants, à lancer en même temps ; `--online` = vrai réseau).
 
 ## PopBuzz (23/12/2026, demande de Gabin : « blindtest visuel » inspiré de Popsauce)
 `#/pop`, un `JeuDef` comme les autres jeux à téléphones : `src/jeux/Pop.tsx` (grand écran), `PopTel.tsx` (téléphone), `popRegles.ts` (règles pures, testées dans `jeux.test.ts`).
@@ -191,6 +191,14 @@ règles pures dans `logic.ts` et `carte.ts` (tests `jeux.test.ts`). Adresses `#/
 - **Liens des images** : l'ouverture de la banque ne signe que les fichiers des musiques ; ceux de PopBuzz sont demandés une question à l'avance (`demanderImages` dans `bank.ts`, action `images` de la fonction).
 - Robot : `node tests/e2e-jeux.mjs --only=pop [--online | --cloud]`. **`--cloud` = vraie banque privée : à lancer avant de publier tout changement d'images** (la banque locale cache ce genre de panne).
 
+## BacBuzz (27/12/2026, demande de Gabin : « un mini jeu basé sur le petit bac »)
+`#/bac`, un `JeuDef` : `src/jeux/Bac.tsx` (grand écran), `BacTel.tsx` (téléphone), `bacRegles.ts` (règles pures ET listes de catégories, publiques car écrites pour le site ; tests `bac.test.ts`).
+- Manche : tirage (`t`) -> feuilles (`q`) -> correction catégorie par catégorie (`v`) -> points (`r`). Lettre jamais deux fois ; J, K, Q, U, W, X, Y, Z seulement sur demande. Styles Classique / Pop culture / Soirée / Mélange, plus les catégories écrites par Gabin (`o.perso`).
+- « J'ai fini » seulement quand toutes les cases ont un mot à la bonne lettre ; les autres ont alors 10 s (`STOP_S`, réglable).
+- Points : 3 seul à trouver, 2 unique, 1 partagée (`cleBac` : accents, articles, pluriel, lettres doublées ignorés). Refus : mauvaise lettre, plus de la moitié des autres qui contestent, ou clic sur le grand écran (il a le dernier mot).
+- Réseau : `k: 'bac'` avec `q.bac.feuille` puis `q.bac.vote` ; feuille définitive = `rep` (JSON), brouillon par `flux` 2 s après la dernière lettre (secours si le téléphone disparaît), contestations = liste entière renvoyée tant que le grand écran ne l'a pas. Le téléphone garde ses mots (`buzzik.bac.<pid>`).
+- Robots : `node tests/e2e-jeux.mjs --only=bac`, et `--only=bac` dans Ouizz.
+
 ## Salle de la soirée (23/12/2026, demande de Gabin : « si on crée une room elle reste pour toute la soirée »)
 Un seul code, une seule connexion et les mêmes joueurs pour TOUS les jeux du site : `src/room.ts` (singleton `room`, hook `useRoom()`).
 - Gardée 12 h dans `buzzik.room` (sessionStorage en mode test) ; un seul onglet la tient (`navigator.locks` ; l'onglet évincé affiche `SalleAilleurs`,
@@ -204,14 +212,14 @@ Un seul code, une seule connexion et les mêmes joueurs pour TOUS les jeux du si
 
 ## Dans Ouizz (24/12/2026, demande de Gabin : « intégrer les jeux de BlindBuzz dans les diaporamas » d'Ouizz)
 Une diapo « Jeu PartyBuzz » (nom affiché dans Ouizz, pas encore changé là-bas) d'Ouizz (`../Ouizz`) affiche ce site dans un cadre ; aucun jeu n'est recopié là-bas. Tout est dans `src/integre/` :
-- `#/integre/choix` (éditeur d'Ouizz : `Choix.tsx`, 10 onglets), `#/integre/partie` (grand écran : `Partie.tsx`, écran d'attente puis le jeu), `#/integre/tel`
+- `#/integre/choix` (éditeur d'Ouizz : `Choix.tsx`, 11 onglets), `#/integre/partie` (grand écran : `Partie.tsx`, écran d'attente puis le jeu), `#/integre/tel`
   (téléphone : `Controller` avec le pseudo d'Ouizz, sans code à taper). Échanges par `postMessage` : `protocole.ts` = contrat, **copié dans `Ouizz/src/blindbuzz.ts`,
   à changer des deux côtés ensemble**. `origineAcceptee` : seuls Ouizz en ligne et le PC de développement peuvent piloter le cadre.
 - `INTEGRE` (`etat.ts`, importé en premier dans `main.tsx`) = on est dans le cadre : clés `buzzik.integre.*` (la vraie soirée n'est jamais touchée), pas de QR code, de PIN,
   de télécommande, de gages ni de classement de la soirée ; la fin n'a qu'un bouton « ▶ Continuer le quiz ». Salle `ouizz-xxxx` choisie par Ouizz.
 - La partie se lance seule 3 s après l'arrivée de tout le monde (`DEPART_S`), ou 20 s après avoir assez de joueurs si un téléphone manque. Un téléphone ouvert avant le grand écran se représente dès qu'il voit une salle sans lui (`Player.tsx`).
 - **Un nouveau jeu** : l'ajouter à `JEUX_TEL` + `infosTel` (jeu à téléphones), sinon rien à faire pour un nouveau mini-jeu d'ApéroBuzz (pas de score : le gagnant est choisi à la main).
-- Tests : `src/integre/protocole.test.ts` et, avec les deux serveurs lancés, `node tests/blindbuzz-e2e.mjs --only=<jeu>` dans le dossier **Ouizz** (12 jeux) :
+- Tests : `src/integre/protocole.test.ts` et, avec les deux serveurs lancés, `node tests/blindbuzz-e2e.mjs --only=<jeu>` dans le dossier **Ouizz** (13 jeux) :
   à relancer après un changement de `room.ts`, `engine.ts`, `Host.tsx`, `Player.tsx`, `PageJeu.tsx` ou `Apero.tsx`.
 
 ## Architecture

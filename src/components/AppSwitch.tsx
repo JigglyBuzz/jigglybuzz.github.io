@@ -11,6 +11,7 @@ export const JEUX = [
   { id: 'draw', nom: 'DrawBuzz', emoji: '🎨', aide: 'Une personne dessine, les autres buzzent' },
   { id: 'mime', nom: 'MimeBuzz', emoji: '🤸', aide: 'En équipes : on parle, un seul mot, puis on mime' },
   { id: 'geo', nom: 'GéoBuzz', emoji: '🌍', aide: 'Des lieux à placer sur la carte et des drapeaux' },
+  { id: 'bac', nom: 'BacBuzz', emoji: '📝', aide: 'Le petit bac : une lettre, des catégories, le plus vite possible' },
   { id: 'apero', nom: 'ApéroBuzz', emoji: '🍻', aide: 'Mini-jeux de soirée' },
 ] as const;
 /** Onglet montré seulement quand ses questions sont en ligne */

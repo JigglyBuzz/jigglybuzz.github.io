@@ -9,8 +9,8 @@ import { places } from '../jeux/logic';
 import { teamTotals } from '../game/rules';
 import { DEFAULT_SETTINGS, type Difficulty, type Filters, type GameSettings } from '../types';
 
-export type JeuTel = 'avant' | 'bluff' | 'draw' | 'mime' | 'geo' | 'pop';
-export const JEUX_TEL: JeuTel[] = ['avant', 'bluff', 'draw', 'mime', 'geo', 'pop'];
+export type JeuTel = 'avant' | 'bluff' | 'draw' | 'mime' | 'geo' | 'pop' | 'bac';
+export const JEUX_TEL: JeuTel[] = ['avant', 'bluff', 'draw', 'mime', 'geo', 'pop', 'bac'];
 
 /** Ce qu'Ouizz garde dans la diapo : il ne le lit pas, il le rend tel quel au moment de jouer */
 export type ConfigIntegree =

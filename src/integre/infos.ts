@@ -49,6 +49,7 @@ function infosTel(c: Extract<ConfigIntegree, { o: Record<string, unknown> }>): I
     draw: () => [s(n('tours'), 'tour'), `${n('temps')} s par dessin`, op.mode === 'ecrit' ? 'Réponse écrite' : 'Au buzzer'],
     mime: () => [s(n('equipes'), 'équipe'), `${n('temps')} s par tour`],
     geo: () => [s(n('nombre'), 'question')],
+    bac: () => [s(n('manches'), 'manche'), s(n('nombre'), 'catégorie'), `${n('temps')} s par manche`],
     pop: () => [`Premier à ${n('but')} points`, `${n('duree')} s par image`],
   }[c.jeu]();
   return { jeu: x.nom, emoji: x.emoji, titre: x.nom, details, min: x.min, auto: true, regles: reglesDe(x, op) };

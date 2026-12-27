@@ -19,6 +19,7 @@ import { addGame } from '../soiree';
 import { uid } from '../storage';
 import type { Bank } from '../types';
 import { AVANT } from './Avant';
+import { BAC } from './Bac';
 import { BLUFF } from './Bluff';
 import { ecrireJeu, lireJeu, reglesDe, type JeuDef, type LigneFin, type Resultat } from './commun';
 import type { ContenuJeux } from './contenu';
@@ -29,7 +30,7 @@ import { MIME } from './Mime';
 import { POP } from './Pop';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const JEUX = Object.fromEntries([AVANT, BLUFF, DRAW, MIME, GEO, POP].map((j) => [j.id, j])) as unknown as Record<string, JeuDef<any>>;
+export const JEUX = Object.fromEntries([AVANT, BLUFF, DRAW, MIME, GEO, POP, BAC].map((j) => [j.id, j])) as unknown as Record<string, JeuDef<any>>;
 
 const CLE = 'buzzik.jeu.partie';
 export interface Lance { jeu: string; n: string; at: number; joueurs: Joueur[]; o: unknown; r?: Resultat }
