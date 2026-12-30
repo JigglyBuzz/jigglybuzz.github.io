@@ -1,6 +1,6 @@
 import { reserveAvant } from './jeux/logic';
 import { describe, expect, it } from 'vitest';
-import { matches, parseRequest, pickTracks, workKey } from './generate';
+import { estVedette, matches, parseRequest, pickTracks, workKey } from './generate';
 import type { Track } from './types';
 
 const T = (id: string, extra: Partial<Track>): Track => ({ id, title: id, category: 'film', difficulty: 2, audio: '', ...extra });
@@ -222,5 +222,39 @@ describe('même œuvre sous deux titres', () => {
     expect(workKey(f('a', 'Fast & Furious 7'))).toBe(workKey(f('b', 'Fast and Furious 7')));
     expect(workKey(f('a', 'Baby Sitting'))).toBe(workKey(f('b', 'Babysitting')));
     expect(workKey(f('a', 'Rocky'))).not.toBe(workKey(f('b', 'Rocky III')));
+  });
+});
+
+describe('vedette de l\'année', () => {
+  const an: Track[] = Array.from({ length: 60 }, (_, i) => T(`n${i}`, { category: 'chanson', difficulty: ((i % 3) + 1) as 1 | 2 | 3, year: 2026, artist: `A${i}` }));
+  const v = T('vedette', { category: 'chanson', difficulty: 1, year: 2026, artist: 'V', vedette: true });
+  const vieux: Track[] = Array.from({ length: 200 }, (_, i) => T(`v${i}`, { category: 'chanson', year: 2015, artist: `B${i}` }));
+  const tout = [...an, v, ...vieux];
+  const f = (x: object = {}) => ({ categories: ['chanson' as const], difficulties: [], keywords: [], yearFrom: 2026, yearTo: 2026, ...x });
+  const la = (l: Track[]) => l.filter((t) => t.id === 'vedette').length;
+  it('toujours là, une seule fois, quels que soient le nombre et le niveau', () => {
+    for (const n of [1, 3, 5, 10, 30, 61]) for (const d of [[], [1], [2], [3], [1, 2]]) for (let i = 0; i < 20; i++) {
+      const r = pickTracks(tout, f({ difficulties: d }) as never, n).tracks;
+      expect(la(r)).toBe(1);
+      expect(r.length).toBe(n);
+    }
+  });
+  it('à une place au hasard', () => {
+    expect(new Set(Array.from({ length: 200 }, () => pickTracks(tout, f(), 10).tracks.findIndex((t) => t.id === 'vedette'))).size).toBeGreaterThan(5);
+  });
+  it('pas deux fois dans une partie sans fin, et jamais forcée ailleurs', () => {
+    expect(la(pickTracks(tout, f(), 10, new Set(['vedette'])).tracks)).toBe(0);
+    for (const x of [{ yearFrom: 2020, yearTo: 2029 }, { yearFrom: undefined, yearTo: undefined }, { yearFrom: 2015, yearTo: 2015 }, { needYear: true }, { categories: ['film'] }]) expect(estVedette(v, f(x) as never)).toBe(false);
+  });
+  it('« blind test 2026 » écrit à la main', () => {
+    const r = parseRequest('blind test 2026, 10 musiques', tout);
+    expect([r.filters.yearFrom, r.filters.yearTo, r.count]).toEqual([2026, 2026, 10]);
+    expect(la(pickTracks(tout, r.filters, r.count).tracks)).toBe(1);
+    expect(r.summary).toContain('2026 ·');
+    expect(parseRequest('26 chansons de 2026', tout).count).toBe(26);
+    const g = (q: string) => { const x = parseRequest(q, tout).filters; return [x.yearFrom, x.yearTo]; };
+    expect(g('chansons depuis 2015')).toEqual([2015, undefined]);
+    expect(g('chansons avant 1990')).toEqual([undefined, 1989]);
+    expect(g('chansons années 2010')).toEqual([2010, 2019]);
   });
 });

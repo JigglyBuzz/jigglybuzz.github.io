@@ -176,15 +176,23 @@ export function parseRequest(raw: string, bank: Track[]): Request {
     if (d < 100) d += d >= 30 ? 1900 : 2000;
     if (d >= 1930 && d <= 2090 && d % 10 === 0) { yearFrom = d; yearTo = d + 9; }
   }
+  // une année précise (« blind test 2026 », « depuis 2015 », « avant 1990 »)
+  const seule = dec ? null : text.match(/\b(?:(depuis|apres|avant) )?(19[3-9]\d|20\d\d)\b/);
+  if (seule) {
+    const a = Number(seule[2]);
+    if (seule[1] !== 'avant') yearFrom = a;
+    if (seule[1] === 'avant') yearTo = a - 1;
+    else if (!seule[1]) yearTo = a;
+  }
   if (/\brecents?\b/.test(text)) { yearFrom = new Date().getFullYear() - 8; yearTo = undefined; }
-  if (/\b(vieux|anciens?|retro|old ?school|nostalgie)\b/.test(text) && !yearFrom) yearTo = 1999;
+  if (/\b(vieux|anciens?|retro|old ?school|nostalgie)\b/.test(text) && !yearFrom && !yearTo) yearTo = 1999;
 
   const infinite = /\b(infinie?|sans fin|illimitee?)\b/.test(text);
   const num = text.match(/\b(\d{1,3}) ?(musiques?|extraits?|morceaux|titres?|sons?|questions?|manches?|chansons?)\b/) ?? text.match(/\b(\d{1,3})\b(?! ?s\b)/);
   let count = 20;
   if (num) {
     const n = Number(num[1]);
-    if (n >= 3 && n <= 300 && !(yearFrom && (n === yearFrom % 100 || n === yearFrom))) count = n;
+    if (n >= 3 && n <= 300 && !(dec && yearFrom && (n === yearFrom % 100 || n === yearFrom))) count = n;
   }
 
   // les mots de catégorie ne sont pas des mots-clés (on garde les mots de liaison pour former les groupes)
@@ -204,7 +212,8 @@ export function describe(f: Filters, count: number): string {
   parts.push(f.categories.length ? f.categories.map((c) => CATEGORIES[c].plural).join(' + ') : 'Tout');
   if (f.excludeCategories?.length) parts.push(`sauf ${f.excludeCategories.map((c) => CATEGORIES[c].plural).join(', ')}`);
   if (f.difficulties.length && f.difficulties.length < 3) parts.push(f.difficulties.map((d) => ['', 'facile', 'moyen', 'difficile'][d]).join(' / '));
-  if (f.yearFrom && f.yearTo) parts.push(`${f.yearFrom}–${f.yearTo}`);
+  if (f.yearFrom && f.yearFrom === f.yearTo) parts.push(`${f.yearFrom}`);
+  else if (f.yearFrom && f.yearTo) parts.push(`${f.yearFrom}–${f.yearTo}`);
   else if (f.yearFrom) parts.push(`depuis ${f.yearFrom}`);
   else if (f.yearTo) parts.push(`avant ${f.yearTo + 1}`);
   if (f.groups?.length) parts.push(f.groups.map((g) => `« ${g.join(' ou ')} »`).join(' + '));
@@ -244,6 +253,14 @@ function matchesRest(t: Track, f: Filters, opts: { ignoreDifficulty?: boolean })
     if (!f.keywords.some((k) => hay.includes(` ${k}`))) return false;
   }
   return true;
+}
+
+/**
+ * Musique vedette (demande de Gabin, 31/12/2026) : elle tombe à coup sûr dans tout blind test consacré à SON année,
+ * quels que soient le nombre de musiques et le niveau. Partout ailleurs, une musique comme les autres.
+ */
+export function estVedette(t: Track | undefined, f: Filters): boolean {
+  return !!t?.vedette && !!t.year && !f.needYear && f.yearFrom === t.year && (f.yearTo ?? t.year) === t.year && matches(t, f, { ignoreDifficulty: true });
 }
 
 const TAGS_CACHE = new WeakMap<Track, Set<string>>();
@@ -351,7 +368,8 @@ export function pickTracks(bank: Track[], f: Filters, count: number, exclude: Se
     }
     return out;
   };
-  let chosen = uniq(byAge(matching), count, []);
+  const vedettes = pool.filter((t) => estVedette(t, f));
+  let chosen = uniq([...vedettes, ...byAge(matching.filter((t) => !vedettes.includes(t)))], count, []);
   let warning: string | undefined;
   if (chosen.length < count && f.difficulties.length) {
     const ids = new Set(chosen.map((t) => t.id));

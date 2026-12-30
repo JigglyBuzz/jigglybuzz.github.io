@@ -4,7 +4,7 @@ import type { MiniTheme, QuestionSuite, Quizz } from '../quizz';
 import { pushResult, reportTrack } from '../cloud';
 import { roundRate } from '../difficulty';
 import { pickGage } from '../gages';
-import { markPlayed, matches, moinsJoues, pickTracks, shuffle } from '../generate';
+import { estVedette, markPlayed, matches, moinsJoues, pickTracks, shuffle } from '../generate';
 import type { Card, Msg, PubEncore, Phase, PubGage, PubGrille, PubLecture, PubSerie, PubState, PubTournoi, PubWrong, PubYearRes, RemoteCmd, ShownCard, SpecialKind, Verdict } from '../net/protocol';
 import { REACTIONS } from '../net/protocol';
 import { openTransport, type NetStatus, type Transport } from '../net/transport';
@@ -971,10 +971,15 @@ export class HostGame {
     this.changed();
   }
 
+  /** Musiques de la partie finie, à éviter dans la suivante (sauf la vedette de l'année : elle revient à chaque partie) */
+  private dejaJouees(f?: Filters): string[] {
+    return this.s.history.map((h) => h.trackId).filter((id) => !f || !estVedette(this.byId.get(id), f));
+  }
+
   /** Tire `count` extraits selon les critères, en évitant ceux de la partie qui vient d'être jouée (si la banque le permet) */
   pickFresh(filters: Filters, count: number): string[] {
-    const played = new Set(this.s.history.map((h) => h.trackId));
     const fl = isTime(this.cfg) ? { ...filters, needYear: true } : filters;
+    const played = new Set(this.dejaJouees(fl));
     return drawIds((ex) => pickTracks(this.bank, fl, count, ex).tracks.map((t) => t.id), count, played);
   }
 
@@ -1007,7 +1012,7 @@ export class HostGame {
     if (this.s.qz) this.s.trackIds = this.s.qz.base;
     this.s.trackIds = replayIds({
       trackIds: this.s.trackIds, infinite: !!this.test.infinite, gen: this.test.gen,
-      played: this.s.history.map((h) => h.trackId),
+      played: this.dejaJouees(this.test.gen?.filters),
       pick: (f, n, ex) => pickTracks(this.bank, isTime(this.cfg) ? { ...f, needYear: true } : f, n, ex).tracks.map((t) => t.id),
       shuffle,
     });

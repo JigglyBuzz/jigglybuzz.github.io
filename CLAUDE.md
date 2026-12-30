@@ -111,6 +111,11 @@ Second jeu : l'œuvre est affichée dès le début, on cherche l'ANNÉE (`Track.
   Seulement les vraies sorties de l'année (dates vérifiées sur Deezer / iTunes) : une vidéo « Hits 2026 » contient aussi des titres de 2025, gardés dans la banque avec leur vraie année.
   Gros bouton « Blind test 2026 » tout en haut de l'accueil BlindBuzz et de l'écran de choix d'Ouizz (`components/AnneeCarte.tsx`, là-bas un clic = directement dans la diapo).
   Aussi en première carte de l'onglet « Chansons » (Gabin le cherchait là).
+  **Vedette de l'année** (demande de Gabin, 31/12/2026) : une musique marquée `"vedette": true` dans `.tmp/work/corrections.json` tombe à coup sûr, une fois, dans toute partie consacrée à SON année
+  (`estVedette` dans generate.ts : bouton, thème, « blind test 2026 » écrit à la main, Ouizz, « rejouer », partie sans fin), quels que soient le nombre et le niveau. Ailleurs, au hasard comme les autres.
+  Une année écrite dans la demande est comprise (« blind test 2026 », « depuis 2015 », « avant 1990 »).
+- Ajouter UNE musique depuis un clip : copie dans `.tmp/videos/`, dossier `.tmp/work/<slug>/` avec `info.json` + `extraits.json` (`musique: [de, a]`), `tags-*.json`, `popularity.json`, pochette `covers-web/<id>.jpg`,
+  année dans `annees/corrections.json` ET `verifiees.json`, puis `build_bank.py` et `upload_bank.py`. Extrait juste avant le refrain, sans que le titre soit chanté.
 - Filtre `Filters.tags` = sous-genre EXACT (pas un mot du titre) ; `genre()` reprend les regroupements de `genres.ts`.
 - Affichage `components/ThemeBrowser.tsx` (accueil + « Changer de thème ») : une rangée qui défile par famille, puces de familles, « Tout voir », recherche.
 - Pas de drapeaux emoji (Windows les affiche en lettres « FR »).

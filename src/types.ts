@@ -65,6 +65,8 @@ export interface Track {
   check?: 'probable' | 'incertain';
   /** Provenance : vidéo d'origine et moment de l'extrait (pour retrouver ou corriger) */
   source?: { video: string; at: number };
+  /** Présente d'office dans tout blind test consacré à son année (`estVedette`, écrit dans corrections.json) */
+  vedette?: boolean;
   /** Extrait de démonstration (sons synthétisés), à ignorer quand la vraie banque arrive */
   demo?: boolean;
 }
